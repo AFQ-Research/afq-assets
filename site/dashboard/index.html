@@ -40,13 +40,14 @@ a{color:inherit}
 .stamp{grid-row:1/span 3;grid-column:2;text-align:right;font-size:12px;color:var(--dim);line-height:1.7}
 .stamp b{display:block;font-size:20px;color:var(--ink);font-weight:500}
 .cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
-.col{padding:14px 22px 16px;border-left:1px solid var(--rule)}
+.col{padding:14px 22px 16px;border-left:1px solid var(--rule);display:flex;flex-direction:column}
 .col:first-child{padding-left:0;border-left:0}
 .col:last-child{padding-right:0}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
 .sec h2{font-size:15px;color:var(--ink);font-weight:700}
 .sec h2 small{font-size:12px;color:var(--mut);font-weight:400;margin-left:8px}
 .arow{display:grid;grid-template-columns:72px 58px minmax(0,1fr) 96px;gap:4px 14px;padding:10px 0;border-top:1px solid var(--rule);align-items:center}
+#rows{flex:1;display:flex;flex-direction:column;justify-content:space-around}
 .arow:first-child{border-top:0;padding-top:2px}
 .aname{font-weight:500;color:var(--ink);font-size:15px}
 .ascore{font-size:22px;font-weight:700;text-align:right;line-height:1}
@@ -59,7 +60,7 @@ a{color:inherit}
 .st{display:inline-block;font-size:12px;padding:0 7px;border-radius:4px;margin-right:6px;border:1px solid;line-height:1.6}
 .st.bear{color:var(--red);border-color:rgba(255,90,78,.5)}.st.bull{color:var(--green);border-color:rgba(61,220,151,.5)}.st.flat{color:var(--ink2);border-color:var(--rule2)}
 .bear{color:var(--red)}.bull{color:var(--green)}.flat{color:var(--ink)}
-.foot-note{font-size:12px;color:var(--dim);margin-top:6px}
+.foot-note{font-size:12px;color:var(--dim);margin-top:auto;padding-top:8px}
 .pscale{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:8px 0 6px}
 .pscale span{height:26px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
 .pscale span.on{color:#0a1120;font-weight:700;font-size:14px;outline:2px solid var(--ink);outline-offset:1px}
@@ -81,7 +82,8 @@ a{color:inherit}
 .kv span{font-size:12px;color:var(--mut)}
 .kv b{font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap}
 .fed svg{display:block;width:100%;height:auto}
-.nextl{list-style:none;margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
+.fread{font-size:13px;margin:8px 0 12px}
+.nextl{list-style:none;margin-top:auto;border-top:1px solid var(--rule);padding-top:8px}
 .nextl li{display:grid;grid-template-columns:56px 1fr;font-size:13px;padding:2px 0}
 .nextl li.hd{display:block;color:var(--mut);font-size:12px}
 .nextl li b{color:var(--cyan);font-weight:500}
@@ -119,20 +121,20 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 
   <div class="cols">
     <section class="col" id="panel">
-      <div class="sec"><h2>AFQ 跨资产 Panel<small>得分 −100 到 +100，≥ +30 偏多，≤ −30 偏空</small></h2></div>
+      <div class="sec"><h2>AFQ 跨资产看板<small>得分 −100 到 +100，≥ +30 偏多，≤ −30 偏空</small></h2></div>
       <div id="rows"></div>
       <p class="foot-note">右侧小折线是最近 6 个交易日的得分。股票一类衡量风险水平，不判断涨跌方向；债券方向针对美债价格。</p>
     </section>
 
     <section class="col" id="cycle">
-      <div class="sec"><h2>周期钟摆<small>贪婪与恐惧之间</small></h2></div>
+      <div class="sec"><h2>AFQ 周期钟摆<small>贪婪与恐惧之间</small></h2></div>
       <div class="pscale" id="pscale"></div>
       <div class="pends"><span>1 恐惧 · 进攻</span><span>10 贪婪 · 防守</span></div>
       <div class="pread"><b class="num" id="cy-r">—</b><span id="cy-p">—</span></div>
       <p class="ptext" id="cy-f"></p>
       <p class="cond"><em>转向</em><span id="cy-t"></span></p>
       <div class="qd" id="quad">
-        <div class="sec"><h2>宏观象限<small id="qsig">增长与通胀的方向</small></h2></div>
+        <div class="sec"><h2>AFQ 宏观象限<small id="qsig">增长与通胀的方向</small></h2></div>
         <div class="qgrid" id="qgrid"></div>
         <p class="ptext" id="qnote"></p>
       </div>
@@ -142,6 +144,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       <div class="sec"><h2>美联储利率路径<small>各次会议加息概率，%</small></h2></div>
       <div class="kv"><span>目标区间</span><span>立场</span><span>累计定价</span><b class="num" id="fd-range">—</b><b id="fd-stance">—</b><b class="num" id="fd-cum">—</b></div>
       <div class="fed" id="fed-chart" style="position:relative"></div>
+      <p class="fread" id="fd-read"></p>
       <ul class="nextl" id="next"></ul>
     </section>
   </div>
@@ -155,9 +158,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 
   <details id="method">
     <summary>方法说明与声明</summary>
-    <p>AFQ 跨资产 Panel：框架借鉴了 Stanley Druckenmiller 在多次公开访谈中强调的原则：流动性和央行优先，跨资产相互印证，不用估值择时。综合得分 = 该类全部指标信号（利多 +1、中性 0、利空 −1）的平均值 ×100。</p>
-    <p>周期钟摆：框架借鉴了 Howard Marks 在备忘录和《Mastering the Market Cycle》中提出的周期钟摆思想：判断市场此刻在贪婪与恐惧之间的位置，而不是预测下一步。读数是按清单打分后的判断，周期样本太少，没有统计检验。</p>
-    <p>宏观象限：框架借鉴了 Ray Dalio 以经济增长和通胀两个维度划分宏观环境的思路。用最近 3 个月均值对比 12 个月均值近似方向，月度数据，比行情滞后一到两个月；是环境分类，不是收益预测。</p>
+    <p>AFQ 跨资产看板：框架借鉴了 Stanley Druckenmiller 在多次公开访谈中强调的原则：流动性和央行优先，跨资产相互印证，不用估值择时。综合得分 = 该类全部指标信号（利多 +1、中性 0、利空 −1）的平均值 ×100。</p>
+    <p>AFQ 周期钟摆：框架借鉴了 Howard Marks 在备忘录和《Mastering the Market Cycle》中提出的周期钟摆思想：判断市场此刻在贪婪与恐惧之间的位置，而不是预测下一步。读数是按清单打分后的判断，周期样本太少，没有统计检验。</p>
+    <p>AFQ 宏观象限：框架借鉴了 Ray Dalio 以经济增长和通胀两个维度划分宏观环境的思路。用最近 3 个月均值对比 12 个月均值近似方向，月度数据，比行情滞后一到两个月；是环境分类，不是收益预测。</p>
     <p>具体指标、阈值和回测由 AFQ Research 独立完成，与上述人士及其机构无关。股票一类的回测显示，得分对之后的波动和回撤有区分度、对涨跌方向没有。本页内容是框架信号与观察，不构成投资建议。</p>
   </details>
 
@@ -204,10 +207,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       Q.cells.forEach(c=>{const e=h('div','qc'+(c[0]===Q.code?' on':''));e.title=c[1]+'，顺风：'+c[2];e.append(h('b','',c[1]),document.createTextNode('顺风：'+c[2]));G.append(e);});
       $('qsig').textContent=Q.month+' · 增长 '+Q.g_up+'/3 上行，通胀 '+Q.i_up+'/3 上行';
       $('qnote').textContent=Q.note;}
-    $('fd-range').textContent=D.fed.range;$('fd-stance').textContent=D.fed.stance;
+    $('fd-range').textContent=D.fed.range;$('fd-read').textContent=D.fed.read||'';$('fd-stance').textContent=D.fed.stance;
     const last=D.fed.path[D.fed.path.length-1];$('fd-cum').textContent='+'+Math.round(last[2])+'bp';
     const F=$('fed-chart');F.replaceChildren();
-    const FW=Math.max(F.clientWidth,260),FH=160,m={t:16,r:2,b:20,l:2},n=D.fed.path.length,bw=(FW-m.l-m.r)/n;
+    const FW=Math.max(F.clientWidth,260),FH=F.clientWidth>300?205:160,m={t:16,r:2,b:20,l:2},n=D.fed.path.length,bw=(FW-m.l-m.r)/n;
     const fs=sv('svg',{viewBox:'0 0 '+FW+' '+FH,role:'img','aria-label':'各次议息会加息 25bp 的隐含概率'},F);
     const yy=q=>m.t+(100-q)/100*(FH-m.t-m.b);
     sv('line',{x1:m.l,x2:FW-m.r,y1:yy(50),y2:yy(50),stroke:'rgba(148,163,184,.25)','stroke-dasharray':'3 3'},fs);
