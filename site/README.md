@@ -1,0 +1,6 @@
+# afqresearch.com 公开站点
+
+- `dashboard/index.html`：AFQ 宏观看板公开版（静态页面，读取 `dashboard/data/latest.json`）。
+- `dashboard/data/latest.json`：由定时任务从私有看板导出的派生结果（得分、档位、钟摆读数、利率路径），不含原始行情。
+
+部署：Cloudflare Pages 连接本仓库，构建命令留空，输出目录 `site`，自定义域名 afqresearch.com（或子路径）。
