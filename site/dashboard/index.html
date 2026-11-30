@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AFQ 宏观看板 · 谷哥看美股</title>
-<meta name="description" content="AFQ Research 宏观看板：跨资产信号、周期钟摆、美联储利率路径，每周更新。">
-<meta property="og:title" content="AFQ 宏观看板 · 谷哥看美股">
+<title>用大师的眼光看宏观 · AFQ Research · 谷哥看美股</title>
+<meta name="description" content="AFQ Research「用大师的眼光看宏观」：跨资产信号、周期钟摆、美联储利率路径，每周更新。">
+<meta property="og:title" content="用大师的眼光看宏观 · 谷哥看美股">
 <meta property="og:description" content="跨资产信号、周期钟摆、美联储利率路径，每周更新。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
@@ -32,17 +32,31 @@ a{color:inherit}
 .mast nav a:hover{color:var(--ink)}
 .cta{margin-left:auto;padding:4px 12px;border:1px solid var(--cyan);border-radius:999px;color:#7ee8f8;text-decoration:none;font-size:13px;white-space:nowrap}
 .cta:hover{background:rgba(34,211,238,.1)}
-.lead{padding:18px 0 14px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:6px 32px;align-items:end}
+.lead{padding:16px 0 12px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:6px 32px;align-items:end}
 .kicker{font-size:12px;color:var(--cyan)}
 .lead h1{font-size:clamp(20px,2vw,26px);line-height:1.35;color:var(--ink);font-weight:700;text-wrap:balance}
 .lead h1 .r{color:var(--red)}.lead h1 .a{color:var(--amber)}.lead h1 .c{color:var(--cyan)}
 .deck{grid-column:1;color:var(--mut);font-size:13px}
 .stamp{grid-row:1/span 3;grid-column:2;text-align:right;font-size:12px;color:var(--dim);line-height:1.7}
 .stamp b{display:block;font-size:20px;color:var(--ink);font-weight:500}
-.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
-.col{padding:14px 22px 16px;border-left:1px solid var(--rule);display:flex;flex-direction:column}
-.col:first-child{padding-left:0;border-left:0}
-.col:last-child{padding-right:0}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{--c:var(--cyan);--k:14px;--t:1.5px;position:relative;display:flex;flex-direction:column;padding:14px 18px 14px;border-radius:3px;
+ border:1px solid rgba(148,163,184,.07);
+ background:
+  linear-gradient(var(--c),var(--c)) top left/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) top left/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) top right/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) top right/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom left/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom left/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom right/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom right/var(--t) var(--k) no-repeat,
+  radial-gradient(120% 60% at 0 0,color-mix(in srgb,var(--c) 7%,transparent),transparent 70%),
+  rgba(148,163,184,.025)}
+.card .idx{position:absolute;top:-8px;right:18px;padding:0 6px;background:var(--bg);font:500 10.5px/16px "DejaVu Sans Mono",ui-monospace,monospace;letter-spacing:.12em;color:var(--c)}
+.card.c1{--c:#22d3ee}.card.c2{--c:#e8b45a}.card.c3{--c:#3ddc97}.card.c4{--c:#ff7a70}.card.c5{--c:#94a3b8}
+.cols>.card,.stack>.card:last-child{flex:1}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
 .sec h2{font-size:15px;color:var(--ink);font-weight:700}
 .sec h2 small{font-size:12px;color:var(--mut);font-weight:400;margin-left:8px}
@@ -71,7 +85,7 @@ a{color:inherit}
 .ptext{margin-top:8px;font-size:13px}
 .cond{margin-top:10px;padding-left:10px;border-left:2px solid var(--amber);font-size:12.5px;color:var(--ink2)}
 .cond em{font-style:normal;color:var(--amber);margin-right:4px}
-.qd{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+
 .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2px}
 .qc{border:1px solid var(--rule);border-radius:4px;padding:3px 8px;font-size:12px;color:var(--mut);line-height:1.45}
 .qc b{display:block;color:var(--ink2);font-weight:500}
@@ -87,13 +101,13 @@ a{color:inherit}
 .nextl li{display:grid;grid-template-columns:56px 1fr;font-size:13px;padding:2px 0}
 .nextl li.hd{display:block;color:var(--mut);font-size:12px}
 .nextl li b{color:var(--cyan);font-weight:500}
-.turns{padding:16px 0;border-bottom:1px solid var(--rule)}
+.turns{margin:14px 0}
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .tgrid div{padding:0 18px;border-left:1px solid var(--rule);font-size:13px}
 .tgrid div:first-child{padding-left:0;border-left:0}
 .tgrid h3{font-size:13px;color:var(--ink);font-weight:500;margin-bottom:4px}
 .tgrid p.n{font-size:12px;color:var(--dim);margin-top:4px}
-.subs{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--rule)}
+.subs{border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--rule)}
 .subs b{color:var(--ink);font-size:15px}
 .subs span{color:var(--mut);font-size:13px;margin-left:10px}
 details{padding:12px 0;color:var(--mut);font-size:12.5px;border-bottom:1px solid var(--rule)}
@@ -101,13 +115,13 @@ summary{cursor:pointer;color:var(--ink2);font-size:13px}
 details p{margin-top:8px;max-width:980px}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 0 28px;font-size:12px;color:var(--dim)}
 .tip{position:absolute;pointer-events:none;background:#111c31;border:1px solid var(--rule2);border-radius:6px;padding:5px 8px;font-size:12px;color:var(--ink2);white-space:nowrap}
-@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}.col:first-child{grid-column:1/-1;border-bottom:1px solid var(--rule);padding-right:0}.col:nth-child(2){padding-left:0;border-left:0}.tgrid{grid-template-columns:1fr 1fr;gap:14px 0}.tgrid div:nth-child(3){padding-left:0;border-left:0}}
-@media(max-width:680px){.wrap{padding:0 16px}.mast nav{display:none}.mast .wrap{justify-content:space-between}.logo span{display:none}.lead{grid-template-columns:1fr}.stamp{grid-row:auto;grid-column:1;text-align:left}.stamp b{display:inline;font-size:14px;margin:0 4px}.cols{grid-template-columns:1fr}.col{padding:14px 0!important;border-left:0!important;border-top:1px solid var(--rule)}.col:first-child{border-top:0}.arow{grid-template-columns:60px 50px minmax(0,1fr)}.aspark{display:none}.atext{grid-column:1/-1}.tgrid{grid-template-columns:1fr;gap:12px}.tgrid div{padding:0!important;border-left:0!important}}
+@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}#panel{grid-column:1/-1}.tgrid{grid-template-columns:1fr 1fr;gap:14px 0}.tgrid div:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:680px){.wrap{padding:0 16px}.mast nav{display:none}.mast .wrap{justify-content:space-between}.logo span{display:none}.lead{grid-template-columns:1fr}.stamp{grid-row:auto;grid-column:1;text-align:left}.stamp b{display:inline;font-size:14px;margin:0 4px}.cols{grid-template-columns:1fr}.card{padding:14px 14px}.arow{grid-template-columns:60px 50px minmax(0,1fr)}.aspark{display:none}.atext{grid-column:1/-1}.tgrid{grid-template-columns:1fr;gap:12px}.tgrid div{padding:0!important;border-left:0!important}}
 </style>
 </head>
 <body>
 <header class="mast"><div class="wrap">
-  <a class="logo" href="./"><b>谷哥看美股</b><span>AFQ Research · 宏观看板</span></a>
+  <a class="logo" href="./"><b>谷哥看美股</b><span>AFQ Research · 用大师的眼光看宏观</span></a>
   <a class="cta" href="https://newsletter.afqresearch.com" target="_blank" rel="noopener">订阅周报</a>
 </div></header>
 
@@ -120,27 +134,29 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   </section>
 
   <div class="cols">
-    <section class="col" id="panel">
+    <section class="card c1" id="panel"><span class="idx">01</span>
       <div class="sec"><h2>AFQ 跨资产看板<small>得分 −100 到 +100，≥ +30 偏多，≤ −30 偏空</small></h2></div>
       <div id="rows"></div>
       <p class="foot-note">右侧小折线是最近 6 个交易日的得分。股票一类衡量风险水平，不判断涨跌方向；债券方向针对美债价格。</p>
     </section>
 
-    <section class="col" id="cycle">
+    <div class="stack">
+    <section class="card c2" id="cycle"><span class="idx">02</span>
       <div class="sec"><h2>AFQ 周期钟摆<small>贪婪与恐惧之间</small></h2></div>
       <div class="pscale" id="pscale"></div>
       <div class="pends"><span>1 恐惧 · 进攻</span><span>10 贪婪 · 防守</span></div>
       <div class="pread"><b class="num" id="cy-r">—</b><span id="cy-p">—</span></div>
       <p class="ptext" id="cy-f"></p>
       <p class="cond"><em>转向</em><span id="cy-t"></span></p>
-      <div class="qd" id="quad">
+    </section>
+    <section class="card c3" id="quad"><span class="idx">03</span>
         <div class="sec"><h2>AFQ 宏观象限<small id="qsig">增长与通胀的方向</small></h2></div>
         <div class="qgrid" id="qgrid"></div>
         <p class="ptext" id="qnote"></p>
-      </div>
     </section>
+    </div>
 
-    <section class="col" id="fed">
+    <section class="card c4" id="fed"><span class="idx">04</span>
       <div class="sec"><h2>美联储利率路径<small>各次会议加息概率，%</small></h2></div>
       <div class="kv"><span>目标区间</span><span>立场</span><span>累计定价</span><b class="num" id="fd-range">—</b><b id="fd-stance">—</b><b class="num" id="fd-cum">—</b></div>
       <div class="fed" id="fed-chart" style="position:relative"></div>
@@ -149,7 +165,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     </section>
   </div>
 
-  <section class="turns" id="turns">
+  <section class="card c5 turns" id="turns"><span class="idx">05</span>
     <div class="sec"><h2>转向条件<small>出现什么，信号会换档</small></h2></div>
     <div class="tgrid" id="tgrid"></div>
   </section>
