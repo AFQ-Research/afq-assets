@@ -1,0 +1,240 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AFQ Research//谷哥看美股 本周市场日历//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:谷哥看美股 · 本周美股日历
+X-WR-TIMEZONE:America/New_York
+X-WR-CALDESC:每周一更新：美股本周的宏观数据、财报与重
+ 大事件。谷哥看美股 · afqresearch.com
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:STANDARD
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2026-11-30-0a4db4e3e805@afqresearch.com
+DTSTAMP:20261130T164207Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261204
+TRANSP:TRANSPARENT
+SUMMARY:【谷哥看美股】英伟达 GTC 华盛顿大会
+DESCRIPTION:事件｜黄仁勋预计缺席，周二14:00主题演讲由
+ 高管代讲\n\n本周日历：https://afqresearch.com/week/\n谷哥看
+ 美股 · afqresearch.com
+CATEGORIES:事件
+URL:https://afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-01-6d3059d3dd5e@afqresearch.com
+DTSTAMP:20261130T164207Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+TRANSP:TRANSPARENT
+SUMMARY:【谷哥看美股】黄仁勋赴众议院三委员会闭门问
+ 询
+DESCRIPTION:事件｜涉华安全调查，牵动英伟达风险溢价\n\n
+ 本周日历：https://afqresearch.com/week/\n谷哥看美股 · afqresea
+ rch.com
+CATEGORIES:事件
+URL:https://afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-01-1f0c18a34f27@afqresearch.com
+DTSTAMP:20261130T164207Z
+DTSTART;TZID=America/New_York:20261201T100000
+DTEND;TZID=America/New_York:20261201T103000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ISM 制造业 PMI（11月）
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥看美股】ISM 制造业 PMI（11月）
+DESCRIPTION:数据｜预期55.0，前值55.5；看物价分项能否回
+ 落\n\n本周日历：https://afqresearch.com/week/\n谷哥看美股 · a
+ fqresearch.com
+CATEGORIES:数据
+URL:https://afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-01-f37b51b0ab34@afqresearch.com
+DTSTAMP:20261130T164207Z
+DTSTART;TZID=America/New_York:20261201T100000
+DTEND;TZID=America/New_York:20261201T103000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:JOLTS 职位空缺（10月）
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥看美股】JOLTS 职位空缺（10月）
+DESCRIPTION:数据｜预期746万，前值752万；劳动力需求降温
+ 信号\n\n本周日历：https://afqresearch.com/week/\n谷哥看美股 
+ · afqresearch.com
+CATEGORIES:数据
+URL:https://afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-01-5625b7796734@afqresearch.com
+DTSTAMP:20261130T164207Z
+DTSTART;TZID=America/New_York:20261201T100000
+DTEND;TZID=America/New_York:20261201T103000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:鲍曼众院金融服务委员会作证
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥看美股】鲍曼众院金融服务委员会作证
+DESCRIPTION:事件｜银行监管松绑进度；静默期内不谈利率\
+ n\n本周日历：https://afqresearch.com/week/\n谷哥看美股 · afqre
+ search.com
+CATEGORIES:事件
+URL:https://afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-01-789a8bf21f79@afqresearch.com
+DTSTAMP:20261130T164207Z
+DTSTART;TZID=America/New_York:20261201T160500
+DTEND;TZID=America/New_York:20261201T163500
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Marvell（MRVL）财报
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:★ 【谷哥看美股】Marvell（MRVL）财报
+DESCRIPTION:财报｜定制AI芯片与光互连需求，检验AI资本开
+ 支\n\n本周日历：https://afqresearch.com/week/\n谷哥看美股 · a
+ fqresearch.com
+CATEGORIES:财报
+URL:https://afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-02-ab6f8cb22261@afqresearch.com
+DTSTAMP:20261130T164207Z
+DTSTART;TZID=America/New_York:20261202T081500
+DTEND;TZID=America/New_York:20261202T084500
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ADP 小非农（11月）
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥看美股】ADP 小非农（11月）
+DESCRIPTION:数据｜预期8.0万（大行7.5万），前值8.6万\n\n本
+ 周日历：https://afqresearch.com/week/\n谷哥看美股 · afqresearch
+ .com
+CATEGORIES:数据
+URL:https://afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-02-95ee45c218c8@afqresearch.com
+DTSTAMP:20261130T164207Z
+DTSTART;TZID=America/New_York:20261202T160500
+DTEND;TZID=America/New_York:20261202T163500
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Salesforce / Snowflake 财报
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥看美股】Salesforce / Snowflake 财报
+DESCRIPTION:财报｜软件股AI变现能力，检验SaaS估值修复\n\n
+ 本周日历：https://afqresearch.com/week/\n谷哥看美股 · afqresea
+ rch.com
+CATEGORIES:财报
+URL:https://afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-03-39a203d372a5@afqresearch.com
+DTSTAMP:20261130T164207Z
+DTSTART;TZID=America/New_York:20261203T080000
+DTEND;TZID=America/New_York:20261203T083000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dollar General / Kroger 财报
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥看美股】Dollar General / Kroger 财报
+DESCRIPTION:财报｜中低收入消费者压力，看必需消费韧性\
+ n\n本周日历：https://afqresearch.com/week/\n谷哥看美股 · afqre
+ search.com
+CATEGORIES:财报
+URL:https://afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-03-f92fe38a70fa@afqresearch.com
+DTSTAMP:20261130T164207Z
+DTSTART;TZID=America/New_York:20261203T100000
+DTEND;TZID=America/New_York:20261203T103000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ISM 服务业 PMI（11月）
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥看美股】ISM 服务业 PMI（11月）
+DESCRIPTION:数据｜预期54.6，前值54.5；物价分项73仍偏高\n\
+ n本周日历：https://afqresearch.com/week/\n谷哥看美股 · afqrese
+ arch.com
+CATEGORIES:数据
+URL:https://afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-03-e2153acfdfd3@afqresearch.com
+DTSTAMP:20261130T164207Z
+DTSTART;TZID=America/New_York:20261203T100000
+DTEND;TZID=America/New_York:20261203T103000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:黄仁勋参院银行委员会公开听证
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:★ 【谷哥看美股】黄仁勋参院银行委员会公开听
+ 证
+DESCRIPTION:事件｜AI芯片出口管制走向，影响半导体全板
+ 块\n\n本周日历：https://afqresearch.com/week/\n谷哥看美股 · a
+ fqresearch.com
+CATEGORIES:事件
+URL:https://afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-04-43aa8409f6dd@afqresearch.com
+DTSTAMP:20261130T164207Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+TRANSP:TRANSPARENT
+SUMMARY:【谷哥看美股】多晶硅 232 关税生效（15%）
+DESCRIPTION:事件｜叠加进口最低限价，光伏供应链成本重
+ 估\n\n本周日历：https://afqresearch.com/week/\n谷哥看美股 · a
+ fqresearch.com
+CATEGORIES:事件
+URL:https://afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-04-d0b3aad11152@afqresearch.com
+DTSTAMP:20261130T164207Z
+DTSTART;TZID=America/New_York:20261204T083000
+DTEND;TZID=America/New_York:20261204T090000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:11月非农就业 / 失业率
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:★ 【谷哥看美股】11月非农就业 / 失业率
+DESCRIPTION:数据｜预期9.0万（大行7.5–8万），前值16.5万\n
+ \n本周日历：https://afqresearch.com/week/\n谷哥看美股 · afqres
+ earch.com
+CATEGORIES:数据
+URL:https://afqresearch.com/week/
+END:VEVENT
+END:VCALENDAR
