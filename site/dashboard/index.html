@@ -70,6 +70,13 @@ a{color:inherit}
 .ptext{margin-top:8px;font-size:13px}
 .cond{margin-top:10px;padding-left:10px;border-left:2px solid var(--amber);font-size:12.5px;color:var(--ink2)}
 .cond em{font-style:normal;color:var(--amber);margin-right:4px}
+.qd{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2px}
+.qc{border:1px solid var(--rule);border-radius:4px;padding:3px 8px;font-size:12px;color:var(--mut);line-height:1.45}
+.qc b{display:block;color:var(--ink2);font-weight:500}
+.qc.on{border:1.5px solid var(--cyan);background:rgba(34,211,238,.08);color:var(--ink2)}
+.qc.on b{color:var(--cyan)}
+.qsig{font-size:12px;color:var(--mut);margin-top:6px}
 .kv{display:grid;grid-template-columns:repeat(3,auto);gap:2px 18px;margin:2px 0 10px;justify-content:start}
 .kv span{font-size:12px;color:var(--mut)}
 .kv b{font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap}
@@ -124,6 +131,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       <div class="pread"><b class="num" id="cy-r">—</b><span id="cy-p">—</span></div>
       <p class="ptext" id="cy-f"></p>
       <p class="cond"><em>转向</em><span id="cy-t"></span></p>
+      <div class="qd" id="quad">
+        <div class="sec"><h2>宏观象限<small id="qsig">增长与通胀的方向</small></h2></div>
+        <div class="qgrid" id="qgrid"></div>
+        <p class="ptext" id="qnote"></p>
+      </div>
     </section>
 
     <section class="col" id="fed">
@@ -145,6 +157,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     <summary>方法说明与声明</summary>
     <p>AFQ 跨资产 Panel：框架借鉴了 Stanley Druckenmiller 在多次公开访谈中强调的原则：流动性和央行优先，跨资产相互印证，不用估值择时。综合得分 = 该类全部指标信号（利多 +1、中性 0、利空 −1）的平均值 ×100。</p>
     <p>周期钟摆：框架借鉴了 Howard Marks 在备忘录和《Mastering the Market Cycle》中提出的周期钟摆思想：判断市场此刻在贪婪与恐惧之间的位置，而不是预测下一步。读数是按清单打分后的判断，周期样本太少，没有统计检验。</p>
+    <p>宏观象限：框架借鉴了 Ray Dalio 以经济增长和通胀两个维度划分宏观环境的思路。用最近 3 个月均值对比 12 个月均值近似方向，月度数据，比行情滞后一到两个月；是环境分类，不是收益预测。</p>
     <p>具体指标、阈值和回测由 AFQ Research 独立完成，与上述人士及其机构无关。股票一类的回测显示，得分对之后的波动和回撤有区分度、对涨跌方向没有。本页内容是框架信号与观察，不构成投资建议。</p>
   </details>
 
@@ -187,6 +200,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     $('cy-r').textContent=D.cycle.reading+'/10';$('cy-p').textContent=D.cycle.posture+' · '+D.cycle.label;
     $('cy-f').textContent=D.cycle.feature;$('cy-t').textContent=D.cycle.turn;
 
+    const Q=D.quad;if(Q){const G=$('qgrid');G.replaceChildren();
+      Q.cells.forEach(c=>{const e=h('div','qc'+(c[0]===Q.code?' on':''));e.title=c[1]+'，顺风：'+c[2];e.append(h('b','',c[1]),document.createTextNode('顺风：'+c[2]));G.append(e);});
+      $('qsig').textContent=Q.month+' · 增长 '+Q.g_up+'/3 上行，通胀 '+Q.i_up+'/3 上行';
+      $('qnote').textContent=Q.note;}
     $('fd-range').textContent=D.fed.range;$('fd-stance').textContent=D.fed.stance;
     const last=D.fed.path[D.fed.path.length-1];$('fd-cum').textContent='+'+Math.round(last[2])+'bp';
     const F=$('fed-chart');F.replaceChildren();
