@@ -6,4 +6,4 @@
 部署：Cloudflare Pages 连接本仓库，构建命令留空，输出目录 `site`，自定义域名 afqresearch.com（或子路径）。
 
 ## 每日更新
-`scripts/build_latest.py <输入目录>`：从私有看板导出的 history / fed_market / fed_view / cycle_view / macro 五个数据集，加上本次写好的公开文案 text.json，生成 `site/dashboard/data/latest.json`。由定时任务每个交易日美东 19:07 运行并推送，Cloudflare 自动重新部署。
+`scripts/build_latest.py <输入目录>`：从私有看板导出的 history / fed_market / fed_view / cycle_view / macro 五个数据集，加上本次写好的公开文案 text.json，生成 `site/dashboard/data/latest.json`。由定时任务每个交易日美东 16:47 运行并推送（上游四类得分和美联储两个任务 16:23 运行），Cloudflare 自动重新部署。
