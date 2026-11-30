@@ -4,3 +4,6 @@
 - `dashboard/data/latest.json`：由定时任务从私有看板导出的派生结果（得分、档位、钟摆读数、利率路径），不含原始行情。
 
 部署：Cloudflare Pages 连接本仓库，构建命令留空，输出目录 `site`，自定义域名 afqresearch.com（或子路径）。
+
+## 每日更新
+`scripts/build_latest.py <输入目录>`：从私有看板导出的 history / fed_market / fed_view / cycle_view / macro 五个数据集，加上本次写好的公开文案 text.json，生成 `site/dashboard/data/latest.json`。由定时任务每个交易日美东 19:07 运行并推送，Cloudflare 自动重新部署。
