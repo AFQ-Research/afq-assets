@@ -3,7 +3,7 @@
 产出：
   calendar_<周一>.png        X 用竖图 1080x1350（2 倍清晰度）
   afq-week-<周一>.ics         本周日历（存档，供下载）
-  afq-week.ics               同内容，固定文件名（供订阅，每周覆盖）
+  afq-sub-<令牌>.ics          同内容，固定文件名（自动更新订阅用，只在周报和欢迎邮件里给出，不放网页）
   index.html                 网站 /week/ 页面（列表 + 下载 + 订阅 + 单条加入 Google 日历）
 所有时间按美东（America/New_York）。网站地址：dashboard.afqresearch.com/week"""
 import datetime as dt, hashlib, html, json, os, subprocess, sys, tempfile, urllib.parse
@@ -17,6 +17,7 @@ HOST = "dashboard.afqresearch.com"
 SITE = f"https://{HOST}/week/"
 BRAND = "谷哥看美股 · afqresearch.com"
 monday = W["week_start"]
+SUB_FILE = "afq-sub-64277ad0.ics"  # 订阅文件名固定不变，改了会让已订阅的读者失效；只在周报和欢迎邮件里给出，不放网页
 TH = W.get("themes", {})
 
 
@@ -75,7 +76,7 @@ for i, e in enumerate(EV):
           f"CATEGORIES:{ics_text(e['cat'])}", f"URL:{SITE}", "END:VEVENT"]
 L.append("END:VCALENDAR")
 ics = "\r\n".join(fold(x) for x in L) + "\r\n"
-for name in (f"afq-week-{monday}.ics", "afq-week.ics"):
+for name in (f"afq-week-{monday}.ics", SUB_FILE):
     open(os.path.join(outdir, name), "w", encoding="utf-8", newline="").write(ics)
 
 # ---------- 共用样式 ----------
@@ -84,6 +85,8 @@ RANGE = f"{md(W['week_start'])}–{md(W['week_end'])}"
 
 
 def tlabel(e):
+    if e.get("tl"):
+        return e["tl"]
     if e.get("allday"):
         return "全天" if not e.get("end") else f"至{wd(e['end'])}"
     return e["time"]
@@ -187,7 +190,7 @@ h1{{font-size:clamp(26px,4.4vw,38px);line-height:1.2;margin:18px 0 10px;color:#f
 .sub{{color:#94a3b8;font-size:15px}} .pill{{display:inline-block;border:1.5px solid #22d3ee;color:#67e8f9;border-radius:999px;padding:1px 12px;font-size:13px;margin-right:8px}}
 .btns{{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 8px}}
 .btn{{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none}}
-.b1{{background:#22d3ee;color:#04202a}} .b2{{border:1.5px solid #22d3ee;color:#67e8f9}}
+.b1{{background:#22d3ee;color:#04202a}} .b2{{border:1.5px solid #22d3ee;color:#67e8f9}} .b3{{border:1.5px solid rgba(148,163,184,.45);color:#e2e8f0}}
 .hint{{font-size:13px;color:#64748b}}
 .card{{margin-top:22px;border:1.5px solid rgba(148,163,184,.2);border-radius:12px;background:linear-gradient(180deg,rgba(30,41,59,.45),rgba(15,23,42,.72));padding:4px 20px 14px}}
 h3{{margin:16px 0 4px;padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,.22);font-size:15px;color:#64748b;font-weight:600}} h3 b{{font-size:19px;color:#f8fafc;margin-right:6px}} h3 .th{{margin-left:12px;color:#7fa6c4;font-weight:400}}
@@ -202,15 +205,15 @@ li.star{{border-left:3px solid #ff5a4e;padding-left:10px;margin-left:-13px;backg
 footer{{margin-top:36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;color:#64748b}} footer a{{color:#94a3b8}}
 @media(max-width:600px){{li{{grid-template-columns:54px minmax(0,1fr)}} .c{{display:none}} .g{{grid-column:2;justify-self:start}}}}
 </style></head><body><main>
-<div class="top"><a href="/">谷哥看美股 · AFQ Research</a><span>afqresearch.com</span></div>
+<div class="top"><a href="https://afqresearch.com">谷哥看美股 · AFQ Research</a><a href="https://afqresearch.com">afqresearch.com</a></div>
 <h1>{esc(W["headline"])}</h1>
 <div class="sub"><span class="pill">THIS WEEK / {RANGE}</span>美东时间 · 每周一更新</div>
 <div class="btns"><a class="btn b1" href="afq-week-{monday}.ics" download>⬇ 下载本周日历（.ics）</a>
-<a class="btn b2" href="webcal://{HOST}/week/afq-week.ics">订阅：每周自动更新</a></div>
-<div class="hint">苹果日历、Outlook 打开 .ics 即可导入；Google 日历可用每条右侧的按钮单独加入，或在"其他日历 → 通过网址添加"中粘贴 {SITE}afq-week.ics 订阅。</div>
+<a class="btn b2" href="https://newsletter.afqresearch.com/subscribe">订阅周报，获取自动更新日历</a>
+<a class="btn b3" href="https://x.com/intent/follow?screen_name=GrantJiao" target="_blank" rel="noopener">关注 @GrantJiao</a></div>
+<div class="hint">苹果日历、Outlook：打开下载的 .ics 即可一次加入全部。Google 日历：在电脑网页版"设置 → 导入和导出"中导入 .ics，可一次加入全部；手机上可用每条右侧的按钮单独加入。不想每周回来下载？免费订阅《谷哥看美股》周报，欢迎邮件里有一次订阅、每周自动更新的日历链接。</div>
 <div class="card">{items}</div>
 <p class="take">{esc(W["takeaway"])} <em>{esc(W.get("next", ""))}</em></p>
-<div class="img"><img src="calendar_{monday}.png" alt="本周美股日历 {RANGE}"></div>
 <footer><span>AFQ RESEARCH · 这是框架观察，不是投资建议</span><span>谷哥看美股 · <a href="https://x.com/GrantJiao">@GrantJiao</a> · <a href="https://newsletter.afqresearch.com">Newsletter</a></span></footer>
 </main></body></html>'''
 open(os.path.join(outdir, "index.html"), "w", encoding="utf-8").write(page)
