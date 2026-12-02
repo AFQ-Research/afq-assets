@@ -37,7 +37,7 @@ def score(v, a):
     c, n, h = a
     s = (v - n) / (h - n) * 100 if (v - n) * (h - n) >= 0 else -(v - n) / (c - n) * 100
     return max(-100, min(100, round(s)))
-BANDS = [(50, "过热", 2), (20, "偏紧", 1), (-20, "平衡", 0), (-50, "降温", -1), (-101, "走弱", -2)]
+BANDS = [(50, "过热", 2), (20, "偏热", 1), (-20, "温和", 0), (-50, "偏冷", -1), (-101, "过冷", -2)]
 band = lambda x: next((n, t) for lo, n, t in BANDS if x >= lo)
 def combine(vals):
     ps = {}
