@@ -9,6 +9,7 @@ AFQ 劳动力冷热指数: 12 components, each mapped piecewise-linearly from (c
 to -100 / 0 / +100 and clamped; 4 pillars = mean of their components; index = mean of pillars.
 Only derived readings are published."""
 import csv, datetime as dt, json, os, sys
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site/labor/data/latest.json")
@@ -132,7 +133,9 @@ TURN = {"jobs": ("非农三个月均值跌破 2.5 万，或 Sahm 升到 0.3 以�
         "flow": ("空缺/失业跌破 0.8，离职率回到 1.8% 以下", "空缺/失业回到 1.3 以上，离职率回到 2.6%"),
         "wage": ("工资追踪跌破 3.3%，时薪同比低于 3%", "工资追踪回到 4.5% 以上，雇佣成本指数同比升过 4%")}
 out = dict(
-    built=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), asof_week=asof_week, asof_month=asof_month,
+    built=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+    updated=dt.datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d"), asof_week=asof_week, asof_month=asof_month,
+    asof_jolts=per.get("vu"),
     index=dict(value=idx, band=name, tone=tone, prev=prev, chg_3m=None if h3 is None else idx - h3),
     headline=T.get("headline") or old.get("headline", ""), read=T.get("read") or old.get("read", ""),
     pillars=pillars, hist=hist, nfp=[[r['month'], r['nfp_chg'], r['nfp_3m']] for r in M if r.get('nfp_chg') is not None][-13:], tiles=tiles, alt=alt, next_nfp=nextnfp,
