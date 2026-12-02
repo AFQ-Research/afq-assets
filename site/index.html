@@ -164,7 +164,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 @media(max-width:680px){.ihead{grid-template-columns:1fr}.gauge{max-width:240px}}
 
 .lead{grid-template-columns:1fr}
-.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
 .hub .card{text-decoration:none;min-height:190px}
 .hub .card:hover{background-color:rgba(148,163,184,.06)}
 .hub p.d{font-size:13px;color:var(--mut);margin-top:2px}
@@ -177,13 +177,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 <body>
 <header class="mast"><div class="wrap">
   <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ Research · 用大师的眼光看宏观</span></a>
-  <nav><a href="/macro/">宏观</a><a href="/labor/">劳动力</a><a href="/week/">本周日历</a></nav>
+  <nav><a href="/macro/">宏观</a><a href="/stress/">压力</a><a href="/labor/">劳动力</a><a href="/week/">本周日历</a></nav>
   <a class="cta" href="https://newsletter.afqresearch.com" target="_blank" rel="noopener">订阅周报</a>
 </div></header>
 <main class="wrap">
   <section class="lead">
     <p class="kicker">AFQ Research 公开看板</p>
-    <h1 class="serif">用框架看市场：宏观、劳动力和本周要发生的事</h1>
+    <h1 class="serif">用框架看市场：宏观、压力、劳动力和本周要发生的事</h1>
     <p class="deck">每个看板一个地址，# 后面可以直达具体模块。这是框架信号与观察，不是投资建议。</p>
   </section>
   <div class="hub">
@@ -193,13 +193,19 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       <div class="live" id="m-live">—</div>
       <div class="u">/macro/ · #panel #cycle #quad #fed</div>
     </a>
-    <a class="card c2" href="/labor/"><span class="idx">02</span>
+    <a class="card c4" href="/stress/"><span class="idx">02</span>
+      <div class="sec"><h2>跨资产压力热力图</h2></div>
+      <p class="d">信用、波动、趋势与广度、周期四组 16 个指标，和过去两年比压力在哪里累积。每个交易日收盘后更新。</p>
+      <div class="live" id="s-live">—</div>
+      <div class="u">/stress/ · #heat #score #trend #groups</div>
+    </a>
+    <a class="card c2" href="/labor/"><span class="idx">03</span>
       <div class="sec"><h2>劳动力市场观察</h2></div>
       <p class="d">AFQ 劳动力冷热指数，四个分项、关键读数和衰退警戒。有新数据公布就更新。</p>
       <div class="live" id="l-live">—</div>
       <div class="u">/labor/ · #index #readings #surveys #payrolls</div>
     </a>
-    <a class="card c3" href="/week/"><span class="idx">03</span>
+    <a class="card c3" href="/week/"><span class="idx">04</span>
       <div class="sec"><h2>本周美股日历</h2></div>
       <p class="d">本周的宏观数据、财报和重大事件，可一键存入手机日历。每周一早上更新。</p>
       <div class="live">一键订阅，自动更新</div>
@@ -216,6 +222,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   fetch('/macro/data/latest.json',{cache:'no-cache'}).then(r=>r.json()).then(D=>{
     const neg=D.panel.filter(p=>p.score<=-30).length;
     put('m-live',[[D.cycle.reading+'/10','#e8b45a'],['周期钟摆 '+D.cycle.posture+' · '+neg+' 类资产偏空或风险偏高']]);}).catch(()=>{});
+  fetch('/stress/data/latest.json',{cache:'no-cache'}).then(r=>r.json()).then(D=>{
+    const v=D.summary.avg,c=v>=8.5?'#ff5a4e':v>=6.5?'#ff8a5c':v>=4.5?'#e8b45a':v>=2.5?'#7ec8f0':'#3ddc97';
+    put('s-live',[[v.toFixed(1)+'/10',c],['压力平均分 · '+D.summary.level+'，'+D.summary.high+' 项在 7 分以上']]);}).catch(()=>{});
   const BC=[[50,'#ff7a45'],[20,'#e8b45a'],[-20,'#94a3b8'],[-50,'#7ec8f0'],[-101,'#5b8def']];
   fetch('/labor/data/latest.json',{cache:'no-cache'}).then(r=>r.json()).then(D=>{
     const v=D.index.value;put('l-live',[[sg(v),BC.find(b=>v>=b[0])[1]],['冷热指数 · '+D.index.band]]);}).catch(()=>{});

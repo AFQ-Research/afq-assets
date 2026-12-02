@@ -21,3 +21,7 @@
 ## 劳动力市场观察
 - `labor/`：AFQ 劳动力冷热指数公开页，公开地址 https://dashboard.afqresearch.com/labor/ ，读取 `labor/data/latest.json`。模块：#index #readings #surveys #payrolls #turns。
 - `scripts/build_labor.py <输入目录>`：输入为私有看板劳动力页的四个数据集（lab_m / lab_w / lab_q / lab_alt）、FRED 申领月均 wm.csv 和本次公开文案 text.json。由定时任务每个工作日美东 8:47 和 10:47 运行（紧跟 8:30 和 10:00 的数据发布），只有数据有变化才提交；`updated` 是最近一次有新数据的日期。
+
+## 跨资产压力热力图 /stress/
+- `stress/index.html` 读取 `stress/data/latest.json`。模块：#heat #score #trend #groups。
+- `scripts/build_stress.py <输入目录>`：输入为 24 个行情序列的原始回答（每个一份 <key>.json，或 <key>_close.txt），输出只含分数、档位和派生读数，不含行情序列。计算逐行移植自私有看板 heat.js 的 rbStress()，两边规则改动时要同步。由定时任务每个交易日美东 17:07 运行并推送。
