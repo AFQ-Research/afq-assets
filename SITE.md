@@ -20,4 +20,4 @@
 
 ## 劳动力市场观察
 - `labor/`：AFQ 劳动力冷热指数公开页，公开地址 https://dashboard.afqresearch.com/labor/ ，读取 `labor/data/latest.json`。模块：#index #readings #surveys #payrolls #turns。
-- `scripts/build_labor.py <输入目录>`：输入为私有看板劳动力页的四个数据集（lab_m / lab_w / lab_q / lab_alt）、FRED 申领月均 wm.csv 和本次公开文案 text.json。由每周五 8:47（美东）的定时任务运行并推送，紧跟 8:30 的非农和周四的申领数据。
+- `scripts/build_labor.py <输入目录>`：输入为私有看板劳动力页的四个数据集（lab_m / lab_w / lab_q / lab_alt）、FRED 申领月均 wm.csv 和本次公开文案 text.json。由定时任务每个工作日美东 8:47 和 10:47 运行（紧跟 8:30 和 10:00 的数据发布），只有数据有变化才提交；`updated` 是最近一次有新数据的日期。
