@@ -1,1 +1,225 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/dashboard/"><link rel="canonical" href="/dashboard/"><title>AFQ Research</title></head><body><a href="/dashboard/">AFQ 宏观看板</a></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>谷哥看美股 · AFQ Research 看板</title>
+<meta name="description" content="AFQ Research 公开看板：用大师的眼光看宏观、劳动力市场观察、本周美股日历。">
+<meta property="og:title" content="谷哥看美股 · AFQ Research 看板">
+<meta property="og:description" content="宏观、劳动力与本周日历，定期更新。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 与 /macro/ 同一版式：深蓝夜底、细线分隔、角标卡片。
+   温度色：蓝=偏冷，灰=平衡，琥珀/橙=偏热；红只用于衰退警戒。 */
+
+/* VOICE  冷静、密、像财经报纸的图表版
+   IDEA   一张周末出版的宏观版面：标题一句，三栏，细线分隔
+   PICTURE 四类资产得分条 + 钟摆刻度 + 加息概率柱
+   COLOUR 深蓝夜底，红=偏空，绿=偏多，青=当前，琥珀=条件
+   LAYOUT 首屏三栏，滚动后是转向条件和方法 */
+:root{--bg:#0a1120;--ink:#eef2f7;--ink2:#c9d3e0;--mut:#8a98ad;--dim:#5d6b80;--rule:rgba(148,163,184,.16);--rule2:rgba(148,163,184,.28);--red:#ff5a4e;--green:#3ddc97;--cyan:#22d3ee;--amber:#e8b45a}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink2);font:14px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.num{font-family:"DejaVu Sans","SF Pro Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.serif{font-family:"Noto Serif SC","Songti SC",serif}
+a{color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.mast{border-bottom:1px solid var(--rule2)}
+.mast .wrap{display:flex;align-items:center;gap:18px;height:46px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
+.logo b{font-size:16px;color:var(--ink)}
+.logo span{font-size:12px;color:var(--mut)}
+.mast nav{display:flex;gap:16px;margin-left:auto;font-size:13px}
+.mast nav a{color:var(--mut);text-decoration:none}
+.mast nav a:hover{color:var(--ink)}
+.cta{margin-left:auto;padding:4px 12px;border:1px solid var(--cyan);border-radius:999px;color:#7ee8f8;text-decoration:none;font-size:13px;white-space:nowrap}
+.cta:hover{background:rgba(34,211,238,.1)}
+.lead{padding:16px 0 12px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:6px 32px;align-items:end}
+.kicker{font-size:12px;color:var(--cyan)}
+.lead h1{font-size:clamp(20px,2vw,26px);line-height:1.35;color:var(--ink);font-weight:700;text-wrap:balance}
+.lead h1 .r{color:var(--red)}.lead h1 .a{color:var(--amber)}.lead h1 .c{color:var(--cyan)}
+.deck{grid-column:1;color:var(--mut);font-size:13px}
+.stamp{grid-row:1/span 3;grid-column:2;text-align:right;font-size:12px;color:var(--dim);line-height:1.7}
+.stamp b{display:block;font-size:20px;color:var(--ink);font-weight:500}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{--c:var(--cyan);--k:14px;--t:1.5px;position:relative;display:flex;flex-direction:column;padding:14px 18px 14px;border-radius:3px;
+ border:1px solid rgba(148,163,184,.07);
+ background:
+  linear-gradient(var(--c),var(--c)) top left/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) top left/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) top right/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) top right/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom left/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom left/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom right/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom right/var(--t) var(--k) no-repeat,
+  radial-gradient(120% 60% at 0 0,color-mix(in srgb,var(--c) 7%,transparent),transparent 70%),
+  rgba(148,163,184,.025)}
+.card .idx{position:absolute;top:-8px;right:18px;padding:0 6px;background:var(--bg);font:500 10.5px/16px "DejaVu Sans Mono",ui-monospace,monospace;letter-spacing:.12em;color:var(--c)}
+.card.c1{--c:#22d3ee}.card.c2{--c:#e8b45a}.card.c3{--c:#3ddc97}.card.c4{--c:#ff7a70}.card.c5{--c:#94a3b8}
+.cols>.card,.stack>.card:last-child{flex:1}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.sec h2{font-size:15px;color:var(--ink);font-weight:700}
+.sec h2 small{font-size:12px;color:var(--mut);font-weight:400;margin-left:8px}
+.arow{display:grid;grid-template-columns:72px 58px minmax(0,1fr) 96px;gap:4px 14px;padding:10px 0;border-top:1px solid var(--rule);align-items:center}
+#rows{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.arow:first-child{border-top:0;padding-top:2px}
+.aname{font-weight:500;color:var(--ink);font-size:15px}
+.ascore{font-size:22px;font-weight:700;text-align:right;line-height:1}
+.abar{position:relative;height:8px;border-radius:4px;background:rgba(148,163,184,.13)}
+.abar i{position:absolute;top:0;height:8px;border-radius:4px}
+.abar .mid{position:absolute;left:50%;top:-3px;width:1px;height:14px;background:var(--dim)}
+.abar .th{position:absolute;top:-1px;width:1px;height:10px;background:rgba(148,163,184,.4)}
+.aspark svg{display:block;width:100%;height:24px}
+.atext{grid-column:2/span 3;font-size:13px;color:var(--ink2);line-height:1.55}
+.st{display:inline-block;font-size:12px;padding:0 7px;border-radius:4px;margin-right:6px;border:1px solid;line-height:1.6}
+.st.bear{color:var(--red);border-color:rgba(255,90,78,.5)}.st.bull{color:var(--green);border-color:rgba(61,220,151,.5)}.st.flat{color:var(--ink2);border-color:var(--rule2)}
+.bear{color:var(--red)}.bull{color:var(--green)}.flat{color:var(--ink)}
+.foot-note{font-size:12px;color:var(--dim);margin-top:auto;padding-top:8px}
+.pscale{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:8px 0 6px}
+.pscale span{height:26px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
+.pscale span.on{color:#0a1120;font-weight:700;font-size:14px;outline:2px solid var(--ink);outline-offset:1px}
+.pends{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.pread{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+.pread b{font-size:28px;line-height:1;color:var(--amber)}
+.pread span{color:var(--ink);font-weight:500}
+.ptext{margin-top:8px;font-size:13px}
+.cond{margin-top:10px;padding-left:10px;border-left:2px solid var(--amber);font-size:12.5px;color:var(--ink2)}
+.cond em{font-style:normal;color:var(--amber);margin-right:4px}
+
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2px}
+.qc{border:1px solid var(--rule);border-radius:4px;padding:3px 8px;font-size:12px;color:var(--mut);line-height:1.45}
+.qc b{display:block;color:var(--ink2);font-weight:500}
+.qc.on{border:1.5px solid var(--cyan);background:rgba(34,211,238,.08);color:var(--ink2)}
+.qc.on b{color:var(--cyan)}
+.qsig{font-size:12px;color:var(--mut);margin-top:6px}
+.kv{display:grid;grid-template-columns:repeat(3,auto);gap:2px 18px;margin:2px 0 10px;justify-content:start}
+.kv span{font-size:12px;color:var(--mut)}
+.kv b{font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap}
+.fed svg{display:block;width:100%;height:auto}
+.fread{font-size:13px;margin:8px 0 12px}
+.nextl{list-style:none;margin-top:auto;border-top:1px solid var(--rule);padding-top:8px}
+.nextl li{display:grid;grid-template-columns:56px 1fr;font-size:13px;padding:2px 0}
+.nextl li.hd{display:block;color:var(--mut);font-size:12px}
+.nextl li b{color:var(--cyan);font-weight:500}
+.turns{margin:14px 0}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tgrid div{padding:0 18px;border-left:1px solid var(--rule);font-size:13px}
+.tgrid div:first-child{padding-left:0;border-left:0}
+.tgrid h3{font-size:13px;color:var(--ink);font-weight:500;margin-bottom:4px}
+.tgrid p.n{font-size:12px;color:var(--dim);margin-top:4px}
+.subs{border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--rule)}
+.subs b{color:var(--ink);font-size:15px}
+.subs span{color:var(--mut);font-size:13px;margin-left:10px}
+details{padding:12px 0;color:var(--mut);font-size:12.5px;border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;color:var(--ink2);font-size:13px}
+details p{margin-top:8px;max-width:980px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 0 28px;font-size:12px;color:var(--dim)}
+.tip{position:absolute;pointer-events:none;background:#111c31;border:1px solid var(--rule2);border-radius:6px;padding:5px 8px;font-size:12px;color:var(--ink2);white-space:nowrap}
+@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}#panel{grid-column:1/-1}.tgrid{grid-template-columns:1fr 1fr;gap:14px 0}.tgrid div:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:680px){.wrap{padding:0 16px}.mast nav{display:none}.mast .wrap{justify-content:space-between}.logo span{display:none}.lead{grid-template-columns:1fr}.stamp{grid-row:auto;grid-column:1;text-align:left}.stamp b{display:inline;font-size:14px;margin:0 4px}.cols{grid-template-columns:1fr}.card{padding:14px 14px}.arow{grid-template-columns:60px 50px minmax(0,1fr)}.aspark{display:none}.atext{grid-column:1/-1}.tgrid{grid-template-columns:1fr;gap:12px}.tgrid div{padding:0!important;border-left:0!important}}
+
+.mast nav{margin-left:28px}.mast nav a.on{color:var(--ink)}
+.lead h1 .t2{color:#ff7a45}.lead h1 .t1{color:var(--amber)}.lead h1 .t0{color:var(--ink)}.lead h1 .tm1{color:#7ec8f0}.lead h1 .tm2{color:#5b8def}
+.cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.95fr)}
+.ihead{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center}
+.gauge svg{display:block;width:100%;height:auto}
+.ibig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ibig b{font-size:40px;line-height:1;font-weight:700}
+.ibig span{font-size:18px;font-weight:700}
+.ichg{display:flex;gap:16px;font-size:12px;color:var(--mut);margin:6px 0 6px}
+.ichg b{color:var(--ink);font-weight:500;margin-left:4px}
+.iread{font-size:13px;color:var(--ink2);line-height:1.6}
+.hchart{position:relative;margin:10px 0 2px}
+.hchart svg{display:block;width:100%;height:auto}
+.plist{margin-top:6px}
+.prow{display:grid;grid-template-columns:78px 44px minmax(0,1fr);gap:2px 12px;padding:7px 0;border-top:1px solid var(--rule);align-items:center}
+.pname{font-weight:500;color:var(--ink);font-size:14px}
+.pscore{font-size:18px;font-weight:700;text-align:right;line-height:1}
+.pitems{grid-column:2/span 2;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12px;color:var(--mut)}
+.pitems b{font-weight:500;margin-left:3px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.tile{padding:7px 0;border-top:1px solid var(--rule)}
+.tile:nth-child(-n+2){border-top:0;padding-top:0}
+.tile span{display:block;font-size:12px;color:var(--mut)}
+.tile b{font-size:20px;color:var(--ink);font-weight:500;line-height:1.3}
+.tile b small{font-size:12px;color:var(--mut);font-weight:400;margin-left:3px}
+.tile i{display:block;font-style:normal;font-size:11.5px;color:var(--dim)}
+.alt{list-style:none}
+.alt li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:5px 0;border-top:1px solid var(--rule);font-size:12.5px}
+.alt li:first-child{border-top:0;padding-top:0}
+.alt li b{font-weight:500;color:var(--ink);text-align:right;white-space:nowrap}
+.alt li i{grid-column:1/-1;font-style:normal;font-size:11.5px;color:var(--dim)}
+.nfpc{position:relative}.nfpc svg{display:block;width:100%;height:auto}.sl{font-size:12px;color:var(--mut);margin:10px 0 2px}
+.sahm svg{display:block;width:100%;height:auto}
+.cons{margin:10px 0 4px;padding:8px 10px;border:1px solid var(--rule2);border-radius:4px}
+.cons span{font-size:12px;color:var(--mut)}
+.cons b{display:block;font-size:22px;color:var(--ink);font-weight:500;line-height:1.3}
+.cons p{font-size:12.5px;color:var(--ink2)}
+.tgrid .c{color:#7ec8f0}.tgrid .h{color:#ff9a6e}
+@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}#index{grid-column:1/-1}}
+@media(max-width:680px){.cols{grid-template-columns:1fr}}
+@media(max-width:680px){.ihead{grid-template-columns:1fr}.gauge{max-width:240px}}
+
+.lead{grid-template-columns:1fr}
+.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.hub .card{text-decoration:none;min-height:190px}
+.hub .card:hover{background-color:rgba(148,163,184,.06)}
+.hub p.d{font-size:13px;color:var(--mut);margin-top:2px}
+.hub .live{margin-top:auto;padding-top:12px;font-size:15px;color:var(--ink)}
+.hub .live b{font-size:26px;font-weight:700;margin-right:6px}
+.hub .u{font-size:12px;color:var(--dim);margin-top:6px;font-family:"DejaVu Sans Mono",ui-monospace,monospace}
+@media(max-width:900px){.hub{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ Research · 用大师的眼光看宏观</span></a>
+  <nav><a href="/macro/">宏观</a><a href="/labor/">劳动力</a><a href="/week/">本周日历</a></nav>
+  <a class="cta" href="https://newsletter.afqresearch.com" target="_blank" rel="noopener">订阅周报</a>
+</div></header>
+<main class="wrap">
+  <section class="lead">
+    <p class="kicker">AFQ Research 公开看板</p>
+    <h1 class="serif">用框架看市场：宏观、劳动力和本周要发生的事</h1>
+    <p class="deck">每个看板一个地址，# 后面可以直达具体模块。这是框架信号与观察，不是投资建议。</p>
+  </section>
+  <div class="hub">
+    <a class="card c1" href="/macro/"><span class="idx">01</span>
+      <div class="sec"><h2>用大师的眼光看宏观</h2></div>
+      <p class="d">跨资产看板、周期钟摆、宏观象限、美联储利率路径。每个交易日收盘后更新。</p>
+      <div class="live" id="m-live">—</div>
+      <div class="u">/macro/ · #panel #cycle #quad #fed</div>
+    </a>
+    <a class="card c2" href="/labor/"><span class="idx">02</span>
+      <div class="sec"><h2>劳动力市场观察</h2></div>
+      <p class="d">AFQ 劳动力冷热指数，四个分项、关键读数和衰退警戒。每周五早上数据公布后更新。</p>
+      <div class="live" id="l-live">—</div>
+      <div class="u">/labor/ · #index #readings #surveys #payrolls</div>
+    </a>
+    <a class="card c3" href="/week/"><span class="idx">03</span>
+      <div class="sec"><h2>本周美股日历</h2></div>
+      <p class="d">本周的宏观数据、财报和重大事件，可一键存入手机日历。每周一早上更新。</p>
+      <div class="live">一键订阅，自动更新</div>
+      <div class="u">/week/</div>
+    </a>
+  </div>
+  <div class="subs" style="margin-top:14px"><div><b>每周日早上，一封邮件讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com" target="_blank" rel="noopener">免费订阅</a></div>
+  <footer><span>AFQ RESEARCH · 这是框架观察，不是投资建议</span><span>谷哥看美股 · afqresearch.com</span></footer>
+</main>
+<script>
+{
+  const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
+  const put=(id,parts)=>{const e=document.getElementById(id);e.replaceChildren();parts.forEach(([t,c])=>{if(c){const b=document.createElement('b');b.textContent=t;b.style.color=c;e.append(b);}else e.append(document.createTextNode(t));});};
+  fetch('/macro/data/latest.json',{cache:'no-cache'}).then(r=>r.json()).then(D=>{
+    const neg=D.panel.filter(p=>p.score<=-30).length;
+    put('m-live',[[D.cycle.reading+'/10','#e8b45a'],['周期钟摆 '+D.cycle.posture+' · '+neg+' 类资产偏空或风险偏高']]);}).catch(()=>{});
+  const BC=[[50,'#ff7a45'],[20,'#e8b45a'],[-20,'#94a3b8'],[-50,'#7ec8f0'],[-101,'#5b8def']];
+  fetch('/labor/data/latest.json',{cache:'no-cache'}).then(r=>r.json()).then(D=>{
+    const v=D.index.value;put('l-live',[[sg(v),BC.find(b=>v>=b[0])[1]],['冷热指数 · '+D.index.band]]);}).catch(()=>{});
+}
+</script>
+</body>
+</html>

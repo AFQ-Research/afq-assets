@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* 与 /dashboard/ 同一版式：深蓝夜底、细线分隔、角标卡片。
+/* 与 /macro/ 同一版式：深蓝夜底、细线分隔、角标卡片。
    温度色：蓝=偏冷，灰=平衡，琥珀/橙=偏热；红只用于衰退警戒。 */
 
 /* VOICE  冷静、密、像财经报纸的图表版
@@ -159,15 +159,15 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 .cons b{display:block;font-size:22px;color:var(--ink);font-weight:500;line-height:1.3}
 .cons p{font-size:12.5px;color:var(--ink2)}
 .tgrid .c{color:#7ec8f0}.tgrid .h{color:#ff9a6e}
-@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}#idx{grid-column:1/-1}}
+@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}#index{grid-column:1/-1}}
 @media(max-width:680px){.cols{grid-template-columns:1fr}}
 @media(max-width:680px){.ihead{grid-template-columns:1fr}.gauge{max-width:240px}}
 </style>
 </head>
 <body>
 <header class="mast"><div class="wrap">
-  <a class="logo" href="/dashboard/"><b>谷哥看美股</b><span>AFQ Research · 用大师的眼光看宏观</span></a>
-  <nav><a href="/dashboard/">宏观看板</a><a class="on" href="/labor/">劳动力市场</a><a href="/week/">本周日历</a></nav>
+  <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ Research · 用大师的眼光看宏观</span></a>
+  <nav><a href="/macro/">宏观</a><a class="on" href="/labor/">劳动力</a><a href="/week/">本周日历</a></nav>
   <a class="cta" href="https://newsletter.afqresearch.com" target="_blank" rel="noopener">订阅周报</a>
 </div></header>
 
@@ -180,7 +180,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   </section>
 
   <div class="cols">
-    <section class="card c1" id="idx"><span class="idx">01</span>
+    <section class="card c1" id="index"><span class="idx">01</span>
       <div class="sec"><h2>AFQ 劳动力冷热指数<small>−100 走弱 · 0 平衡 · +100 过热</small></h2></div>
       <div class="ihead">
         <div class="gauge" id="gauge"></div>
@@ -196,17 +196,17 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     </section>
 
     <div class="stack">
-      <section class="card c2"><span class="idx">02</span>
+      <section class="card c2" id="readings"><span class="idx">02</span>
         <div class="sec"><h2>关键读数</h2></div>
         <div class="tiles" id="tiles"></div>
       </section>
-      <section class="card c3"><span class="idx">03</span>
+      <section class="card c3" id="surveys"><span class="idx">03</span>
         <div class="sec"><h2>调查与替代数据<small>最新一期 vs 前值</small></h2></div>
         <ul class="alt" id="alt"></ul>
       </section>
     </div>
 
-    <section class="card c4"><span class="idx">04</span>
+    <section class="card c4" id="payrolls"><span class="idx">04</span>
       <div class="sec"><h2>非农与衰退警戒</h2></div>
       <div class="nfpc" id="nfpc"></div>
       <p class="sl">Sahm 实时值</p>
@@ -216,7 +216,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     </section>
   </div>
 
-  <section class="card c5 turns"><span class="idx">05</span>
+  <section class="card c5 turns" id="turns"><span class="idx">05</span>
     <div class="sec"><h2>换档条件<small>出现什么，分项会明显转冷或转热</small></h2></div>
     <div class="tgrid" id="tgrid"></div>
   </section>

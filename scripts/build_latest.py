@@ -1,4 +1,4 @@
-"""Build site/dashboard/data/latest.json for dashboard.afqresearch.com.
+"""Build site/macro/data/latest.json for dashboard.afqresearch.com.
 
 Usage: python3 scripts/build_latest.py <input_dir>
 <input_dir> holds JSON copies of the private dashboard datasets
@@ -12,7 +12,7 @@ Only derived numbers are published (scores, probabilities, directions), never ra
 import datetime as dt, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "site/dashboard/data/latest.json")
+OUT = os.path.join(ROOT, "site/macro/data/latest.json")
 IN = sys.argv[1]
 ld = lambda n: json.load(open(os.path.join(IN, n), encoding="utf-8"))
 rows = lambda n: ld(n)["rows"]
