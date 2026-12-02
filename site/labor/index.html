@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>劳动力市场观察 · AFQ Research · 谷哥看美股</title>
+<meta name="description" content="AFQ 劳动力冷热指数：就业、申领、供需流动和工资四个维度合成一个读数，每周五数据公布后更新。">
+<meta property="og:title" content="劳动力市场观察 · 谷哥看美股">
+<meta property="og:description" content="AFQ 劳动力冷热指数，每周五非农和申领数据公布后更新。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 与 /dashboard/ 同一版式：深蓝夜底、细线分隔、角标卡片。
+   温度色：蓝=偏冷，灰=平衡，琥珀/橙=偏热；红只用于衰退警戒。 */
+
+/* VOICE  冷静、密、像财经报纸的图表版
+   IDEA   一张周末出版的宏观版面：标题一句，三栏，细线分隔
+   PICTURE 四类资产得分条 + 钟摆刻度 + 加息概率柱
+   COLOUR 深蓝夜底，红=偏空，绿=偏多，青=当前，琥珀=条件
+   LAYOUT 首屏三栏，滚动后是转向条件和方法 */
+:root{--bg:#0a1120;--ink:#eef2f7;--ink2:#c9d3e0;--mut:#8a98ad;--dim:#5d6b80;--rule:rgba(148,163,184,.16);--rule2:rgba(148,163,184,.28);--red:#ff5a4e;--green:#3ddc97;--cyan:#22d3ee;--amber:#e8b45a}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink2);font:14px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.num{font-family:"DejaVu Sans","SF Pro Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.serif{font-family:"Noto Serif SC","Songti SC",serif}
+a{color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.mast{border-bottom:1px solid var(--rule2)}
+.mast .wrap{display:flex;align-items:center;gap:18px;height:46px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
+.logo b{font-size:16px;color:var(--ink)}
+.logo span{font-size:12px;color:var(--mut)}
+.mast nav{display:flex;gap:16px;margin-left:auto;font-size:13px}
+.mast nav a{color:var(--mut);text-decoration:none}
+.mast nav a:hover{color:var(--ink)}
+.cta{margin-left:auto;padding:4px 12px;border:1px solid var(--cyan);border-radius:999px;color:#7ee8f8;text-decoration:none;font-size:13px;white-space:nowrap}
+.cta:hover{background:rgba(34,211,238,.1)}
+.lead{padding:16px 0 12px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:6px 32px;align-items:end}
+.kicker{font-size:12px;color:var(--cyan)}
+.lead h1{font-size:clamp(20px,2vw,26px);line-height:1.35;color:var(--ink);font-weight:700;text-wrap:balance}
+.lead h1 .r{color:var(--red)}.lead h1 .a{color:var(--amber)}.lead h1 .c{color:var(--cyan)}
+.deck{grid-column:1;color:var(--mut);font-size:13px}
+.stamp{grid-row:1/span 3;grid-column:2;text-align:right;font-size:12px;color:var(--dim);line-height:1.7}
+.stamp b{display:block;font-size:20px;color:var(--ink);font-weight:500}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{--c:var(--cyan);--k:14px;--t:1.5px;position:relative;display:flex;flex-direction:column;padding:14px 18px 14px;border-radius:3px;
+ border:1px solid rgba(148,163,184,.07);
+ background:
+  linear-gradient(var(--c),var(--c)) top left/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) top left/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) top right/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) top right/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom left/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom left/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom right/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom right/var(--t) var(--k) no-repeat,
+  radial-gradient(120% 60% at 0 0,color-mix(in srgb,var(--c) 7%,transparent),transparent 70%),
+  rgba(148,163,184,.025)}
+.card .idx{position:absolute;top:-8px;right:18px;padding:0 6px;background:var(--bg);font:500 10.5px/16px "DejaVu Sans Mono",ui-monospace,monospace;letter-spacing:.12em;color:var(--c)}
+.card.c1{--c:#22d3ee}.card.c2{--c:#e8b45a}.card.c3{--c:#3ddc97}.card.c4{--c:#ff7a70}.card.c5{--c:#94a3b8}
+.cols>.card,.stack>.card:last-child{flex:1}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.sec h2{font-size:15px;color:var(--ink);font-weight:700}
+.sec h2 small{font-size:12px;color:var(--mut);font-weight:400;margin-left:8px}
+.arow{display:grid;grid-template-columns:72px 58px minmax(0,1fr) 96px;gap:4px 14px;padding:10px 0;border-top:1px solid var(--rule);align-items:center}
+#rows{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.arow:first-child{border-top:0;padding-top:2px}
+.aname{font-weight:500;color:var(--ink);font-size:15px}
+.ascore{font-size:22px;font-weight:700;text-align:right;line-height:1}
+.abar{position:relative;height:8px;border-radius:4px;background:rgba(148,163,184,.13)}
+.abar i{position:absolute;top:0;height:8px;border-radius:4px}
+.abar .mid{position:absolute;left:50%;top:-3px;width:1px;height:14px;background:var(--dim)}
+.abar .th{position:absolute;top:-1px;width:1px;height:10px;background:rgba(148,163,184,.4)}
+.aspark svg{display:block;width:100%;height:24px}
+.atext{grid-column:2/span 3;font-size:13px;color:var(--ink2);line-height:1.55}
+.st{display:inline-block;font-size:12px;padding:0 7px;border-radius:4px;margin-right:6px;border:1px solid;line-height:1.6}
+.st.bear{color:var(--red);border-color:rgba(255,90,78,.5)}.st.bull{color:var(--green);border-color:rgba(61,220,151,.5)}.st.flat{color:var(--ink2);border-color:var(--rule2)}
+.bear{color:var(--red)}.bull{color:var(--green)}.flat{color:var(--ink)}
+.foot-note{font-size:12px;color:var(--dim);margin-top:auto;padding-top:8px}
+.pscale{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:8px 0 6px}
+.pscale span{height:26px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
+.pscale span.on{color:#0a1120;font-weight:700;font-size:14px;outline:2px solid var(--ink);outline-offset:1px}
+.pends{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.pread{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+.pread b{font-size:28px;line-height:1;color:var(--amber)}
+.pread span{color:var(--ink);font-weight:500}
+.ptext{margin-top:8px;font-size:13px}
+.cond{margin-top:10px;padding-left:10px;border-left:2px solid var(--amber);font-size:12.5px;color:var(--ink2)}
+.cond em{font-style:normal;color:var(--amber);margin-right:4px}
+
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2px}
+.qc{border:1px solid var(--rule);border-radius:4px;padding:3px 8px;font-size:12px;color:var(--mut);line-height:1.45}
+.qc b{display:block;color:var(--ink2);font-weight:500}
+.qc.on{border:1.5px solid var(--cyan);background:rgba(34,211,238,.08);color:var(--ink2)}
+.qc.on b{color:var(--cyan)}
+.qsig{font-size:12px;color:var(--mut);margin-top:6px}
+.kv{display:grid;grid-template-columns:repeat(3,auto);gap:2px 18px;margin:2px 0 10px;justify-content:start}
+.kv span{font-size:12px;color:var(--mut)}
+.kv b{font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap}
+.fed svg{display:block;width:100%;height:auto}
+.fread{font-size:13px;margin:8px 0 12px}
+.nextl{list-style:none;margin-top:auto;border-top:1px solid var(--rule);padding-top:8px}
+.nextl li{display:grid;grid-template-columns:56px 1fr;font-size:13px;padding:2px 0}
+.nextl li.hd{display:block;color:var(--mut);font-size:12px}
+.nextl li b{color:var(--cyan);font-weight:500}
+.turns{margin:14px 0}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tgrid div{padding:0 18px;border-left:1px solid var(--rule);font-size:13px}
+.tgrid div:first-child{padding-left:0;border-left:0}
+.tgrid h3{font-size:13px;color:var(--ink);font-weight:500;margin-bottom:4px}
+.tgrid p.n{font-size:12px;color:var(--dim);margin-top:4px}
+.subs{border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--rule)}
+.subs b{color:var(--ink);font-size:15px}
+.subs span{color:var(--mut);font-size:13px;margin-left:10px}
+details{padding:12px 0;color:var(--mut);font-size:12.5px;border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;color:var(--ink2);font-size:13px}
+details p{margin-top:8px;max-width:980px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 0 28px;font-size:12px;color:var(--dim)}
+.tip{position:absolute;pointer-events:none;background:#111c31;border:1px solid var(--rule2);border-radius:6px;padding:5px 8px;font-size:12px;color:var(--ink2);white-space:nowrap}
+@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}#panel{grid-column:1/-1}.tgrid{grid-template-columns:1fr 1fr;gap:14px 0}.tgrid div:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:680px){.wrap{padding:0 16px}.mast nav{display:none}.mast .wrap{justify-content:space-between}.logo span{display:none}.lead{grid-template-columns:1fr}.stamp{grid-row:auto;grid-column:1;text-align:left}.stamp b{display:inline;font-size:14px;margin:0 4px}.cols{grid-template-columns:1fr}.card{padding:14px 14px}.arow{grid-template-columns:60px 50px minmax(0,1fr)}.aspark{display:none}.atext{grid-column:1/-1}.tgrid{grid-template-columns:1fr;gap:12px}.tgrid div{padding:0!important;border-left:0!important}}
+
+.mast nav{margin-left:28px}.mast nav a.on{color:var(--ink)}
+.lead h1 .t2{color:#ff7a45}.lead h1 .t1{color:var(--amber)}.lead h1 .t0{color:var(--ink)}.lead h1 .tm1{color:#7ec8f0}.lead h1 .tm2{color:#5b8def}
+.cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.95fr)}
+.ihead{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center}
+.gauge svg{display:block;width:100%;height:auto}
+.ibig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ibig b{font-size:40px;line-height:1;font-weight:700}
+.ibig span{font-size:18px;font-weight:700}
+.ichg{display:flex;gap:16px;font-size:12px;color:var(--mut);margin:6px 0 6px}
+.ichg b{color:var(--ink);font-weight:500;margin-left:4px}
+.iread{font-size:13px;color:var(--ink2);line-height:1.6}
+.hchart{position:relative;margin:10px 0 2px}
+.hchart svg{display:block;width:100%;height:auto}
+.plist{margin-top:6px}
+.prow{display:grid;grid-template-columns:78px 44px minmax(0,1fr);gap:2px 12px;padding:7px 0;border-top:1px solid var(--rule);align-items:center}
+.pname{font-weight:500;color:var(--ink);font-size:14px}
+.pscore{font-size:18px;font-weight:700;text-align:right;line-height:1}
+.pitems{grid-column:2/span 2;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12px;color:var(--mut)}
+.pitems b{font-weight:500;margin-left:3px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.tile{padding:7px 0;border-top:1px solid var(--rule)}
+.tile:nth-child(-n+2){border-top:0;padding-top:0}
+.tile span{display:block;font-size:12px;color:var(--mut)}
+.tile b{font-size:20px;color:var(--ink);font-weight:500;line-height:1.3}
+.tile b small{font-size:12px;color:var(--mut);font-weight:400;margin-left:3px}
+.tile i{display:block;font-style:normal;font-size:11.5px;color:var(--dim)}
+.alt{list-style:none}
+.alt li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:5px 0;border-top:1px solid var(--rule);font-size:12.5px}
+.alt li:first-child{border-top:0;padding-top:0}
+.alt li b{font-weight:500;color:var(--ink);text-align:right;white-space:nowrap}
+.alt li i{grid-column:1/-1;font-style:normal;font-size:11.5px;color:var(--dim)}
+.nfpc{position:relative}.nfpc svg{display:block;width:100%;height:auto}.sl{font-size:12px;color:var(--mut);margin:10px 0 2px}
+.sahm svg{display:block;width:100%;height:auto}
+.cons{margin:10px 0 4px;padding:8px 10px;border:1px solid var(--rule2);border-radius:4px}
+.cons span{font-size:12px;color:var(--mut)}
+.cons b{display:block;font-size:22px;color:var(--ink);font-weight:500;line-height:1.3}
+.cons p{font-size:12.5px;color:var(--ink2)}
+.tgrid .c{color:#7ec8f0}.tgrid .h{color:#ff9a6e}
+@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}#idx{grid-column:1/-1}}
+@media(max-width:680px){.cols{grid-template-columns:1fr}}
+@media(max-width:680px){.ihead{grid-template-columns:1fr}.gauge{max-width:240px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <a class="logo" href="/dashboard/"><b>谷哥看美股</b><span>AFQ Research · 用大师的眼光看宏观</span></a>
+  <nav><a href="/dashboard/">宏观看板</a><a class="on" href="/labor/">劳动力市场</a><a href="/week/">本周日历</a></nav>
+  <a class="cta" href="https://newsletter.afqresearch.com" target="_blank" rel="noopener">订阅周报</a>
+</div></header>
+
+<main class="wrap">
+  <section class="lead">
+    <p class="kicker">劳动力市场观察</p>
+    <h1 class="serif" id="headline">—</h1>
+    <p class="deck">就业、申领、供需流动和工资四个维度合成一个读数：正值偏紧偏热，负值偏冷。每周五早上数据公布后更新；这是框架信号，不是投资建议。</p>
+    <div class="stamp">申领数据截至<b class="num" id="asof-w">—</b>月度数据截至 <span class="num" id="asof-m">—</span></div>
+  </section>
+
+  <div class="cols">
+    <section class="card c1" id="idx"><span class="idx">01</span>
+      <div class="sec"><h2>AFQ 劳动力冷热指数<small>−100 走弱 · 0 平衡 · +100 过热</small></h2></div>
+      <div class="ihead">
+        <div class="gauge" id="gauge"></div>
+        <div>
+          <div class="ibig"><b class="num" id="iv">—</b><span id="ib">—</span></div>
+          <div class="ichg" id="ichg"></div>
+          <p class="iread" id="iread"></p>
+        </div>
+      </div>
+      <div class="hchart" id="hchart"></div>
+      <div class="plist" id="plist"></div>
+      <p class="foot-note">分项得分同样是 −100 到 +100；指数是四个分项的平均。折线为月度读数，末端圆点是本周读数。</p>
+    </section>
+
+    <div class="stack">
+      <section class="card c2"><span class="idx">02</span>
+        <div class="sec"><h2>关键读数</h2></div>
+        <div class="tiles" id="tiles"></div>
+      </section>
+      <section class="card c3"><span class="idx">03</span>
+        <div class="sec"><h2>调查与替代数据<small>最新一期 vs 前值</small></h2></div>
+        <ul class="alt" id="alt"></ul>
+      </section>
+    </div>
+
+    <section class="card c4"><span class="idx">04</span>
+      <div class="sec"><h2>非农与衰退警戒</h2></div>
+      <div class="nfpc" id="nfpc"></div>
+      <p class="sl">Sahm 实时值</p>
+      <div class="sahm" id="sahm"></div>
+      <div class="cons" id="cons"></div>
+      <ul class="nextl" id="next"></ul>
+    </section>
+  </div>
+
+  <section class="card c5 turns"><span class="idx">05</span>
+    <div class="sec"><h2>换档条件<small>出现什么，分项会明显转冷或转热</small></h2></div>
+    <div class="tgrid" id="tgrid"></div>
+  </section>
+
+  <div class="subs"><div><b>每周日早上，一封邮件讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com" target="_blank" rel="noopener">免费订阅</a></div>
+
+  <details>
+    <summary>方法说明与声明</summary>
+    <p>AFQ 劳动力冷热指数由 12 个公开指标合成，分四组：就业增长（非农三个月均值、Sahm 实时值、25–54 岁就业率）、申领与招聘（首次申领 4 周均值、持续申领、Indeed 招聘岗位同比）、供需与流动（职位空缺/失业人数、主动离职率、招聘率）、工资（亚特兰大联储工资追踪、平均时薪同比、雇佣成本指数同比）。</p>
+    <p>每个指标按三个锚点线性映射：偏冷锚点 = −100，平衡锚点 = 0，偏热锚点 = +100，超出截断。锚点参考 2017–2019 年的平衡状态、2022 年的过热和历次降温阶段设定，是框架判断，不是统计估计。分组取平均，指数取四组平均；≥ +50 过热，+20 到 +50 偏紧，−20 到 +20 平衡，−50 到 −20 降温，≤ −50 走弱。</p>
+    <p>本周读数用每项最新可得的数值：申领每周更新，非农和失业率每月更新，职位空缺等数据滞后一个月，雇佣成本指数按季度更新。历史折线用月度数据（申领取当月平均）。2025 年 10 月因政府停摆缺少当月数据。Sahm 实时值 = 失业率三个月均值减去过去 12 个月内三个月均值的最低点，达到 0.50 历史上对应衰退开始。</p>
+    <p>本页由 AFQ Research 独立整理计算，内容是框架观察，不构成投资建议。</p>
+  </details>
+
+  <footer><span>AFQ RESEARCH · 这是框架观察，不是投资建议</span><span>谷哥看美股 · afqresearch.com</span></footer>
+</main>
+
+<script>
+{
+  const NS='http://www.w3.org/2000/svg';
+  const sv=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+  const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  const $=id=>document.getElementById(id);
+  const sg=v=>v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v);
+  const BANDS=[[-100,-50,'走弱','#5b8def'],[-50,-20,'降温','#7ec8f0'],[-20,20,'平衡','#94a3b8'],[20,50,'偏紧','#e8b45a'],[50,100,'过热','#ff7a45']];
+  const bandOf=v=>[...BANDS].reverse().find(b=>v>=b[0])||BANDS[0];
+  const tc=v=>v==null?'#8a98ad':bandOf(v)[3];
+  const tcls=t=>({2:'t2',1:'t1',0:'t0','-1':'tm1','-2':'tm2'})[t];
+  const md=s=>s?(+s.slice(5,7))+'/'+(+s.slice(8,10)):'';
+  const mo=s=>s?(s.length>7?s:s.slice(0,4)+' 年 '+(+s.slice(5,7))+' 月'):'';
+  const per=s=>!s?'':s.length>7?md(s)+' 当周':/Q/.test(s)?s:(+s.slice(5,7))+' 月';
+  const fmt=(v,u)=>v==null?'—':(u==='千人'&&Math.abs(v)>=100?Math.round(v):v)+(u==='%'?'%':'');
+
+  const gauge=(el,v)=>{
+    el.replaceChildren();const W=200,H=124,cx=100,cy=102,R=86,r=62;
+    const s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'冷热指数 '+sg(v)},el);
+    const pt=(val,rad)=>{const a=Math.PI*(1-(val+100)/200);return [cx+rad*Math.cos(a),cy-rad*Math.sin(a)];};
+    BANDS.forEach(b=>{const [x1,y1]=pt(b[0],R),[x2,y2]=pt(b[1],R),[x3,y3]=pt(b[1],r),[x4,y4]=pt(b[0],r);
+      sv('path',{d:`M${x1},${y1} A${R},${R} 0 0 1 ${x2},${y2} L${x3},${y3} A${r},${r} 0 0 0 ${x4},${y4}Z`,fill:b[3],'fill-opacity':bandOf(v)===b?0.95:0.28,stroke:'#0a1120','stroke-width':1.5},s);});
+    [[-100,'−100'],[0,'0'],[100,'+100']].forEach(([q,l])=>{const [x,y]=q?[pt(q,(R+r)/2)[0],cy+13]:pt(q,R+9);const t=sv('text',{x,y:y+3,fill:'#5d6b80','font-size':9,'text-anchor':'middle','font-family':'DejaVu Sans,system-ui'},s);t.textContent=l;});
+    const [nx,ny]=pt(v,R-4);
+    sv('line',{x1:cx,y1:cy,x2:nx,y2:ny,stroke:'#eef2f7','stroke-width':2.5,'stroke-linecap':'round'},s);
+    sv('circle',{cx,cy,r:5,fill:'#eef2f7'},s);
+  };
+
+  const hchart=(el,D)=>{
+    el.replaceChildren();const W=Math.max(el.clientWidth,300),H=W>520?150:130,m={t:8,r:34,b:18,l:30};
+    const s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'冷热指数月度走势'},el);
+    const hs=D.hist,n=hs.length+1;
+    const x=i=>m.l+i*(W-m.l-m.r)/(n-1),y=v=>m.t+(100-v)/200*(H-m.t-m.b);
+    BANDS.forEach(b=>sv('rect',{x:m.l,width:W-m.l-m.r,y:y(b[1]),height:y(b[0])-y(b[1]),fill:b[3],'fill-opacity':.07},s));
+    [-50,-20,20,50].forEach(q=>sv('line',{x1:m.l,x2:W-m.r,y1:y(q),y2:y(q),stroke:'rgba(148,163,184,.14)'},s));
+    sv('line',{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:'rgba(148,163,184,.4)','stroke-dasharray':'3 3'},s);
+    [[100,'+100'],[50,'+50'],[0,'0'],[-50,'−50'],[-100,'−100']].forEach(([q,l])=>{const t=sv('text',{x:m.l-5,y:y(q)+3,fill:'#5d6b80','font-size':9,'text-anchor':'end','font-family':'DejaVu Sans,system-ui'},s);t.textContent=l;});
+    hs.forEach((p,i)=>{if(p[0].endsWith('-01')){const t=sv('text',{x:x(i),y:H-4,fill:'#8a98ad','font-size':10,'text-anchor':'middle','font-family':'DejaVu Sans,system-ui'},s);t.textContent=p[0].slice(0,4);}});
+    // line, broken where a month is missing
+    let seg=[],prev=null;const segs=[];
+    hs.forEach((p,i)=>{const [yy,mm]=p[0].split('-').map(Number);const k=yy*12+mm;if(prev!=null&&k-prev>1){segs.push(seg);seg=[];}seg.push([x(i),y(p[1])]);prev=k;});segs.push(seg);
+    segs.forEach(sg_=>sv('polyline',{points:sg_.map(q=>q.join(',')).join(' '),fill:'none',stroke:'#22d3ee','stroke-width':1.8,'stroke-linejoin':'round'},s));
+    const v=D.index.value,lx=x(n-1),ly=y(v);
+    sv('line',{x1:x(n-2),y1:y(hs[hs.length-1][1]),x2:lx,y2:ly,stroke:'#22d3ee','stroke-width':1.4,'stroke-dasharray':'2 2'},s);
+    sv('circle',{cx:lx,cy:ly,r:4.5,fill:tc(v),stroke:'#0a1120','stroke-width':1.5},s);
+    const t=sv('text',{x:lx+7,y:ly+4,fill:'#eef2f7','font-size':11,'font-weight':700,'font-family':'DejaVu Sans,system-ui'},s);t.textContent=sg(v);
+    const pk=hs.reduce((a,b)=>b[1]>a[1]?b:a),pi=hs.indexOf(pk);
+    const tp=sv('text',{x:x(pi),y:y(pk[1])-5,fill:'#8a98ad','font-size':9.5,'text-anchor':'middle','font-family':'DejaVu Sans,system-ui'},s);tp.textContent=pk[0].slice(0,4)+' 峰值 '+sg(pk[1]);
+    const tip=h('div','tip');tip.hidden=true;el.append(tip);
+    s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;const i=Math.round((px-m.l)/(W-m.l-m.r)*(n-1));
+      if(i<0||i>=n){tip.hidden=true;return;}const lab=i<hs.length?mo(hs[i][0])+'：'+sg(hs[i][1]):'本周（'+md(D.asof_week)+'）：'+sg(v);
+      tip.textContent=lab;tip.hidden=false;tip.style.left=Math.max(0,Math.min(el.clientWidth-tip.offsetWidth,e.clientX-r.left-40))+'px';tip.style.top='-6px';});
+    s.addEventListener('pointerleave',()=>{tip.hidden=true;});
+  };
+
+  const sahm=(el,v)=>{
+    el.replaceChildren();const W=Math.max(el.clientWidth,220),H=58,m={l:4,r:4};const mx=0.8;
+    const s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Sahm 实时值 '+v},el);
+    const x=q=>m.l+Math.max(0,Math.min(mx,q))/mx*(W-m.l-m.r);
+    sv('rect',{x:x(0),y:18,width:x(0.3)-x(0),height:10,fill:'#3ddc97','fill-opacity':.35},s);
+    sv('rect',{x:x(0.3),y:18,width:x(0.5)-x(0.3),height:10,fill:'#e8b45a','fill-opacity':.45},s);
+    sv('rect',{x:x(0.5),y:18,width:x(mx)-x(0.5),height:10,fill:'#ff5a4e','fill-opacity':.5},s);
+    [[0,'0'],[0.3,'0.30 预警'],[0.5,'0.50 衰退信号']].forEach(([q,l])=>{const t=sv('text',{x:x(q)+(q?0:1),y:42,fill:q===0.5?'#ff5a4e':'#8a98ad','font-size':10,'text-anchor':q?'middle':'start','font-family':'DejaVu Sans,system-ui'},s);t.textContent=l;});
+    sv('path',{d:`M${x(v)},16 l-5,-8 h10z`,fill:'#eef2f7'},s);
+    const t=sv('text',{x:Math.min(Math.max(x(v),14),W-30),y:8,fill:'#eef2f7','font-size':11,'font-weight':700,'text-anchor':'middle','font-family':'DejaVu Sans,system-ui'},s);t.textContent=v.toFixed(2);
+  };
+
+  const nfpc=(el,R)=>{
+    el.replaceChildren();const W=Math.max(el.clientWidth,220),H=150,m={t:18,r:2,b:18,l:2};
+    const s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'最近 13 个月新增非农与三个月均值'},el);
+    const vals=R.flatMap(r=>[r[1],r[2]]).filter(v=>v!=null);const hi=Math.max(50,...vals),lo=Math.min(0,...vals);
+    const y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b),bw=(W-m.l-m.r)/R.length;
+    const lab=sv('text',{x:0,y:10,fill:'#8a98ad','font-size':10.5,'font-family':'Noto Sans SC,system-ui'},s);lab.textContent='最近 13 个月新增非农（千人），线为三个月均值';
+    sv('line',{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:'rgba(148,163,184,.35)'},s);
+    R.forEach((r,i)=>{const x0=m.l+i*bw+bw*.18,w=bw*.64,v=r[1];
+      sv('rect',{x:x0,y:Math.min(y(v),y(0)),width:w,height:Math.max(1,Math.abs(y(v)-y(0))),rx:1.5,fill:v<0?'#5b8def':i===R.length-1?'#22d3ee':'rgba(34,211,238,.45)'},s);
+      if(i===R.length-1||i%3===0){const t=sv('text',{x:x0+w/2,y:H-5,fill:'#8a98ad','font-size':9.5,'text-anchor':'middle','font-family':'DejaVu Sans,system-ui'},s);t.textContent=(+r[0].slice(5,7))+'月';}
+    });
+    const pts=R.map((r,i)=>r[2]==null?null:[m.l+i*bw+bw/2,y(r[2])]).filter(Boolean);
+    sv('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#e8b45a','stroke-width':1.6},s);
+    const L=R[R.length-1],t=sv('text',{x:W-m.r,y:Math.min(y(L[1]),y(0))-4,fill:'#eef2f7','font-size':11,'font-weight':700,'text-anchor':'end','font-family':'DejaVu Sans,system-ui'},s);t.textContent=sg(L[1]);
+  };
+  const render=D=>{
+    const I=D.index,b=I.band;
+    const Hh=$('headline');Hh.replaceChildren();
+    const add=(t,c)=>Hh.append(c?h('span',c,t):document.createTextNode(t));
+    if(D.headline){add(D.headline);}else{
+      add('劳动力冷热指数 ');add(sg(I.value)+' '+b,tcls(I.tone));
+      const P=[...D.pillars].sort((a,c)=>c.score-a.score);
+      add('：'+P[0].name+'最热（'+sg(P[0].score)+'），'+P[3].name+'最冷（'+sg(P[3].score)+'）');
+      const S=D.tiles.find(t=>t.k==='sahm');add('，Sahm ');add(S.value.toFixed(2),S.value>=0.3?'tm2':'t0');}
+    $('asof-w').textContent=md(D.asof_week)+' 当周';$('asof-m').textContent=mo(D.asof_month);
+
+    gauge($('gauge'),I.value);
+    const iv=$('iv');iv.textContent=sg(I.value);iv.style.color=tc(I.value);
+    const ib=$('ib');ib.textContent=b;ib.style.color=tc(I.value);
+    const C=$('ichg');C.replaceChildren();
+    const ch=(l,v)=>{const s=h('span','',l);s.append(h('b','num',sg(v)));C.append(s);};
+    if(I.prev&&I.prev.value!=null)ch('较上周',I.value-I.prev.value);
+    if(I.chg_3m!=null)ch('较三个月前',I.chg_3m);
+    $('iread').textContent=D.read;
+    hchart($('hchart'),D);
+
+    const L=$('plist');L.replaceChildren();
+    D.pillars.forEach(p=>{const r=h('div','prow');
+      const sc=h('span','pscore num',sg(p.score));sc.style.color=tc(p.score);
+      const t=h('div','abar');const w=Math.abs(p.score)/2;const i=h('i');i.style.width=Math.max(w,1)+'%';i.style.left=(p.score>=0?50:50-w)+'%';i.style.background=tc(p.score);t.append(i,h('span','mid'));
+      r.append(h('span','pname',p.name),sc,t);
+      const it=h('div','pitems');p.items.forEach(q=>{const s=h('span','',q.label);const v=h('b','num',fmt(q.value,q.unit));v.style.color=tc(q.score);s.append(v);it.append(s);});
+      r.append(it);L.append(r);});
+
+    const T=$('tiles');T.replaceChildren();
+    D.tiles.forEach(q=>{const d=h('div','tile');d.append(h('span','',q.label));
+      const v=h('b','num',q.k==='sahm'?q.value.toFixed(2):(q.k==='nfp'?sg(q.value):String(q.value)));if(q.unit)v.append(h('small','',q.unit));
+      d.append(v,h('i','',q.sub+' · '+per(q.period)));T.append(d);});
+
+    const A=$('alt');A.replaceChildren();
+    D.alt.forEach(q=>{const li=h('li');li.append(h('span','',q.label));
+      const v=h('b','num',(typeof q.value==='number'&&q.value>=1000?q.value.toLocaleString('en-US'):q.value)+(q.unit==='%'?'%':' '+q.unit));v.style.color=q.tone>0?'#e8b45a':q.tone<0?'#7ec8f0':'';li.append(v);
+      li.append(h('i','',per(q.period)+' · 前值 '+(typeof q.prev==='number'&&q.prev>=1000?q.prev.toLocaleString('en-US'):q.prev)));A.append(li);});
+
+    const S=D.tiles.find(t=>t.k==='sahm');sahm($('sahm'),S.value);nfpc($('nfpc'),D.nfp);
+    const K=$('cons');K.replaceChildren();
+    if(D.next_nfp){K.append(h('span','',D.next_nfp.label));const bb=h('b','num','+'+D.next_nfp.value);bb.append(h('small','',' 千人'));K.append(bb,h('p','',D.next_nfp.note));}
+    const N=$('next');N.replaceChildren(h('li','hd','接下来的看点'));
+    D.next.forEach(x=>{const li=h('li');li.append(h('b','num',x[0]),h('span','',x[1]));N.append(li);});
+
+    const G=$('tgrid');G.replaceChildren();
+    D.turns.forEach(q=>{const p=D.pillars.find(z=>z.key===q.key);const d=h('div');d.append(h('h3','',q.name+'（'+sg(p.score)+'）'));
+      const a=h('p');a.append(h('span','c','转冷：'),document.createTextNode(q.cold));const c=h('p');c.append(h('span','h','转热：'),document.createTextNode(q.hot));d.append(a,c);G.append(d);});
+  };
+  let data=window.AFQ_DATA;
+  const go=d=>{data=d;render(d);};
+  if(data)go(data);else fetch('data/latest.json',{cache:'no-cache'}).then(r=>r.json()).then(go);
+  let tm;window.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>data&&render(data),150);});
+}
+</script>
+</body>
+</html>
