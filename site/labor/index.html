@@ -176,7 +176,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     <p class="kicker">劳动力市场观察</p>
     <h1 class="serif" id="headline">—</h1>
     <p class="deck">就业、申领、供需流动和工资四个维度合成一个读数：正值偏热，负值偏冷。每周五早上数据公布后更新；这是框架信号，不是投资建议。</p>
-    <div class="stamp">数据更新<b class="num" id="upd">—</b><span id="asof-d"></span></div>
+    <div class="stamp">数据更新<b class="num" id="upd">—</b><span id="asof-d" style="display:block;font-size:11px;line-height:1.5"></span></div>
   </section>
 
   <div class="cols">
@@ -325,7 +325,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       const P=[...D.pillars].sort((a,c)=>c.score-a.score);
       add('：'+P[0].name+'最热（'+sg(P[0].score)+'），'+P[3].name+'最冷（'+sg(P[3].score)+'）');
       const S=D.tiles.find(t=>t.k==='sahm');add('，Sahm ');add(S.value.toFixed(2),S.value>=0.3?'tm2':'t0');}
-    $('upd').textContent=D.updated||D.built.slice(0,10);$('asof-d').textContent='申领 '+md(D.asof_week)+' 当周 · 非农 '+(+D.asof_month.slice(5,7))+' 月'+(D.asof_jolts?' · 职位空缺 '+(+D.asof_jolts.slice(5,7))+' 月':'');
+    $('upd').textContent=D.updated||D.built.slice(0,10);const AD=$('asof-d');AD.replaceChildren(document.createTextNode('申领截至 '+md(D.asof_week)+' 当周'),document.createElement('br'),document.createTextNode('非农截至 '+(+D.asof_month.slice(5,7))+' 月'+(D.asof_jolts?'，职位空缺 '+(+D.asof_jolts.slice(5,7))+' 月':'')));
 
     gauge($('gauge'),I.value);
     const iv=$('iv');iv.textContent=sg(I.value);iv.style.color=tc(I.value);
