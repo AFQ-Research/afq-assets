@@ -16,7 +16,7 @@
 
 ## 每周日历
 - `week/`：本周美股日历（网页、.ics 下载与订阅、X 用竖图），公开地址 https://dashboard.afqresearch.com/week/ 。主域名 afqresearch.com 未接入本仓库部署，所有链接都用子域名。
-- `scripts/build_week.py <events.json> <输出目录>`：由每周一 6:00（美东）的定时任务运行，产出放进 `site/week/`，图和 events.json 另存 `weekly/<周一>/`。
+- `scripts/build_week.py <events.json> <输出目录>`：由每周一 6:00（美东）的定时任务运行，产出放进 `site/week/`，图和 events.json 另存 `weekly/<周一>/`。网页版式在脚本里（BASE_CSS 与 /macro/、/labor/ 共用同一套样式，改其中一处时同步另两处）。
 
 ## 劳动力市场观察
 - `labor/`：AFQ 劳动力冷热指数公开页，公开地址 https://dashboard.afqresearch.com/labor/ ，读取 `labor/data/latest.json`。模块：#index #readings #surveys #payrolls #turns。
