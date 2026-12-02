@@ -121,7 +121,7 @@ details p{margin-top:8px;max-width:980px}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 0 28px;font-size:12px;color:var(--dim)}
 .tip{position:absolute;pointer-events:none;background:#111c31;border:1px solid var(--rule2);border-radius:6px;padding:5px 8px;font-size:12px;color:var(--ink2);white-space:nowrap}
 @media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}#panel{grid-column:1/-1}.tgrid{grid-template-columns:1fr 1fr;gap:14px 0}.tgrid div:nth-child(3){padding-left:0;border-left:0}}
-@media(max-width:680px){.wrap{padding:0 16px}.mast nav{display:none}.mast .wrap{justify-content:space-between}.logo span{display:none}.lead{grid-template-columns:1fr}.stamp{grid-row:auto;grid-column:1;text-align:left}.stamp b{display:inline;font-size:14px;margin:0 4px}.cols{grid-template-columns:1fr}.card{padding:14px 14px}.arow{grid-template-columns:60px 50px minmax(0,1fr)}.aspark{display:none}.atext{grid-column:1/-1}.tgrid{grid-template-columns:1fr;gap:12px}.tgrid div{padding:0!important;border-left:0!important}}
+@media(max-width:680px){.ghead{grid-template-columns:1fr}.gauge{max-width:260px}.mg{grid-template-columns:repeat(2,1fr)}.wrap{padding:0 16px}.mast nav{display:none}.mast .wrap{justify-content:space-between}.logo span{display:none}.lead{grid-template-columns:1fr}.stamp{grid-row:auto;grid-column:1;text-align:left}.stamp b{display:inline;font-size:14px;margin:0 4px}.cols{grid-template-columns:1fr}.card{padding:14px 14px}.arow{grid-template-columns:60px 50px minmax(0,1fr)}.aspark{display:none}.atext{grid-column:1/-1}.tgrid{grid-template-columns:1fr;gap:12px}.tgrid div{padding:0!important;border-left:0!important}}
 
 
 .mast nav{margin-left:28px}.mast nav a.on{color:var(--ink)}
@@ -140,6 +140,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 .up{color:#ff8a5c}.dn{color:var(--green)}.eq{color:var(--dim)}
 .hhead{display:grid;grid-template-columns:minmax(0,1fr) 62px 150px 112px 34px;gap:12px;padding:0 6px 4px;font-size:11.5px;color:var(--dim)}
 .hhead span:nth-child(n+2){text-align:right}.hhead span:nth-child(3){text-align:left}
+.ghead{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:center}
+.gauge svg{display:block;width:100%;height:auto}
+.lvlx{font-size:15px;font-weight:700;margin-top:6px;line-height:1.5}
+.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.mg svg{display:block;width:100%;height:auto}
+.mgv{display:block;font-size:20px;font-weight:700;line-height:1.1;margin-top:2px}
+.mg span{display:block;font-size:12.5px;color:var(--ink2);margin-top:-2px}
 .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .big b{font-size:44px;line-height:1;font-weight:700}
 .big small{font-size:16px;color:var(--mut)}
@@ -160,7 +167,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 .gbar i{position:absolute;left:0;top:0;height:8px;border-radius:4px}
 .gnote{font-size:12px;color:var(--dim);margin-top:6px}
 @media(max-width:1100px){.cols{grid-template-columns:1fr}.hc{min-height:200px}}
-@media(max-width:680px){.wrap{padding:0 16px}.mast nav{display:none}.logo span{display:none}.lead{grid-template-columns:1fr}.stamp{grid-row:auto;grid-column:1;text-align:left}.stamp b{display:inline;font-size:14px;margin:0 4px}.card{padding:14px}
+@media(max-width:680px){.ghead{grid-template-columns:1fr}.gauge{max-width:260px}.mg{grid-template-columns:repeat(2,1fr)}.wrap{padding:0 16px}.mast nav{display:none}.logo span{display:none}.lead{grid-template-columns:1fr}.stamp{grid-row:auto;grid-column:1;text-align:left}.stamp b{display:inline;font-size:14px;margin:0 4px}.card{padding:14px}
  .hrow{grid-template-columns:minmax(0,1fr) 56px 30px}.hbar,.hhead{display:none}.hread{grid-column:1;text-align:left;font-size:12px;color:var(--mut)}}
 </style>
 </head>
@@ -189,10 +196,14 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     <div class="stack">
       <section class="card c2" id="score"><span class="idx">02</span>
         <div class="sec"><h2>压力平均分<small>16 个指标的平均</small></h2></div>
-        <div class="big"><b class="num" id="avg">—</b><small>/10</small><span id="lvl">—</span></div>
+        <div class="ghead">
+          <div class="gauge" id="gauge"></div>
+          <div>
+            <div class="big"><b class="num" id="avg">—</b><small>/10</small></div>
+            <div class="lvlx" id="lvl">—</div>
+          </div>
+        </div>
         <div class="kv3"><span>较 5 个交易日前</span><span>较 20 个交易日前</span><span>7 分以上</span><b class="num" id="c5">—</b><b class="num" id="c20">—</b><b class="num" id="hi">—</b></div>
-        <div class="scale" id="scale"></div>
-        <div class="scl"><span>1 平静</span><span>5 中等</span><span>10 极端</span></div>
         <p class="sread" id="read"></p>
       </section>
       <section class="card c1 grow" id="trend"><span class="idx">03</span>
@@ -200,7 +211,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
         <div class="hc" id="hc"></div>
       </section>
       <section class="card c3" id="groups"><span class="idx">04</span>
-        <div class="sec"><h2>分组压力<small>组内指标平均分</small></h2></div>
+        <div class="sec"><h2>分组压力<small>组内指标平均分，1–10</small></h2></div>
         <div id="grp"></div>
       </section>
     </div>
@@ -231,6 +242,21 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   const sg=v=>v==null?'—':(v>0?'+':v<0?'−':'±')+Math.abs(v);
   const tip=h('div','tip');tip.hidden=true;tip.style.whiteSpace='normal';tip.style.maxWidth='420px';tip.style.lineHeight='1.6';
 
+  const BANDS=[[1,2.5,'#3ddc97','低'],[2.5,4.5,'#7ec8f0','关注'],[4.5,6.5,'#e8b45a','中等'],[6.5,8.5,'#ff8a5c','高'],[8.5,10,'#ff5a4e','极高']];
+  const dial=(el,v,big)=>{
+    el.querySelectorAll('svg').forEach(x=>x.remove());
+    const W=big?224:200,H=big?128:108,cx=W/2,cy=big?104:100,R=big?88:84,r=big?62:56;
+    const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('role','img');s.setAttribute('aria-label','压力 '+v.toFixed(1)+'，范围 1 到 10');
+    el.prepend(s);
+    const pt=(q,rad)=>{const a=Math.PI*(1-(q-1)/9);return [cx+rad*Math.cos(a),cy-rad*Math.sin(a)];};
+    BANDS.forEach(b=>{const [x1,y1]=pt(b[0],R),[x2,y2]=pt(b[1],R),[x3,y3]=pt(b[1],r),[x4,y4]=pt(b[0],r);const on=v>=b[0]&&(v<b[1]||b[1]===10);
+      sv('path',{d:`M${x1},${y1} A${R},${R} 0 0 1 ${x2},${y2} L${x3},${y3} A${r},${r} 0 0 0 ${x4},${y4}Z`,fill:b[2],'fill-opacity':on?0.95:0.25,stroke:'#0a1120','stroke-width':1.5},s);
+      if(big){const [lx,ly]=pt((b[0]+b[1])/2,R+10);const t=sv('text',{x:lx,y:ly+3,fill:on?b[2]:'#5d6b80','font-size':9.5,'text-anchor':'middle','font-family':'Noto Sans SC,system-ui'},s);t.textContent=b[3];}});
+    if(big)[[1,'1'],[10,'10']].forEach(([q,l])=>{const t=sv('text',{x:pt(q,(R+r)/2)[0],y:cy+14,fill:'#5d6b80','font-size':9,'text-anchor':'middle','font-family':'DejaVu Sans,system-ui'},s);t.textContent=l;});
+    const [nx,ny]=pt(Math.max(1,Math.min(10,v)),R-4);
+    sv('line',{x1:cx,y1:cy,x2:nx,y2:ny,stroke:'#eef2f7','stroke-width':big?3:2.5,'stroke-linecap':'round'},s);
+    sv('circle',{cx,cy,r:big?6:5,fill:'#eef2f7'},s);
+  };
   const chart=(el,H0)=>{
     el.replaceChildren();const D=window.__S;const hs=D.hist;if(!hs.length)return;
     const W=Math.max(el.clientWidth,280),H=Math.max(el.clientHeight,150),m={t:10,r:30,b:20,l:24};
@@ -273,14 +299,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     $('heat').append(tip);
 
     const a=$('avg');a.textContent=S.avg.toFixed(1);a.style.color=col(S.avg);
-    const l=$('lvl');l.textContent=S.level+' · 两年第 '+S.pct+' 百分位';l.style.color=col(S.avg);
+    const l=$('lvl');l.replaceChildren(h('span','',S.level+'压力'),h('br'),h('small','','两年第 '+S.pct+' 百分位'));l.style.color=col(S.avg);l.querySelector('small').style.cssText='font-size:12px;color:var(--mut);font-weight:400';
     $('c5').textContent=sg(S.chg5);$('c20').textContent=sg(S.chg20);$('hi').textContent=S.high+' / '+S.n;
-    const SC=$('scale');SC.replaceChildren();for(let i=1;i<=10;i++){const c=h('i'+'');c.style.background=col(i);if(i===Math.round(S.avg))c.className='on';SC.append(c);}
+    dial($('gauge'),S.avg,true);
     $('read').textContent=D.read||'';
     const G=$('grp');G.replaceChildren();
-    D.groups.forEach(g=>{const r=h('div','grp');const bar=h('div','gbar');const i=h('i');i.style.width=(g.avg/10*100)+'%';i.style.background=col(g.avg);bar.append(i);
-      const b=h('b','num',g.avg.toFixed(1));b.style.color=col(g.avg);r.append(h('span','',g.name+'（'+g.n+'）'),bar,b);G.append(r);});
-    G.append(h('p','gnote','信用 4 项、波动与相关性 4 项、趋势与广度 3 项、周期与宏观 5 项。'));
+    const MG=h('div','mg');D.groups.forEach(g=>{const c=h('div');dial(c,g.avg,false);const b=h('b','num mgv',g.avg.toFixed(1));b.style.color=col(g.avg);c.append(b,h('span','',g.name+'（'+g.n+'）'));MG.append(c);});G.append(MG);
+    
     requestAnimationFrame(()=>chart($('hc')));
   };
   let data=window.AFQ_DATA;
