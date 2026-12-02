@@ -138,7 +138,8 @@ out = dict(
     asof_jolts=per.get("vu"),
     index=dict(value=idx, band=name, tone=tone, prev=prev, chg_3m=None if h3 is None else idx - h3),
     headline=T.get("headline") or old.get("headline", ""), read=T.get("read") or old.get("read", ""),
-    pillars=pillars, hist=hist, nfp=[[r['month'], r['nfp_chg'], r['nfp_3m']] for r in M if r.get('nfp_chg') is not None][-13:], tiles=tiles, alt=alt, next_nfp=nextnfp,
+    pillars=pillars, hist=hist, nfp=[[r['month'], r['nfp_chg'], r['nfp_3m']] for r in M if r.get('nfp_chg') is not None][-13:],
+    ur=[[r['month'], r['unrate'], r['sahm']] for r in M if r.get('unrate') is not None][-25:], tiles=tiles, alt=alt, next_nfp=nextnfp,
     next=T.get("next") or old.get("next", []),
     turns=[dict(key=k, name=n, cold=TURN[k][0], hot=TURN[k][1]) for k, n, _ in PILLARS],
 )
