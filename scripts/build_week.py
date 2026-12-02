@@ -231,13 +231,13 @@ details p{margin-top:8px;max-width:980px}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 0 28px;font-size:12px;color:var(--dim)}
 """
 WEEK_CSS = """
-.cols{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
-.side>.card:last-child{flex:1}
-.pic{display:block;flex:1;min-height:200px;position:relative;margin-top:2px}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top}
-.side{display:flex;flex-direction:column;gap:14px}
-.day{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 14px;padding:10px 0;border-top:1px solid var(--rule)}
-.day:first-of-type{border-top:0;padding-top:2px}
+.save{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--rule)}
+.save .hint{flex:1 1 360px;margin:0}
+#events{margin-top:14px}
+.days{column-count:2;column-gap:36px;column-rule:1px solid var(--rule)}
+.deck .nxt{font-style:normal;color:var(--amber);margin-left:6px}
+.day{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 12px;padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid var(--rule);break-inside:avoid}
+.day:last-child{border-bottom:0;margin-bottom:0}
 .dh b{display:block;font-size:15px;color:var(--ink);font-weight:700;line-height:1.3}
 .dh span{font-size:12px;color:var(--mut)}
 .th{font-size:12.5px;color:#7fa6c4;margin-bottom:2px}
@@ -250,10 +250,10 @@ WEEK_CSS = """
 .ev .g:hover{background:rgba(34,211,238,.1)}
 .ev.star{margin-left:-10px;padding-left:8px;border-left:2px solid var(--red);background:linear-gradient(90deg,rgba(255,90,78,.09),transparent 70%)}
 .ev.star .x b{color:#ff8a80}
-.btn{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:999px;font-size:13.5px;font-weight:500;text-decoration:none;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:500;text-decoration:none;white-space:nowrap}
 .b1{background:var(--cyan);color:#04202a;font-weight:700}.b2{border:1px solid var(--cyan);color:#7ee8f8}.b3{border:1px solid var(--rule2);color:var(--ink2)}
 .btn:hover{filter:brightness(1.1)}
-.hint{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.6}
+.hint{font-size:12px;color:var(--dim);line-height:1.6}
 .keys{list-style:none}
 .keys li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 10px;padding:6px 0;border-top:1px solid var(--rule);font-size:13px}
 .keys li:first-child{border-top:0;padding-top:0}
@@ -263,7 +263,7 @@ WEEK_CSS = """
 .nx{margin-top:10px;padding-left:10px;border-left:2px solid var(--amber);font-size:12.5px;color:var(--ink2)}
 .legend{display:flex;gap:12px;font-size:12px;color:var(--mut);flex-wrap:wrap}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
-@media(max-width:980px){.cols{grid-template-columns:1fr}.pic{min-height:0}.pic img{position:static;height:auto;max-width:420px}}
+@media(max-width:980px){.days{column-count:1}}
 @media(max-width:680px){.wrap{padding:0 16px}.mast nav{display:none}.logo span{display:none}.lead{grid-template-columns:1fr}.stamp{grid-row:auto;grid-column:1;text-align:left}.stamp b{display:inline;font-size:14px;margin:0 4px}.card{padding:14px}
  .day{grid-template-columns:1fr}.dh{display:flex;gap:8px;align-items:baseline}.ev{grid-template-columns:46px minmax(0,1fr)}.ev .tag{display:none}.ev .g{grid-column:2;justify-self:start}.legend{display:none}}
 """
@@ -295,25 +295,16 @@ page = ('<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n<
         '</div></header>\n<main class="wrap">\n'
         '  <section class="lead">\n    <p class="kicker">本周美股日历 · 美东时间</p>\n'
         f'    <h1 class="serif">{esc(W["headline"])}</h1>\n'
-        f'    <p class="deck">{esc(W["takeaway"])}</p>\n'
+        f'    <p class="deck">{esc(W["takeaway"])}' + (f' <em class="nxt">{esc(W["next"])}</em>' if W.get("next") else '') + '</p>\n'
         f'    <div class="stamp">本周<b class="num">{RANGE}</b>每周一早上更新</div>\n  </section>\n'
-        '  <div class="cols">\n'
-        f'    <section class="card c1" id="events"><span class="idx">01</span>\n      <div class="sec"><h2>本周事件<small>时间为美东，红色为本周重点</small></h2><div class="legend">{legend}</div></div>\n'
-        f'      {days_html}\n    </section>\n'
-        '    <div class="side">\n'
-        '      <section class="card c2" id="save"><span class="idx">02</span>\n        <div class="sec"><h2>存入日历</h2></div>\n'
-        f'        <a class="btn b1" href="afq-week-{monday}.ics" download>下载本周日历（.ics）</a>\n'
-        '        <a class="btn b2" href="https://newsletter.afqresearch.com/subscribe" target="_blank" rel="noopener">订阅周报，获取自动更新的日历</a>\n'
-        '        <a class="btn b3" href="https://x.com/intent/follow?screen_name=GrantJiao" target="_blank" rel="noopener">关注 @GrantJiao</a>\n'
-        '        <p class="hint">苹果日历、Outlook：打开下载的 .ics 即可一次加入全部。Google 日历：在电脑网页版"设置 → 导入和导出"中导入 .ics；手机上可用每条右侧的「+ 日历」单独加入。不想每周回来下载？免费订阅《谷哥看美股》周报，欢迎邮件里有一次订阅、每周自动更新的日历链接。</p>\n'
-        '      </section>\n'
-        f'      <section class="card c4" id="keys"><span class="idx">03</span>\n        <div class="sec"><h2>本周重点</h2></div>\n        <ul class="keys">{keys_html}</ul>\n'
-        + (f'        <p class="nx">{esc(W["next"])}</p>\n' if W.get("next") else "") +
-        '      </section>\n'
-        f'      <section class="card c3" id="image"><span class="idx">04</span>\n        <div class="sec"><h2>本周日历图<small>竖版，适合手机保存和转发</small></h2></div>\n'
-        f'        <a class="pic" href="calendar_{monday}.png" target="_blank" rel="noopener"><img src="calendar_{monday}.png" alt="本周美股日历 {RANGE}" loading="lazy"></a>\n'
-        '        <p class="hint">点图查看原图；长按或右键即可保存。</p>\n'
-        '      </section>\n    </div>\n  </div>\n'
+        '  <section class="save" id="save">\n'
+        f'    <a class="btn b1" href="afq-week-{monday}.ics" download>下载本周日历（.ics）</a>\n'
+        '    <a class="btn b2" href="https://newsletter.afqresearch.com/subscribe" target="_blank" rel="noopener">订阅周报，获取自动更新的日历</a>\n'
+        '    <a class="btn b3" href="https://x.com/intent/follow?screen_name=GrantJiao" target="_blank" rel="noopener">关注 @GrantJiao</a>\n'
+        '    <p class="hint">苹果日历、Outlook 打开 .ics 即一次加入全部；Google 日历在电脑网页版"设置 → 导入和导出"里导入，手机上可点每条的「+ 日历」单独加入。订阅周报后，欢迎邮件里有每周自动更新的日历链接。</p>\n'
+        '  </section>\n'
+        f'  <section class="card c1" id="events"><span class="idx">01</span>\n    <div class="sec"><h2>本周事件<small>时间为美东，红色标出的是本周重点</small></h2><div class="legend">{legend}</div></div>\n'
+        f'    <div class="days">{days_html}</div>\n  </section>\n'
         '  <div class="subs" style="margin-top:14px"><div><b>每周日早上，一封邮件讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com" target="_blank" rel="noopener">免费订阅</a></div>\n'
         '  <footer><span>AFQ RESEARCH · 这是框架观察，不是投资建议</span><span>谷哥看美股 · <a href="https://x.com/GrantJiao">@GrantJiao</a> · <a href="https://newsletter.afqresearch.com">Newsletter</a></span></footer>\n'
         '</main>\n</body>\n</html>\n')
