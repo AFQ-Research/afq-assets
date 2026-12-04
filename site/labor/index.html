@@ -373,7 +373,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     D.alt.forEach(q=>{const li=h('li');li.append(h('span','',q.label));
       const [vv,vu]=af(q.value,q.unit),[pv,pu]=af(q.prev,q.unit);
       const v=h('b','num',vv);v.append(h('small','',vu));li.append(v);
-      const sub=h('i','',per(q.period)+' · 前值 '+pv+(pu==='%'?'%':' '+pu));
+      const sub=h('i','',per(q.period)+' · 前值 '+pv+' '+pu);
       if(q.tone){const t=h('em','',q.tone>0?'偏热':'偏冷');t.style.color=q.tone>0?'#e8b45a':'#7ec8f0';sub.append(' · ',t);}
       li.append(sub);A.append(li);});
 
