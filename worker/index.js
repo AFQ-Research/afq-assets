@@ -72,6 +72,11 @@ export default {
       url.searchParams.delete('k');
       const dest = url.pathname + (url.search || '') + url.hash;
       if (await isValid(k, env)) {
+        // 非浏览器导航（定时任务的 WebFetch 等）：不跳转，直接返回内容
+        if (req.headers.get('Sec-Fetch-Mode') !== 'navigate') {
+          const res = await env.ASSETS.fetch(new Request(url.toString(), req));
+          return withHeaders(res, { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' });
+        }
         return new Response(null, {
           status: 302,
           headers: {
