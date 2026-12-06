@@ -134,7 +134,7 @@ h1{{position:absolute;left:36px;right:36px;top:44px;font-size:44px;line-height:1
 <span class="lg"><span><i style="background:#22d3ee"></i>数据</span><span><i style="background:#e8b45a"></i>财报</span><span><i style="background:#a78bfa"></i>事件</span><span><i style="background:#ff5a4e"></i>重点</span></span></div>
 <div class="list">{rows}</div>
 <div class="take">{esc(W["takeaway"])}<br><em>{esc(W.get("next", ""))}</em></div>
-<div class="dl">▸ 一键存入日历：{HOST}/week</div>
+<div class="dl">▸ 订阅周报，日历自动存入手机：newsletter.afqresearch.com</div>
 <div class="foot"><span>AFQ RESEARCH · 这是框架观察，不是投资建议</span><span>{BRAND}</span></div>
 <div class="wm">{"".join("<span>谷哥看美股  afqresearch.com</span>" for _ in range(70))}</div>
 <script>{{const h=document.querySelector('h1');let f=44;while(h.scrollWidth>h.clientWidth&&f>30){{f-=1;h.style.fontSize=f+'px'}}}}{{const l=document.querySelector('.list'),tk=document.querySelector('.take');let s=1;while(l.getBoundingClientRect().bottom>tk.getBoundingClientRect().top-14&&s>0.72){{s-=0.02;l.style.setProperty('--s',s)}}document.body.dataset.s=s.toFixed(2)}}</script>
