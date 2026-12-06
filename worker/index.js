@@ -72,6 +72,23 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
 
+    // 主域名 afqresearch.com：公开的周报订阅页（site/home/），不经过门禁
+    const host = url.hostname.toLowerCase();
+    if (host === 'www.afqresearch.com') {
+      url.hostname = 'afqresearch.com';
+      return Response.redirect(url.toString(), 301);
+    }
+    if (host === 'afqresearch.com') {
+      // 旧链接里的看板路径转到子域名
+      if (/^\/(dashboard|macro|stress|labor|week)(\/|$)/.test(url.pathname)) {
+        url.hostname = 'dashboard.afqresearch.com';
+        return Response.redirect(url.toString(), 301);
+      }
+      const p = url.pathname === '/' || url.pathname === '/index.html' ? '/home/' : '/home' + url.pathname;
+      const res = await env.ASSETS.fetch(new Request(new URL(p, url.origin).toString(), req));
+      return withHeaders(res, { 'Cache-Control': 'public, max-age=300' });
+    }
+
     if (OPEN.some(re => re.test(url.pathname))) return env.ASSETS.fetch(req);
 
     // 1) 带口令的链接：校验 → 写 cookie → 去掉 k 跳回

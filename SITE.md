@@ -1,5 +1,11 @@
 # afqresearch.com 公开站点
 
+## 主域名 afqresearch.com（2026-12-06 起由本 Worker 提供）
+- `site/home/index.html`：周报免费订阅页（单页）。设计稿在 Claude 画布"谷哥看美股 · 订阅页改版"，改版时先改画布再转成这个文件。
+- Worker 按域名分流：`afqresearch.com` 读 `site/home/`，不经过门禁；`www` 301 到主域名；主域名上的 /dashboard /macro /stress /labor /week 旧链接 301 到 dashboard 子域名。
+- 订阅表单直接 POST 到 `https://newsletter.afqresearch.com/api/v1/free?nojs=true`（字段 email）。
+- 前提：Cloudflare 后台把 afqresearch.com（和 www）作为自定义域名加到本 Worker（afq-dashboard）上。
+
 ## 地址规则
 每个看板一个路径：`dashboard.afqresearch.com/<看板>/`，模块用 `#<id>` 直达（如 `/macro/#cycle`、`/labor/#index`）。新看板照此放在 `site/<看板>/`，数据在 `site/<看板>/data/latest.json`，并在首页 `site/index.html` 和各页顶栏 nav 里加入口。
 - `index.html`：首页，所有看板的导航和最新读数。
