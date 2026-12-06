@@ -18,7 +18,15 @@ function validHashes(env) {
   return String(env.SUB_KEY_HASHES || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
 }
 
+// 过渡期：第 2 期周报邮件在加口令前已发出，链接只有 utm_source=substack。
+// GRACE_UNTIL 之前，这类访问直接放行并写入一个过渡 cookie；过期后自动失效。
+function inGrace(env) {
+  const g = String(env.GRACE_UNTIL || '');
+  return g && new Date().toISOString().slice(0, 10) <= g;
+}
+
 async function isValid(key, env) {
+  if (key === 'grace' && inGrace(env)) return true;
   if (!key || key.length > 64) return false;
   return validHashes(env).includes(await sha256(key));
 }
@@ -86,6 +94,14 @@ export default {
           },
         });
       }
+    }
+
+    // 1b) 过渡期：从 Substack 邮件/网页点进来（无口令），放行并记住
+    if (k === null && url.searchParams.get('utm_source') === 'substack' && inGrace(env) && !(await isValid(readCookie(req), env))) {
+      const res = await env.ASSETS.fetch(req);
+      const r = withHeaders(res, { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' });
+      r.headers.append('Set-Cookie', `${COOKIE}=grace; Max-Age=${MAX_AGE}; Path=/; Secure; HttpOnly; SameSite=Lax`);
+      return r;
     }
 
     // 2) 已有有效 cookie：正常返回
