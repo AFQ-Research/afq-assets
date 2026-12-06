@@ -1,10 +1,17 @@
 {
   "name": "afq-dashboard",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "preview_urls": false,
   "assets": {
     "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "not_found_handling": "404-page"
+  },
+  // 订阅者口令的 SHA-256（口令本身只出现在周报链接里）。换口令：在前面加新哈希，旧的保留到下一期周报发出后再删。
+  "vars": {
+    "SUB_KEY_HASHES": "2306f6ea1b8b2038807da684eadd2a77f57697420da9b92f3f82c4b7c081edbf"
   }
 }

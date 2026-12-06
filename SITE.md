@@ -25,3 +25,9 @@
 ## 跨资产压力热力图 /stress/
 - `stress/index.html` 读取 `stress/data/latest.json`。模块：#heat #score #trend #groups。
 - `scripts/build_stress.py <输入目录>`：输入为 24 个行情序列的原始回答（每个一份 <key>.json，或 <key>_close.txt），输出只含分数、档位和派生读数，不含行情序列。计算逐行移植自私有看板 heat.js 的 rbStress()，两边规则改动时要同步。由定时任务每个交易日美东 17:07 运行并推送。
+
+## 订阅者门禁（2026-12-06 起）
+- `worker/index.js` 在所有静态文件前运行（wrangler.jsonc `run_worker_first`）。周报里的看板链接带 `?k=<口令>`；口令正确就写 30 天 cookie `afq_sub` 并去掉 `?k` 跳回；没有有效 cookie 的访客看到"订阅者专属"说明页（403），数据 JSON 返回 403。
+- 口令不进仓库：`wrangler.jsonc` 的 `SUB_KEY_HASHES` 只存 SHA-256，逗号分隔，可同时有效多个。换口令：生成新口令 → 把新哈希加在前面 → 周报改用新口令 → 下一期发出后删掉旧哈希（旧 cookie 随之失效，读者从新一期链接重新进入）。
+- 不需要口令的路径：`/week/*.ics`（手机日历订阅）、`/favicon.ico`、`/robots.txt`。
+- 定时任务推送数据不受影响：门禁只管访问，不管部署。
