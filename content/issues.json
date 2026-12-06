@@ -1,0 +1,9 @@
+{
+  "_说明": "已发布的周报，最新的放最前。afqresearch.com 订阅页的“本期样张”取第一条，“往期周报”列出前 4 条。由每周日的定时任务在周报发布后更新，再运行 scripts/build_home.py。oneliner 和 conditions 只有最新一期需要。",
+  "issues": [
+    {"no": 2, "date": "2026-12-06", "title": "指数一周没动，钱先紧了", "url": "https://newsletter.afqresearch.com/p/weekly-2-funding-tightens",
+     "oneliner": "标普全周收平，但水面下有两件事变了：月末隔夜利率越过了美联储设的上限，11 月非农意外减少。",
+     "conditions": ["12 月 9 日美联储对资金面有安排", "标普收回 200 日均线（约 7,367 点），高收益债利差守在 3.50% 以下", "跨年时 SOFR 不连续几天高出上限 10 个基点"]},
+    {"no": 1, "date": "2026-11-29", "title": "股市反弹 5.6%，信用市场没有买账", "url": "https://newsletter.afqresearch.com/p/56"}
+  ]
+}

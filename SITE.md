@@ -4,6 +4,11 @@
 - `site/home/index.html`：周报免费订阅页（单页）。设计稿在 Claude 画布"谷哥看美股 · 订阅页改版"，改版时先改画布再转成这个文件。
 - Worker 按域名分流：`afqresearch.com` 读 `site/home/`，不经过门禁；`www` 301 到主域名；主域名上的 /dashboard /macro /stress /labor /week 旧链接 301 到 dashboard 子域名。
 - 订阅表单直接 POST 到 `https://newsletter.afqresearch.com/api/v1/free?nojs=true`（字段 email）。
+- 动态部分由 `scripts/build_home.py` 生成（两个页面里 `<!-- BEGIN:x -->…<!-- END:x -->` 之间的内容，不要手改）：
+  - `content/issues.json`：已发布周报，最新在前。订阅页"本期样张"取第一条（标题、本周一句话、确认条件），"往期周报"列前 4 条。每周日定时任务"订阅页：周报发布后更新样张"自动追加新一期。
+  - `content/columns.json`：长文专栏清单（博弈、投资人物、策略研究）。订阅页和 dashboard 首页的专栏卡片都从这里生成，各显示最新一篇。新文章加在对应专栏 `articles` 末尾，再运行脚本。
+  - 改完 json 运行 `python3 scripts/build_home.py`，提交 json 和两个 html。
+- 看板门禁页的"免费订阅周报"按钮指向 afqresearch.com/#join。
 - 前提：Cloudflare 后台把 afqresearch.com（和 www）作为自定义域名加到本 Worker（afq-dashboard）上。
 
 ## 地址规则

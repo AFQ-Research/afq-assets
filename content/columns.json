@@ -1,0 +1,20 @@
+{
+  "_说明": "长文专栏清单。afqresearch.com 订阅页和 dashboard 首页的专栏部分都由 scripts/build_home.py 从这里生成。新文章加在 articles 末尾（最新的放最后）。group: long = 看板首页“长文专栏”一节，strategy = “策略研究”一节。",
+  "series": [
+    {"id": "boyi", "group": "long", "name": "博弈：叙事与市场的真实", "tag": "连载中", "idx": "SERIES", "card": "c4",
+     "headline": "博弈：叙事与市场的真实",
+     "desc": "为什么市场的叙事和市场的真实常常背离？是解读不准、有人在引导，还是先有行情、再有人拼出解释？从三十年的美国金融市场里找答案，每篇都用数据和史实检验。",
+     "blurb": "叙事和价格谁先谁后，每篇都用数据和史实检验。",
+     "articles": [{"title": "先有叙事，还是先有价格", "url": "https://x.com/GrantJiao/status/2129108705819922459", "date": "2026-12-05"}]},
+    {"id": "people", "group": "long", "name": "投资人物", "tag": "投资人物", "idx": "PROFILES", "card": "c3",
+     "headline": "中文世界很少讲的投资大师",
+     "desc": "把英文媒体里讲得很多、中文读者却很少接触到的投资人，系统地介绍给中文读者：他们怎么看周期、怎么下注、哪里看错过。",
+     "blurb": "中文世界很少讲的投资大师：怎么看周期、怎么下注、哪里看错过。",
+     "articles": [{"title": "Felix Zulauf", "url": "https://x.com/GrantJiao/status/2127124550085156951"}]},
+    {"id": "strategy", "group": "strategy", "name": "策略研究", "tag": "策略研究", "idx": "RESEARCH", "card": "c1",
+     "headline": "把策略放到历史数据里检验",
+     "desc": "一条交易规则写出来容易，难的是证明它在扣掉成本、换个样本期之后还站得住。每篇讲清规则、回测结果和它在什么情况下会失效。",
+     "blurb": "把一条规则放进历史数据里检验，写清它什么时候会失效。",
+     "articles": [{"title": "别人恐惧时：一个择时策略给巴菲特那句话的注脚", "url": "https://x.com/GrantJiao/status/2127968607510351947"}]}
+  ]
+}
