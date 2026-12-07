@@ -1,8 +1,8 @@
 {
   "_说明": "长文专栏清单。afqresearch.com 订阅页和 dashboard 首页的专栏部分都由 scripts/build_home.py 从这里生成。新文章加在 articles 末尾（最新的放最后）。group: long = 看板首页“长文专栏”一节，strategy = “策略研究”一节。",
   "series": [
-    {"id": "boyi", "group": "long", "name": "博弈：叙事与市场的真实", "tag": "连载中", "idx": "SERIES", "card": "c4",
-     "headline": "博弈：叙事与市场的真实",
+    {"id": "boyi", "group": "long", "name": "博弈：市场的叙事与真相", "tag": "连载中", "idx": "SERIES", "card": "c4",
+     "headline": "博弈：市场的叙事与真相",
      "desc": "为什么市场的叙事和市场的真实常常背离？是解读不准、有人在引导，还是先有行情、再有人拼出解释？从三十年的美国金融市场里找答案，每篇都用数据和史实检验。",
      "blurb": "叙事和价格谁先谁后，每篇都用数据和史实检验。",
      "articles": [{"title": "先有叙事，还是先有价格", "url": "https://x.com/GrantJiao/status/2129108705819922459", "date": "2026-12-05"}]},
