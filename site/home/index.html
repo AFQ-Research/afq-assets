@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>谷哥看美股 · 美股投资机会与风险解读</title>
 <meta name="description" content="一份用数据说话的美股周报：每期一个明确判断、一组关键读数，以及让判断失效的条件。每周六晚（美东）发出，免费订阅。">
-<meta name="theme-color" content="#080e1a">
+<meta name="theme-color" content="#0d0f14">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://afqresearch.com/">
 <meta property="og:title" content="谷哥看美股 · 市场悲观时找机会，乐观时看风险">
@@ -14,302 +14,134 @@
 <meta name="twitter:site" content="@GrantJiao">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2322d3ee'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-weight='900' fill='%2304202a' font-family='sans-serif'%3E%E8%B0%B7%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#080e1a}
-a{color:#67e8f9;text-decoration:none}a:hover{color:#a5f3fc}
-.wrap{max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
-.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:56px;align-items:center}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start}
-.card:hover{border-color:rgba(34,211,238,.45)!important}
-input:focus{outline:2px solid #22d3ee;outline-offset:2px}
-details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
-details[open] .plus{transform:rotate(45deg)}
-@media (max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr);gap:36px}.nav{display:none!important}.h1{font-size:40px!important}.wrap{padding:0 20px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{margin:0;background:#0d0f14}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.serif{font-family:'Noto Serif SC','Songti SC',serif;font-weight:500}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
+.nav a:hover{color:#f3f4f6}.ul:hover{text-decoration:underline;text-underline-offset:4px}
+input:focus{outline:1px solid #e5e7eb;outline-offset:2px}
+@media (max-width:820px){.grid3,.split{grid-template-columns:minmax(0,1fr);gap:36px}.nav{display:none!important}.h1{font-size:36px!important}.wrap{padding:0 22px}}
 </style>
 </head>
 <body>
-<div style="min-height: 100vh; background: #080e1a; background-image: linear-gradient(rgba(148,163,184,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.045) 1px, transparent 1px); background-size: 64px 64px; color: #cbd5e1; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 16px; line-height: 1.7">
-
-<!-- 顶栏 -->
-<header style="position: sticky; top: 0; z-index: 5; background: rgba(8,14,26,.86); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148,163,184,.14)">
-<div class="wrap" style="display: flex; align-items: center; gap: 24px; height: 64px">
-<a href="#top" style="display: flex; align-items: center; gap: 10px; color: #f1f5f9">
-<span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg,#0e7490,#22d3ee); color: #04202a; font-weight: 900; font-size: 16px">谷</span>
-<span style="font-weight: 700; font-size: 16px">谷哥看美股</span>
-<span style="font-size: 13px; color: #8a98ad; font-family: 'Space Grotesk', sans-serif">AFQ Research</span>
-</a>
-<nav class="nav" style="display: flex; gap: 22px; margin-left: auto; font-size: 14px">
-<a href="#inside" style="color: #b8c4d4">每期内容</a>
-<a href="#dash" style="color: #b8c4d4">订阅者看板</a>
-<a href="#columns" style="color: #b8c4d4">专栏</a>
-<a href="#about" style="color: #b8c4d4">关于</a>
-<a href="#faq" style="color: #b8c4d4">常见问题</a>
-</nav>
-<a href="#join" style="margin-left: auto; display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: #22d3ee; color: #04202a; font-weight: 700; font-size: 14px; white-space: nowrap">免费订阅</a>
-</div>
-</header>
+<div style="font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 15px; line-height: 1.75; color: #b9bcc6; background: #0d0f14">
 
 <!-- 首屏 -->
-<section id="top" class="wrap" style="padding-top: 72px; padding-bottom: 88px">
-<div class="hero">
-<div>
-<div style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #e8b45a; border: 1px solid rgba(232,180,90,.45); border-radius: 999px; padding: 3px 12px">每周六晚（美东）· 国内周日早上 · 免费</div>
-<h1 class="h1" style="margin: 22px 0 18px; font-size: 54px; line-height: 1.15; font-weight: 900; color: #f8fafc; text-wrap: balance">市场悲观时找机会，<br>乐观时看风险。</h1>
-<p style="margin: 0 0 30px; font-size: 18px; color: #b8c4d4; max-width: 34em">一份用数据说话的美股周报。每期一个明确判断、一组关键读数，再写清楚：什么情况下我会改变判断。</p>
-<form id="join" action="https://newsletter.afqresearch.com/api/v1/free?nojs=true" method="post" style="display: flex; flex-wrap: wrap; gap: 10px; max-width: 520px">
+<section style="border-bottom: 1px solid #23262e">
+<header class="wrap" style="display: flex; align-items: center; gap: 28px; height: 76px; border-bottom: 1px solid #23262e">
+<a href="#top" style="display: flex; flex-direction: column; line-height: 1.15; color: #f3f4f6">
+<span style="font-size: 14px; letter-spacing: .18em">AFQ RESEARCH</span>
+<span style="font-size: 12px; letter-spacing: .12em; color: #8b8f9a">谷哥看美股</span>
+</a>
+<nav class="nav" style="display: flex; gap: 28px; margin-left: auto; font-size: 13.5px; color: #9a9ea9">
+<a href="#weekly">周报</a>
+<a href="#dash">订阅者看板</a>
+<a href="#letter">关于</a>
+<a href="https://x.com/GrantJiao">X ↗</a>
+</nav>
+<a href="#join" style="margin-left: auto; padding: 8px 16px; border: 1px solid #4b4f5a; color: #f3f4f6; font-size: 13.5px; white-space: nowrap">订阅</a>
+</header>
+<div id="top" class="wrap" style="padding-top: 112px; padding-bottom: 104px">
+<p style="margin: 0 0 26px; font-size: 13px; letter-spacing: .16em; color: #8b8f9a">美股周报 · 每周六晚（美东）</p>
+<h1 class="serif h1" style="margin: 0; max-width: 15em; font-size: 48px; line-height: 1.3; letter-spacing: -.01em; color: #ffffff">市场悲观时找机会，<br>乐观时看风险。</h1>
+<p style="margin: 28px 0 40px; max-width: 34em; font-size: 16.5px; color: #a4a8b3">我每周用来做判断的数据和框架，整理成一份两千字的周报：一个明确的判断，几组关键读数，以及让这个判断失效的条件。</p>
+<form id="join" action="https://newsletter.afqresearch.com/api/v1/free?nojs=true" method="post" style="display: flex; flex-wrap: wrap; gap: 0; max-width: 480px">
 <label for="email-top" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">邮箱地址</label>
-<input id="email-top" type="email" name="email" required placeholder="你的邮箱" style="flex: 1 1 240px; min-height: 52px; box-sizing: border-box; padding: 0 18px; border-radius: 10px; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.8); color: #f1f5f9; font-size: 16px; font-family: inherit">
-<button type="submit" style="min-height: 52px; padding: 0 26px; border: 0; border-radius: 10px; background: #22d3ee; color: #04202a; font-weight: 700; font-size: 16px; font-family: inherit; cursor: pointer">免费订阅 →</button>
+<input id="email-top" type="email" name="email" required placeholder="you@example.com" style="flex: 1 1 260px; height: 48px; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 0; background: #f3f4f6; color: #111318; font-size: 15px; font-family: inherit">
+<button type="submit" style="height: 48px; padding: 0 24px; border: 0; border-radius: 0; background: #1f9bb0; color: #ffffff; font-size: 15px; font-family: inherit; cursor: pointer">免费订阅</button>
 </form>
-<p style="margin: 12px 0 0; font-size: 13px; color: #8a98ad">只需邮箱，随时退订。订阅即可使用<a href="#dash">订阅者看板</a>。</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(148,163,184,.14); font-size: 14px; color: #b8c4d4">
-<span><b style="color: #f1f5f9">CFA</b></span>
-<span>北大硕士 · 美国 MBA</span>
-<span>美股投资 <b style="color: #f1f5f9; font-family: 'Space Grotesk', sans-serif">30</b> 年</span>
-<span>量化 + 宏观</span>
-</div>
-</div>
-
-<!-- 首屏主图：本期周报 -->
-<div aria-label="最新一期周报示意" style="position: relative">
-<div style="position: absolute; inset: -30px -20px auto auto; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,.18), transparent 70%)" aria-hidden="true"></div>
-<article style="position: relative; border-radius: 16px; border: 1px solid rgba(148,163,184,.22); background: linear-gradient(180deg, rgba(30,41,59,.72), rgba(15,23,42,.92)); box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); overflow: hidden">
-<!-- BEGIN:issue-sample -->
-<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; border-bottom: 1px solid rgba(148,163,184,.14); font-size: 12px; color: #8a98ad; font-family: 'Space Grotesk', sans-serif; letter-spacing: .04em">
-<span>谷哥看美股周报 · 第 2 期</span><span>2026-12-06</span>
-</div>
-<div style="padding: 24px 22px 8px">
-<h2 style="margin: 0 0 12px; font-size: 26px; line-height: 1.3; color: #f8fafc; font-weight: 900">指数一周没动，钱先紧了</h2>
-<p style="margin: 0; padding: 12px 14px; border-radius: 8px; background: rgba(34,211,238,.07); font-size: 14.5px; line-height: 1.7; color: #d5dde8">标普全周收平，但水面下有两件事变了：月末隔夜利率越过了美联储设的上限，11 月非农意外减少。</p>
-</div>
-<!-- END:issue-sample -->
-<div style="padding: 14px 22px 4px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px">
-<div style="border: 1px solid rgba(148,163,184,.18); border-radius: 10px; padding: 12px 14px">
-<div style="font-size: 12px; color: #8a98ad">AFQ 跨资产看板 · 股票</div>
-<div style="display: flex; align-items: center; gap: 8px; margin-top: 6px; min-height: 30px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8b45a" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span style="font-size: 14px; color: #e8b45a">订阅后查看</span></div>
-</div>
-<div style="border: 1px solid rgba(148,163,184,.18); border-radius: 10px; padding: 12px 14px">
-<div style="font-size: 12px; color: #8a98ad">跨资产压力热力图</div>
-<div style="display: flex; align-items: center; gap: 8px; margin-top: 6px; min-height: 30px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8b45a" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span style="font-size: 14px; color: #e8b45a">订阅后查看</span></div>
-</div>
-<div style="border: 1px solid rgba(148,163,184,.18); border-radius: 10px; padding: 12px 14px">
-<div style="font-size: 12px; color: #8a98ad">周期钟摆</div>
-<div style="display: flex; align-items: center; gap: 8px; margin-top: 6px; min-height: 30px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8b45a" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span style="font-size: 14px; color: #e8b45a">订阅后查看</span></div>
-</div>
-<div style="border: 1px solid rgba(148,163,184,.18); border-radius: 10px; padding: 12px 14px">
-<div style="font-size: 12px; color: #8a98ad">劳动力冷热指数</div>
-<div style="display: flex; align-items: center; gap: 8px; margin-top: 6px; min-height: 30px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8b45a" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span style="font-size: 14px; color: #e8b45a">订阅后查看</span></div>
-</div>
-</div>
-<div style="padding: 14px 22px 20px">
-<div style="font-size: 12px; color: #8a98ad; margin-bottom: 8px">写在最后 · 我等的确认条件</div>
-<!-- BEGIN:issue-conds -->
-<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: #d5dde8">
-<span style="display: flex; gap: 8px"><span style="color: #22d3ee">□</span>12 月 9 日美联储对资金面有安排</span>
-<span style="display: flex; gap: 8px"><span style="color: #22d3ee">□</span>标普收回 200 日均线（约 7,367 点），高收益债利差守在 3.50% 以下</span>
-<span style="display: flex; gap: 8px"><span style="color: #22d3ee">□</span>跨年时 SOFR 不连续几天高出上限 10 个基点</span>
-</div>
-<!-- END:issue-conds -->
-
-</div>
-<div style="padding: 10px 22px; border-top: 1px solid rgba(148,163,184,.14); font-size: 12px; color: #8a98ad">读数在周报和订阅者看板里 · 框架观察，不是投资建议</div>
-</article>
-</div>
+<p style="margin: 14px 0 0; font-size: 12.5px; color: #7d818c">只需邮箱，随时退订。</p>
+<!-- BEGIN:issue-latest -->
+<p style="margin: 56px 0 0; padding-top: 22px; border-top: 1px solid #23262e; max-width: 480px; font-size: 13px; color: #8b8f9a">最新一期 · 第 2 期　<a class="ul" href="https://newsletter.afqresearch.com/p/weekly-2-funding-tightens" style="color: #d6d8de">指数一周没动，钱先紧了</a></p>
+<!-- END:issue-latest -->
 </div>
 </section>
 
-<!-- 每期内容 -->
-<section id="inside" style="border-top: 1px solid rgba(148,163,184,.12); background: rgba(15,23,42,.45); padding: 84px 0">
+<!-- 周报 -->
+<section id="weekly" style="background: #f4f4f2; color: #4a4d55; padding: 104px 0">
 <div class="wrap">
-<h2 style="margin: 0 0 8px; font-size: 34px; line-height: 1.25; color: #f8fafc; font-weight: 900">每期 2,000 字，十分钟读完一周</h2>
-<p style="margin: 0 0 36px; color: #b8c4d4; max-width: 40em">不复述新闻，只写真正改变判断的东西。结构固定，每周都能对着上一期看。</p>
-<div class="cols">
-<div class="card" style="border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 24px; background: rgba(8,14,26,.6); transition: border-color .2s">
-<div style="font-family: 'Space Grotesk', sans-serif; color: #22d3ee; font-size: 14px; font-weight: 700">一句话判断</div>
-<h3 style="margin: 10px 0 8px; font-size: 19px; color: #f1f5f9">只讲一个方向</h3>
-<p style="margin: 0; font-size: 15px; color: #b8c4d4">开头就给结论。可以承认另一面，但不骑墙，不写"一方面、另一方面"。</p>
+<h2 class="serif" style="margin: 0 0 14px; font-size: 34px; line-height: 1.35; color: #15171c">每周一份，只写改变判断的东西</h2>
+<p style="margin: 0 0 64px; max-width: 36em; font-size: 16px">不复述新闻。每期结构固定，可以对着上一期读，判断对了错了都看得见。</p>
+<div class="grid3">
+<div style="border-top: 1px solid #15171c; padding-top: 22px">
+<h3 class="serif" style="margin: 0 0 10px; font-size: 21px; color: #15171c">一个判断</h3>
+<p style="margin: 0; font-size: 14.5px">开头就给结论，只讲一个方向。可以承认另一面，但不骑墙。</p>
 </div>
-<div class="card" style="border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 24px; background: rgba(8,14,26,.6); transition: border-color .2s">
-<div style="font-family: 'Space Grotesk', sans-serif; color: #22d3ee; font-size: 14px; font-weight: 700">看板变化</div>
-<h3 style="margin: 10px 0 8px; font-size: 19px; color: #f1f5f9">读数和上周比</h3>
-<p style="margin: 0; font-size: 15px; color: #b8c4d4">股债商汇四类资产、跨资产压力、周期钟摆、利率路径，每个数字都写明出处和截至日期。</p>
+<div style="border-top: 1px solid #15171c; padding-top: 22px">
+<h3 class="serif" style="margin: 0 0 10px; font-size: 21px; color: #15171c">关键读数</h3>
+<p style="margin: 0; font-size: 14.5px">跨资产信号、压力、周期位置和利率路径，与上周对照，每个数字都有出处。</p>
 </div>
-<div class="card" style="border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 24px; background: rgba(8,14,26,.6); transition: border-color .2s">
-<div style="font-family: 'Space Grotesk', sans-serif; color: #22d3ee; font-size: 14px; font-weight: 700">下周看点</div>
-<h3 style="margin: 10px 0 8px; font-size: 19px; color: #f1f5f9">只列下周，写清看哪里</h3>
-<p style="margin: 0; font-size: 15px; color: #b8c4d4">数据、议息、财报、听证，每条带日期和时间，并说明我会盯哪一个细节。</p>
-</div>
-<div class="card" style="border: 1px solid rgba(232,180,90,.35); border-radius: 14px; padding: 24px; background: rgba(232,180,90,.05); transition: border-color .2s">
-<div style="font-family: 'Space Grotesk', sans-serif; color: #e8b45a; font-size: 14px; font-weight: 700">转向条件</div>
-<h3 style="margin: 10px 0 8px; font-size: 19px; color: #f1f5f9">说了就要回看</h3>
-<p style="margin: 0; font-size: 15px; color: #b8c4d4">每期列出 2–3 个带数值或日期的条件，下一期逐条交代到没到。判断错了，看得见。</p>
+<div style="border-top: 1px solid #15171c; padding-top: 22px">
+<h3 class="serif" style="margin: 0 0 10px; font-size: 21px; color: #15171c">转向条件</h3>
+<p style="margin: 0; font-size: 14.5px">每期写明什么情况下改变判断，下一期逐条回看到没到。</p>
 </div>
 </div>
 </div>
 </section>
 
 <!-- 订阅者看板 -->
-<section id="dash" style="padding: 88px 0">
-<div class="wrap two">
+<section id="dash" style="background: #f4f4f2; color: #4a4d55; padding: 0 0 104px">
+<div class="wrap split" style="border-top: 1px solid #d6d6d2; padding-top: 72px">
 <div>
-<div style="display: inline-flex; font-size: 13px; color: #e8b45a; border: 1px solid rgba(232,180,90,.45); border-radius: 999px; padding: 2px 12px">订阅者专属</div>
-<h2 style="margin: 16px 0 12px; font-size: 34px; line-height: 1.25; color: #f8fafc; font-weight: 900">周报里的读数，随时自己查</h2>
-<p style="margin: 0 0 18px; color: #b8c4d4">订阅后，每期周报文末都有看板入口。点进去之后，30 天内在同一台设备上可以直接打开，数据每个交易日自动更新。</p>
-<p style="margin: 0; font-size: 14px; color: #8a98ad">看板不对外公开，只能从周报链接进入。</p>
+<h2 class="serif" style="margin: 0 0 14px; font-size: 34px; line-height: 1.35; color: #15171c">订阅者看板</h2>
+<p style="margin: 0; max-width: 26em; font-size: 16px">周报里的读数，订阅者可以随时自己查。入口在每期周报文末，不对外公开。</p>
 </div>
-<div class="cols" style="grid-template-columns: repeat(auto-fit, minmax(min(100%,230px),1fr))">
-<div style="border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 20px 22px; background: rgba(15,23,42,.7)">
-<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 17px; color: #f1f5f9">宏观看板</h3><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a98ad" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-<p style="margin: 8px 0 0; font-size: 14px; color: #b8c4d4">AFQ 跨资产看板、周期钟摆、宏观象限、美联储利率路径</p>
-<div style="margin-top: 10px; font-size: 12px; color: #22d3ee">每个交易日收盘后更新</div>
-</div>
-<div style="border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 20px 22px; background: rgba(15,23,42,.7)">
-<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 17px; color: #f1f5f9">跨资产压力热力图</h3><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a98ad" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-<p style="margin: 8px 0 0; font-size: 14px; color: #b8c4d4">16 个跨资产指标各打 1–10 分，看压力在哪里积累</p>
-<div style="margin-top: 10px; font-size: 12px; color: #22d3ee">每个交易日收盘后更新</div>
-</div>
-<div style="border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 20px 22px; background: rgba(15,23,42,.7)">
-<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 17px; color: #f1f5f9">劳动力市场观察</h3><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a98ad" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-<p style="margin: 8px 0 0; font-size: 14px; color: #b8c4d4">冷热指数加分项读数，非农、初请、职位空缺一张图看完</p>
-<div style="margin-top: 10px; font-size: 12px; color: #22d3ee">有新数据即更新</div>
-</div>
-<div style="border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 20px 22px; background: rgba(15,23,42,.7)">
-<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 17px; color: #f1f5f9">本周美股日历</h3><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a98ad" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-<p style="margin: 8px 0 0; font-size: 14px; color: #b8c4d4">本周数据、财报和重大事件，一次订阅，手机日历每周自动更新</p>
-<div style="margin-top: 10px; font-size: 12px; color: #22d3ee">每周一更新</div>
-</div>
+<div style="font-size: 14.5px">
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #15171c"><span style="color: #15171c">宏观看板</span><span style="color: #6c6f77">每个交易日</span></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #d6d6d2"><span style="color: #15171c">跨资产压力热力图</span><span style="color: #6c6f77">每个交易日</span></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #d6d6d2"><span style="color: #15171c">劳动力市场观察</span><span style="color: #6c6f77">有新数据即更新</span></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #d6d6d2; border-bottom: 1px solid #d6d6d2"><span style="color: #15171c">本周美股日历</span><span style="color: #6c6f77">每周一，可存入手机日历</span></div>
 </div>
 </div>
 </section>
 
-<!-- 往期 + 专栏 -->
-<section id="columns" style="border-top: 1px solid rgba(148,163,184,.12); background: rgba(15,23,42,.45); padding: 84px 0">
-<div class="wrap">
-<h2 style="margin: 0 0 8px; font-size: 34px; line-height: 1.25; color: #f8fafc; font-weight: 900">先读几篇再决定</h2>
-<p style="margin: 0 0 32px; color: #b8c4d4">往期周报在 Substack，长文专栏在 X，都可以直接看。</p>
-<div class="two" style="grid-template-columns: minmax(0,1fr) minmax(0,1.3fr)">
+<!-- 自述 -->
+<section id="letter" style="padding: 112px 0 104px">
+<div class="wrap split">
 <div>
-<div style="font-size: 13px; color: #8a98ad; margin-bottom: 10px">往期周报</div>
-<!-- BEGIN:issue-list -->
-<a href="https://newsletter.afqresearch.com/p/weekly-2-funding-tightens" style="display: block; border-top: 1px solid rgba(148,163,184,.18); padding: 16px 0">
-<span style="font-size: 12px; color: #8a98ad; font-family: 'Space Grotesk', sans-serif">第 2 期 · 2026-12-06</span>
-<span style="display: block; margin-top: 4px; font-size: 18px; color: #f1f5f9; font-weight: 700">指数一周没动，钱先紧了</span>
-</a>
-<a href="https://newsletter.afqresearch.com/p/56" style="display: block; border-top: 1px solid rgba(148,163,184,.18); border-bottom: 1px solid rgba(148,163,184,.18); padding: 16px 0">
-<span style="font-size: 12px; color: #8a98ad; font-family: 'Space Grotesk', sans-serif">第 1 期 · 2026-11-29</span>
-<span style="display: block; margin-top: 4px; font-size: 18px; color: #f1f5f9; font-weight: 700">股市反弹 5.6%，信用市场没有买账</span>
-</a>
-<!-- END:issue-list -->
-<a href="https://newsletter.afqresearch.com/archive" style="display: inline-block; margin-top: 14px; font-size: 14px">全部往期 ↗</a>
+<p style="margin: 0 0 18px; font-size: 13px; letter-spacing: .16em; color: #8b8f9a">关于</p>
+<h2 class="serif" style="margin: 0; font-size: 34px; line-height: 1.35; color: #ffffff">为什么写这份周报</h2>
+<p style="margin: 28px 0 0; font-size: 14px; color: #f3f4f6">谷哥 · Grant</p>
+<p style="margin: 2px 0 0; font-size: 13px; color: #8b8f9a">CFA · 北大硕士 · 美国 MBA<br>1997 年来美，美股投资 30 年</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 13px; color: #8a98ad">长文专栏（X）</div>
-<!-- BEGIN:columns -->
-<a class="card" href="https://x.com/GrantJiao/status/2129108705819922459" style="display: block; border: 1px solid rgba(148,163,184,.2); border-radius: 12px; padding: 18px 20px; background: rgba(8,14,26,.6); transition: border-color .2s">
-<span style="font-size: 13px; color: #22d3ee; font-weight: 700">博弈：叙事与市场的真实</span>
-<span style="display: block; margin-top: 6px; font-size: 16px; color: #f1f5f9">第一篇：先有叙事，还是先有价格 ↗</span>
-<span style="display: block; margin-top: 4px; font-size: 14px; color: #b8c4d4">叙事和价格谁先谁后，每篇都用数据和史实检验。</span>
-</a>
-<a class="card" href="https://x.com/GrantJiao/status/2127124550085156951" style="display: block; border: 1px solid rgba(148,163,184,.2); border-radius: 12px; padding: 18px 20px; background: rgba(8,14,26,.6); transition: border-color .2s">
-<span style="font-size: 13px; color: #22d3ee; font-weight: 700">投资人物</span>
-<span style="display: block; margin-top: 6px; font-size: 16px; color: #f1f5f9">第一篇：Felix Zulauf ↗</span>
-<span style="display: block; margin-top: 4px; font-size: 14px; color: #b8c4d4">中文世界很少讲的投资大师：怎么看周期、怎么下注、哪里看错过。</span>
-</a>
-<a class="card" href="https://x.com/GrantJiao/status/2127968607510351947" style="display: block; border: 1px solid rgba(148,163,184,.2); border-radius: 12px; padding: 18px 20px; background: rgba(8,14,26,.6); transition: border-color .2s">
-<span style="font-size: 13px; color: #22d3ee; font-weight: 700">策略研究</span>
-<span style="display: block; margin-top: 6px; font-size: 16px; color: #f1f5f9">第一篇：别人恐惧时：一个择时策略给巴菲特那句话的注脚 ↗</span>
-<span style="display: block; margin-top: 4px; font-size: 14px; color: #b8c4d4">把一条规则放进历史数据里检验，写清它什么时候会失效。</span>
-</a>
-<!-- END:columns -->
-</div>
+<div style="font-size: 16px; color: #b9bcc6">
+<p style="margin: 0 0 20px">经历过几轮牛熊之后，我更相信两件事：价格常常走在叙事前面；没有退出条件的判断，不值得写下来。</p>
+<p style="margin: 0 0 20px">这份周报是我自己做判断时用的工作底稿。不追热点，不喊买卖，只写我真正在看的数据，并且每个判断都附上让它失效的条件。</p>
+<p style="margin: 0">市场悲观的时候，我会去找机会；市场乐观的时候，我会多看一眼风险。</p>
 </div>
 </div>
 </section>
 
-<!-- 关于 -->
-<section id="about" style="padding: 88px 0">
-<div class="wrap two" style="align-items: center">
-<div style="border: 1px solid rgba(148,163,184,.2); border-radius: 16px; padding: 28px; background: linear-gradient(180deg, rgba(30,41,59,.6), rgba(15,23,42,.85))">
-<div style="display: flex; align-items: center; gap: 16px">
-<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg,#0e7490,#22d3ee); color: #04202a; font-weight: 900; font-size: 28px">谷</span>
-<div><div style="font-size: 22px; font-weight: 900; color: #f8fafc">谷哥 · Grant</div><div style="font-size: 14px; color: #8a98ad">AFQ Research 创办人</div></div>
-</div>
-<dl style="margin: 24px 0 0; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px 20px; font-size: 15px">
-<dt style="color: #8a98ad">学历</dt><dd style="margin: 0; color: #e2e8f0">北大硕士 · 美国 MBA</dd>
-<dt style="color: #8a98ad">资格</dt><dd style="margin: 0; color: #e2e8f0">CFA</dd>
-<dt style="color: #8a98ad">经历</dt><dd style="margin: 0; color: #e2e8f0">1997 年来美，美股投资 30 年</dd>
-<dt style="color: #8a98ad">方法</dt><dd style="margin: 0; color: #e2e8f0">量化 + 宏观，判断可回测、可证伪</dd>
-</dl>
-</div>
-<div>
-<h2 style="margin: 0 0 16px; font-size: 34px; line-height: 1.25; color: #f8fafc; font-weight: 900">看懂风险，比追逐热点更重要</h2>
-<p style="margin: 0 0 14px; color: #c3cdda">经历过几轮牛熊之后，我更相信两件事：一是价格经常走在叙事前面，二是没有退出条件的判断不值得写。</p>
-<p style="margin: 0 0 24px; color: #c3cdda">所以这份周报不追热点、不喊买卖，只写我自己真正在看的数据；每个判断都附上让它失效的条件。</p>
-<a href="https://x.com/GrantJiao" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(148,163,184,.35); color: #e2e8f0; font-size: 15px">在 X 上关注 @GrantJiao ↗</a>
-</div>
-</div>
-</section>
-
-<!-- 常见问题 -->
-<section id="faq" style="border-top: 1px solid rgba(148,163,184,.12); background: rgba(15,23,42,.45); padding: 84px 0">
-<div class="wrap" style="max-width: 860px">
-<h2 style="margin: 0 0 24px; font-size: 34px; line-height: 1.25; color: #f8fafc; font-weight: 900">常见问题</h2>
-<details style="border-top: 1px solid rgba(148,163,184,.18); padding: 18px 0">
-<summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 17px; color: #f1f5f9; font-weight: 700">周报收费吗？<span class="plus" aria-hidden="true" style="color: #22d3ee; transition: transform .2s">+</span></summary>
-<p style="margin: 10px 0 0; color: #b8c4d4">免费。只需要一个邮箱地址，每封邮件底部都可以一键退订。</p>
-</details>
-<details style="border-top: 1px solid rgba(148,163,184,.18); padding: 18px 0">
-<summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 17px; color: #f1f5f9; font-weight: 700">什么时候发？<span class="plus" aria-hidden="true" style="color: #22d3ee; transition: transform .2s">+</span></summary>
-<p style="margin: 10px 0 0; color: #b8c4d4">每周六晚上（美东时间），也就是国内周日早上，覆盖刚结束的一周和下一周的看点。</p>
-</details>
-<details style="border-top: 1px solid rgba(148,163,184,.18); padding: 18px 0">
-<summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 17px; color: #f1f5f9; font-weight: 700">订阅者看板怎么打开？<span class="plus" aria-hidden="true" style="color: #22d3ee; transition: transform .2s">+</span></summary>
-<p style="margin: 10px 0 0; color: #b8c4d4">每期周报文末有看板链接。点进去之后，30 天内在同一台设备上可以直接打开；换了手机或浏览器，从最近一期周报再点一次即可。</p>
-</details>
-<details style="border-top: 1px solid rgba(148,163,184,.18); padding: 18px 0">
-<summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 17px; color: #f1f5f9; font-weight: 700">会给买卖建议吗？<span class="plus" aria-hidden="true" style="color: #22d3ee; transition: transform .2s">+</span></summary>
-<p style="margin: 10px 0 0; color: #b8c4d4">不会。周报写的是框架观察和我自己的判断，不针对任何人的仓位，也不推荐具体买卖。</p>
-</details>
-<details style="border-top: 1px solid rgba(148,163,184,.18); border-bottom: 1px solid rgba(148,163,184,.18); padding: 18px 0">
-<summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 17px; color: #f1f5f9; font-weight: 700">看板的框架从哪里来？<span class="plus" aria-hidden="true" style="color: #22d3ee; transition: transform .2s">+</span></summary>
-<div style="margin: 10px 0 0; color: #b8c4d4; font-size: 15px; display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0">AFQ 跨资产看板：框架借鉴了 Stanley Druckenmiller 在多次公开访谈中强调的原则：流动性和央行优先，跨资产相互印证，不用估值择时。</p>
-<p style="margin: 0">周期钟摆：框架借鉴了 Howard Marks 在备忘录和《Mastering the Market Cycle》中提出的周期钟摆思想：判断市场此刻在贪婪与恐惧之间的位置，而不是预测下一步。</p>
-<p style="margin: 0">宏观象限：框架借鉴了 Ray Dalio 以经济增长和通胀两个维度划分宏观环境的思路。</p>
-<p style="margin: 0">具体指标、阈值和回测由 AFQ Research 独立完成，与上述人士及其机构无关。</p>
-</div>
-</details>
-</div>
-</section>
-
-<!-- 结尾订阅 -->
-<section style="padding: 96px 0">
-<div class="wrap" style="max-width: 760px; text-align: center">
-<h2 style="margin: 0 0 12px; font-size: 38px; line-height: 1.25; color: #f8fafc; font-weight: 900">下周六，第一封就到</h2>
-<p style="margin: 0 0 28px; color: #b8c4d4">一个判断，一组读数，一份转向条件。</p>
-<form action="https://newsletter.afqresearch.com/api/v1/free?nojs=true" method="post" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 520px; margin: 0 auto">
+<!-- 结尾 -->
+<section style="border-top: 1px solid #23262e; padding: 88px 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+<h2 class="serif" style="margin: 0; font-size: 30px; line-height: 1.4; color: #ffffff">每周六晚，一封邮件。</h2>
+<form action="https://newsletter.afqresearch.com/api/v1/free?nojs=true" method="post" style="display: flex; flex-wrap: wrap; flex: 0 1 480px">
 <label for="email-end" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">邮箱地址</label>
-<input id="email-end" type="email" name="email" required placeholder="你的邮箱" style="flex: 1 1 240px; min-height: 52px; box-sizing: border-box; padding: 0 18px; border-radius: 10px; border: 1px solid rgba(148,163,184,.35); background: rgba(15,23,42,.8); color: #f1f5f9; font-size: 16px; font-family: inherit">
-<button type="submit" style="min-height: 52px; padding: 0 26px; border: 0; border-radius: 10px; background: #22d3ee; color: #04202a; font-weight: 700; font-size: 16px; font-family: inherit; cursor: pointer">免费订阅 →</button>
+<input id="email-end" type="email" name="email" required placeholder="you@example.com" style="flex: 1 1 260px; height: 48px; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 0; background: #f3f4f6; color: #111318; font-size: 15px; font-family: inherit">
+<button type="submit" style="height: 48px; padding: 0 24px; border: 0; border-radius: 0; background: #1f9bb0; color: #ffffff; font-size: 15px; font-family: inherit; cursor: pointer">免费订阅</button>
 </form>
-<p style="margin: 12px 0 0; font-size: 13px; color: #8a98ad">只需邮箱，随时退订。</p>
 </div>
 </section>
 
 <!-- 页脚 -->
-<footer style="border-top: 1px solid rgba(148,163,184,.14); padding: 36px 0 44px">
+<footer style="border-top: 1px solid #23262e; padding: 40px 0 48px; font-size: 12.5px; color: #7d818c">
 <div class="wrap">
-<p style="margin: 0 0 10px; font-size: 13px; line-height: 1.7; color: #8a98ad; max-width: 60em">免责声明：本网站和周报的内容为个人观点和教育性信息，不构成投资建议，也不是买卖任何证券的推荐。投资有风险，过往表现不代表未来结果。作者可能持有文中提到的证券，如有持仓会在文中说明。</p>
-<p style="margin: 0 0 20px; font-size: 12.5px; line-height: 1.7; color: #7b889c; max-width: 60em">Disclaimer: Content is personal opinion and educational information, not investment advice or a recommendation to buy or sell any security. Investing involves risk; past performance does not guarantee future results.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 13px; color: #8a98ad">
-<span>© 2026 AFQ Research</span>
-<a href="https://newsletter.afqresearch.com/archive" style="color: #b8c4d4">往期周报</a>
-<a href="https://x.com/GrantJiao" style="color: #b8c4d4">X @GrantJiao</a>
-<span>afqresearch.com</span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 28px; margin-bottom: 22px; color: #a4a8b3">
+<a class="ul" href="https://newsletter.afqresearch.com/archive">往期周报</a>
+<!-- BEGIN:columns -->
+<a class="ul" href="https://x.com/GrantJiao/status/2129108705819922459">博弈：叙事与市场的真实</a>
+<a class="ul" href="https://x.com/GrantJiao/status/2127124550085156951">投资人物</a>
+<a class="ul" href="https://x.com/GrantJiao/status/2127968607510351947">策略研究</a>
+<!-- END:columns -->
+<a class="ul" href="https://x.com/GrantJiao">X @GrantJiao</a>
 </div>
+<p style="margin: 0 0 6px; max-width: 64em; line-height: 1.7">本网站和周报的内容为个人观点和教育性信息，不构成投资建议，也不是买卖任何证券的推荐。投资有风险，过往表现不代表未来结果。作者可能持有文中提到的证券，如有持仓会在文中说明。</p>
+<p style="margin: 0">© 2026 AFQ Research</p>
 </div>
 </footer>
 </div>
