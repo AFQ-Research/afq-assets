@@ -29,7 +29,7 @@ def latest_label(s):
 
 def home_latest(iss):
     i = iss[0]
-    return (f'<p style="margin: 56px 0 0; padding-top: 22px; border-top: 1px solid #23262e; max-width: 480px; font-size: 13px; color: #8b8f9a">'
+    return (f'<p style="margin: 56px 0 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); max-width: 480px; font-size: 13px; color: #8b8f9a">'
             f'最新一期 · 第 {i["no"]} 期　<a class="ul" href="{E(i["url"])}" style="color: #d6d8de">{E(i["title"])}</a></p>')
 
 
