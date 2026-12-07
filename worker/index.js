@@ -62,7 +62,7 @@ small{display:block;margin-top:18px;color:var(--mut);font-size:12.5px}
 <div class="box">
 <span class="tag">● 周报订阅者专属</span>
 <h1>谷哥看美股 · 订阅者看板</h1>
-<p>这里的宏观看板、跨资产压力热力图、劳动力市场观察和本周美股日历，是《谷哥看美股》周报订阅者的专属内容。</p>
+<p>这里的宏观看板、美联储观察、跨资产压力热力图、劳动力市场观察和本周美股日历，是《谷哥看美股》周报订阅者的专属内容。</p>
 <p>已经订阅：请从<b style="color:var(--ink)">最近一期周报</b>里的看板链接进入，之后 30 天内在这台设备上可以直接打开。</p>
 <div class="btns"><a class="b b1" href="https://afqresearch.com/#join">免费订阅周报 →</a><a class="b b2" href="https://newsletter.afqresearch.com/archive">往期周报 ↗</a></div>
 <small>换了手机或浏览器、清过 cookie，都需要再从周报链接进入一次。 · AFQ Research · afqresearch.com</small>
@@ -80,7 +80,7 @@ export default {
     }
     if (host === 'afqresearch.com') {
       // 旧链接里的看板路径转到子域名
-      if (/^\/(dashboard|macro|stress|labor|week)(\/|$)/.test(url.pathname)) {
+      if (/^\/(dashboard|macro|fed|stress|labor|week)(\/|$)/.test(url.pathname)) {
         url.hostname = 'dashboard.afqresearch.com';
         return Response.redirect(url.toString(), 301);
       }

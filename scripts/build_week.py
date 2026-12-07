@@ -290,7 +290,7 @@ page = ('<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n<
         '<style>\n' + BASE_CSS + WEEK_CSS + '</style>\n</head>\n<body>\n'
         '<header class="mast"><div class="wrap">\n'
         '  <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ Research · 用大师的眼光看宏观</span></a>\n'
-        '  <nav><a href="/macro/">宏观</a><a href="/stress/">压力</a><a href="/labor/">劳动力</a><a class="on" href="/week/">本周日历</a></nav>\n'
+        '  <nav><a href="/macro/">宏观</a><a href="/fed/">美联储</a><a href="/stress/">压力</a><a href="/labor/">劳动力</a><a class="on" href="/week/">本周日历</a></nav>\n'
         '  <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>\n'
         '</div></header>\n<main class="wrap">\n'
         '  <section class="lead">\n    <p class="kicker">本周美股日历 · 美东时间</p>\n'
