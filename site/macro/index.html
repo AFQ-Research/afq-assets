@@ -118,6 +118,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 .tip{position:absolute;pointer-events:none;background:#111c31;border:1px solid var(--rule2);border-radius:6px;padding:5px 8px;font-size:12px;color:var(--ink2);white-space:nowrap}
 @media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}#panel{grid-column:1/-1}.tgrid{grid-template-columns:1fr 1fr;gap:14px 0}.tgrid div:nth-child(3){padding-left:0;border-left:0}}
 @media(max-width:680px){.wrap{padding:0 16px}.mast nav{display:none}.mast .wrap{justify-content:space-between}.logo span{display:none}.lead{grid-template-columns:1fr}.stamp{grid-row:auto;grid-column:1;text-align:left}.stamp b{display:inline;font-size:14px;margin:0 4px}.cols{grid-template-columns:1fr}.card{padding:14px 14px}.arow{grid-template-columns:60px 50px minmax(0,1fr)}.aspark{display:none}.atext{grid-column:1/-1}.tgrid{grid-template-columns:1fr;gap:12px}.tgrid div{padding:0!important;border-left:0!important}}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--rule);text-decoration:none}
+.mrow:first-child{border-top:0;padding-top:2px}
+.mrow .ml{font-size:13px;color:var(--mut)}.mrow b{font-size:22px;line-height:1.1;text-align:right}
+.mrow .ms{font-size:12px;color:var(--ink2)}.mrow .mg{font-size:12px;color:var(--cyan);text-align:right}
+#mrows{flex:1;display:flex;flex-direction:column;justify-content:space-around}
 </style>
 </head>
 <body>
@@ -149,7 +154,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       <div class="pends"><span>1 恐惧 · 进攻</span><span>10 贪婪 · 防守</span></div>
       <div class="pread"><b class="num" id="cy-r">—</b><span id="cy-p">—</span></div>
       <p class="ptext" id="cy-f"></p>
-      <p class="cond"><em>转向</em><span id="cy-t"></span></p>
     </section>
     <section class="card c3" id="quad"><span class="idx">03</span>
         <div class="sec"><h2>AFQ 宏观象限<small id="qsig">增长与通胀的方向</small></h2></div>
@@ -158,19 +162,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     </section>
     </div>
 
-    <section class="card c4" id="fed"><span class="idx">04</span>
-      <div class="sec"><h2>美联储利率路径<small>各次会议加息概率，%</small></h2><a href="/fed/" style="font-size:12px;color:var(--cyan);text-decoration:none;white-space:nowrap">美联储观察 ›</a></div>
-      <div class="kv"><span>目标区间</span><span>立场</span><span>累计定价</span><b class="num" id="fd-range">—</b><b id="fd-stance">—</b><b class="num" id="fd-cum">—</b></div>
-      <div class="fed" id="fed-chart" style="position:relative"></div>
-      <p class="fread" id="fd-read"></p>
+    <section class="card c4" id="more"><span class="idx">04</span>
+      <div class="sec"><h2>其他读数<small>各看板的当前读数</small></h2></div>
+      <div id="mrows"></div>
       <ul class="nextl" id="next"></ul>
     </section>
   </div>
 
-  <section class="card c5 turns" id="turns"><span class="idx">05</span>
-    <div class="sec"><h2>转向条件<small>出现什么，信号会换档</small></h2></div>
-    <div class="tgrid" id="tgrid"></div>
-  </section>
 
   <div class="subs"><div><b>每周六晚（美东），一期周报讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>
 
@@ -193,14 +191,14 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
   const cls=t=>t>0?'bull':t<0?'bear':'flat';
   const col=t=>t>0?'#3ddc97':t<0?'#ff5a4e':'#c9d3e0';
-  const $=id=>document.getElementById(id);
+  const $=id=>document.getElementById(id)||document.createElement('div');
   const bar=(score,tone)=>{const t=h('div','abar');const w=Math.abs(score)/2;const i=h('i');i.style.width=Math.max(w,1)+'%';i.style.left=(score>=0?50:50-w)+'%';i.style.background=col(tone);t.append(i);[35,65].forEach(x=>{const m=h('span','th');m.style.left=x+'%';t.append(m);});t.append(h('span','mid'));t.setAttribute('role','img');t.setAttribute('aria-label','得分 '+sg(score)+'，范围 −100 到 +100');return t;};
 
   const render=D=>{
     const P=D.panel,neg=P.filter(p=>p.score<=-30).length,pos=P.filter(p=>p.score>=30).length,neu=P.length-neg-pos,nf=D.fed.path[0];
     const H=$('headline');H.replaceChildren();
     const add=(t,c)=>H.append(c?h('span',c,t):document.createTextNode(t));
-    add('四类资产 ');add(neg+' 类偏空或风险偏高','r');add('、'+neu+' 类中性'+(pos?'、'+pos+' 类偏多':'')+'，周期钟摆 ');add(D.cycle.reading+'/10 '+D.cycle.posture,'a');add('，市场押注 12 月加息 ');add(nf[1]+'%','c');
+    add('四类资产 ');add(neg+' 类偏空或风险偏高','r');add('、'+neu+' 类中性'+(pos?'、'+pos+' 类偏多':'')+'，周期钟摆 ');add(D.cycle.reading+'/10 '+D.cycle.posture,'a');add('，'+(+nf[0].slice(5,7))+' 月议息加息概率 ');add(nf[1]+'%','c');
     $('asof').textContent=D.asof;
 
     const R=$('rows');R.replaceChildren();
@@ -240,11 +238,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       b.addEventListener('pointerenter',()=>{tip.textContent=r[0]+'：加息概率 '+r[1]+'%，较现在累计 +'+Math.round(r[2])+'bp';tip.hidden=false;tip.style.left=Math.max(0,Math.min(F.clientWidth-tip.offsetWidth,(x0/FW)*F.clientWidth-20))+'px';tip.style.top='-8px';});
       b.addEventListener('pointerleave',()=>{tip.hidden=true;});
     });
+    const MR=$('mrows');MR.replaceChildren();(D.more||[]).forEach(x=>{const a=h('a','mrow');a.href=x.href;a.append(h('span','ml',x.label));const b=h('b','num',x.value);if(x.color)b.style.color=x.color;a.append(b,h('span','ms',x.sub||''),h('span','mg','查看 ›'));MR.append(a);});
     const N=$('next');N.replaceChildren(h('li','hd','接下来的看点'));
     D.next.forEach(x=>{const li=h('li');li.append(h('b','num',x[0]),h('span','',x[1]));N.append(li);});
 
     const T=$('tgrid');T.replaceChildren();
-    P.forEach(p=>{const d=h('div');d.append(h('h3','',p.name+'（'+p.stance+'）'),h('p','',p.turn),h('p','n',p.note));T.append(d);});
+    P.forEach(p=>{if(!p.turn)return;const d=h('div');d.append(h('h3','',p.name+'（'+p.stance+'）'),h('p','',p.turn),h('p','n',p.note));T.append(d);});
   };
   let data=window.AFQ_DATA;
   const go=d=>{data=d;render(d);};

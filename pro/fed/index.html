@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美联储观察 · AFQ Research · 谷哥看美股</title>
+<meta name="description" content="AFQ 鸽鹰指数：19 位 FOMC 参与者每次讲话的鸽鹰评分，对照市场定价的利率路径、最近的决议与褐皮书。每个工作日更新。">
+<meta property="og:title" content="美联储观察 · 谷哥看美股">
+<meta property="og:description" content="AFQ 鸽鹰指数与市场定价的利率路径，每个工作日更新。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1120;--ink:#eef2f7;--ink2:#c9d3e0;--mut:#8a98ad;--dim:#5d6b80;--rule:rgba(148,163,184,.16);--rule2:rgba(148,163,184,.28);--red:#ff5a4e;--green:#3ddc97;--cyan:#22d3ee;--amber:#e8b45a}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink2);font:14px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.num{font-family:"DejaVu Sans","SF Pro Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.serif{font-family:"Noto Serif SC","Songti SC",serif}
+a{color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.mast{border-bottom:1px solid var(--rule2)}
+.mast .wrap{display:flex;align-items:center;gap:18px;height:46px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
+.logo b{font-size:16px;color:var(--ink)}
+.logo span{font-size:12px;color:var(--mut)}
+.mast nav{display:flex;gap:16px;margin-left:auto;font-size:13px}
+.mast nav a{color:var(--mut);text-decoration:none}
+.mast nav a:hover{color:var(--ink)}
+.cta{margin-left:auto;padding:4px 12px;border:1px solid var(--cyan);border-radius:999px;color:#7ee8f8;text-decoration:none;font-size:13px;white-space:nowrap}
+.cta:hover{background:rgba(34,211,238,.1)}
+.lead{padding:16px 0 12px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:6px 32px;align-items:end}
+.kicker{font-size:12px;color:var(--cyan)}
+.lead h1{font-size:clamp(20px,2vw,26px);line-height:1.35;color:var(--ink);font-weight:700;text-wrap:balance}
+.lead h1 .r{color:var(--red)}.lead h1 .a{color:var(--amber)}.lead h1 .c{color:var(--cyan)}
+.deck{grid-column:1;color:var(--mut);font-size:13px}
+.stamp{grid-row:1/span 3;grid-column:2;text-align:right;font-size:12px;color:var(--dim);line-height:1.7}
+.stamp b{display:block;font-size:20px;color:var(--ink);font-weight:500}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{--c:var(--cyan);--k:14px;--t:1.5px;position:relative;display:flex;flex-direction:column;padding:14px 18px 14px;border-radius:3px;
+ border:1px solid rgba(148,163,184,.07);
+ background:
+  linear-gradient(var(--c),var(--c)) top left/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) top left/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) top right/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) top right/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom left/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom left/var(--t) var(--k) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom right/var(--k) var(--t) no-repeat,
+  linear-gradient(var(--c),var(--c)) bottom right/var(--t) var(--k) no-repeat,
+  radial-gradient(120% 60% at 0 0,color-mix(in srgb,var(--c) 7%,transparent),transparent 70%),
+  rgba(148,163,184,.025)}
+.card .idx{position:absolute;top:-8px;right:18px;padding:0 6px;background:var(--bg);font:500 10.5px/16px "DejaVu Sans Mono",ui-monospace,monospace;letter-spacing:.12em;color:var(--c)}
+.card.c1{--c:#22d3ee}.card.c2{--c:#e8b45a}.card.c3{--c:#3ddc97}.card.c4{--c:#ff7a70}.card.c5{--c:#94a3b8}
+.cols>.card,.stack>.card:last-child{flex:1}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.sec h2{font-size:15px;color:var(--ink);font-weight:700}
+.sec h2 small{font-size:12px;color:var(--mut);font-weight:400;margin-left:8px}
+.arow{display:grid;grid-template-columns:72px 58px minmax(0,1fr) 96px;gap:4px 14px;padding:10px 0;border-top:1px solid var(--rule);align-items:center}
+#rows{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.arow:first-child{border-top:0;padding-top:2px}
+.aname{font-weight:500;color:var(--ink);font-size:15px}
+.ascore{font-size:22px;font-weight:700;text-align:right;line-height:1}
+.abar{position:relative;height:8px;border-radius:4px;background:rgba(148,163,184,.13)}
+.abar i{position:absolute;top:0;height:8px;border-radius:4px}
+.abar .mid{position:absolute;left:50%;top:-3px;width:1px;height:14px;background:var(--dim)}
+.abar .th{position:absolute;top:-1px;width:1px;height:10px;background:rgba(148,163,184,.4)}
+.aspark svg{display:block;width:100%;height:24px}
+.atext{grid-column:2/span 3;font-size:13px;color:var(--ink2);line-height:1.55}
+.st{display:inline-block;font-size:12px;padding:0 7px;border-radius:4px;margin-right:6px;border:1px solid;line-height:1.6}
+.st.bear{color:var(--red);border-color:rgba(255,90,78,.5)}.st.bull{color:var(--green);border-color:rgba(61,220,151,.5)}.st.flat{color:var(--ink2);border-color:var(--rule2)}
+.bear{color:var(--red)}.bull{color:var(--green)}.flat{color:var(--ink)}
+.foot-note{font-size:12px;color:var(--dim);margin-top:auto;padding-top:8px}
+.pscale{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:8px 0 6px}
+.pscale span{height:26px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
+.pscale span.on{color:#0a1120;font-weight:700;font-size:14px;outline:2px solid var(--ink);outline-offset:1px}
+.pends{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.pread{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+.pread b{font-size:28px;line-height:1;color:var(--amber)}
+.pread span{color:var(--ink);font-weight:500}
+.ptext{margin-top:8px;font-size:13px}
+.cond{margin-top:10px;padding-left:10px;border-left:2px solid var(--amber);font-size:12.5px;color:var(--ink2)}
+.cond em{font-style:normal;color:var(--amber);margin-right:4px}
+
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2px}
+.qc{border:1px solid var(--rule);border-radius:4px;padding:3px 8px;font-size:12px;color:var(--mut);line-height:1.45}
+.qc b{display:block;color:var(--ink2);font-weight:500}
+.qc.on{border:1.5px solid var(--cyan);background:rgba(34,211,238,.08);color:var(--ink2)}
+.qc.on b{color:var(--cyan)}
+.qsig{font-size:12px;color:var(--mut);margin-top:6px}
+.kv{display:grid;grid-template-columns:repeat(3,auto);gap:2px 18px;margin:2px 0 10px;justify-content:start}
+.kv span{font-size:12px;color:var(--mut)}
+.kv b{font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap}
+.fed svg{display:block;width:100%;height:auto}
+.fread{font-size:13px;margin:8px 0 12px}
+.nextl{list-style:none;margin-top:auto;border-top:1px solid var(--rule);padding-top:8px}
+.nextl li{display:grid;grid-template-columns:56px 1fr;font-size:13px;padding:2px 0}
+.nextl li.hd{display:block;color:var(--mut);font-size:12px}
+.nextl li b{color:var(--cyan);font-weight:500}
+.turns{margin:14px 0}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tgrid div{padding:0 18px;border-left:1px solid var(--rule);font-size:13px}
+.tgrid div:first-child{padding-left:0;border-left:0}
+.tgrid h3{font-size:13px;color:var(--ink);font-weight:500;margin-bottom:4px}
+.tgrid p.n{font-size:12px;color:var(--dim);margin-top:4px}
+.subs{border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--rule)}
+.subs b{color:var(--ink);font-size:15px}
+.subs span{color:var(--mut);font-size:13px;margin-left:10px}
+details{padding:12px 0;color:var(--mut);font-size:12.5px;border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;color:var(--ink2);font-size:13px}
+details p{margin-top:8px;max-width:980px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 0 28px;font-size:12px;color:var(--dim)}
+.tip{position:absolute;pointer-events:none;background:#111c31;border:1px solid var(--rule2);border-radius:6px;padding:5px 8px;font-size:12px;color:var(--ink2);white-space:nowrap}
+@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}#panel{grid-column:1/-1}.tgrid{grid-template-columns:1fr 1fr;gap:14px 0}.tgrid div:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:680px){.wrap{padding:0 16px}.mast nav{display:none}.mast .wrap{justify-content:space-between}.logo span{display:none}.lead{grid-template-columns:1fr}.stamp{grid-row:auto;grid-column:1;text-align:left}.stamp b{display:inline;font-size:14px;margin:0 4px}.cols{grid-template-columns:1fr}.card{padding:14px 14px}.arow{grid-template-columns:60px 50px minmax(0,1fr)}.aspark{display:none}.atext{grid-column:1/-1}.tgrid{grid-template-columns:1fr;gap:12px}.tgrid div{padding:0!important;border-left:0!important}}
+
+.mast nav{margin-left:28px}.mast nav a.on{color:var(--ink)}
+/* 美联储观察：鸽=蓝，中性=灰，鹰=琥珀到橙红（与内部看板同一色阶）；青=当前读数。 */
+.lead h1 .hk{color:#ff8a4c}.lead h1 .dv{color:#7eb0f0}.lead h1 .nu{color:var(--ink)}.lead h1 .c{color:var(--cyan)}
+.cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.95fr)}
+.ihead{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:center}
+.gauge svg{display:block;width:100%;height:auto}
+.ibig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ibig b{font-size:40px;line-height:1;font-weight:700}
+.ibig span{font-size:18px;font-weight:700}
+.ichg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--mut);margin:6px 0}
+.ichg b{color:var(--ink);font-weight:500;margin-left:4px}
+.iread{font-size:13px;color:var(--ink2);line-height:1.6}
+.rng{display:flex;gap:4px}
+.rng button{background:none;border:1px solid var(--rule2);color:var(--mut);font-size:11.5px;border-radius:4px;padding:0 7px;line-height:20px;cursor:pointer}
+.rng button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+.hchart{position:relative;flex:1 1 auto;min-height:230px;margin:12px 0 4px}
+.hchart svg,.fcurve svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.cyc{font-size:12.5px;color:var(--ink2);border-top:1px solid var(--rule);padding-top:8px;margin-top:6px}
+.cyc b{font-weight:500;color:var(--ink)}
+.kv3{display:grid;grid-template-columns:repeat(3,auto);gap:2px 18px;justify-content:start;margin:0 0 8px}
+.kv3 span{font-size:12px;color:var(--mut)}
+.kv3 b{font-size:17px;color:var(--ink);font-weight:500;white-space:nowrap}
+.path{list-style:none}
+.path li{display:grid;grid-template-columns:44px minmax(0,1fr) 52px;gap:2px 10px;align-items:center;padding:5px 0;border-top:1px solid var(--rule)}
+.path li:first-child{border-top:0}
+.path .d{font-size:13px;color:var(--ink);font-weight:500}
+.path .bar{position:relative;height:16px;border-radius:3px;background:rgba(148,163,184,.1);overflow:hidden}
+.path .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.path .bar span{position:absolute;left:6px;top:0;font-size:11px;line-height:16px;color:#0a1120;font-weight:700}
+.path .bar span.o{color:var(--ink2);font-weight:500}
+.path .r{font-size:13px;text-align:right;color:var(--ink)}
+.path .s{grid-column:2/span 2;font-size:11.5px;color:var(--dim)}
+.fcurve{position:relative;flex:1 1 auto;min-height:110px;margin:8px 0 2px}
+.sl{font-size:12px;color:var(--mut);margin-top:8px}
+.tally{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+.tally b{font-weight:700;margin-left:3px}
+.ppl{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.ppl li{display:grid;grid-template-columns:minmax(0,1fr) 84px 30px;gap:0 10px;align-items:center;padding:3px 0;border-top:1px solid var(--rule);cursor:help}
+.ppl li:first-child{border-top:0}
+.ppl .n{font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppl .n small{font-size:11px;color:var(--dim);margin-left:5px}
+.ppl .n .v{display:inline-block;font-size:10px;line-height:14px;padding:0 4px;border:1px solid var(--rule2);border-radius:3px;color:var(--mut);margin-left:5px;vertical-align:1px}
+.ppl .tr{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(74,120,201,.35),rgba(185,189,198,.25) 50%,rgba(214,93,56,.4))}
+.ppl .tr i{position:absolute;top:-3px;width:10px;height:14px;margin-left:-5px;border-radius:3px;border:1.5px solid #0a1120}
+.ppl .tr .m{position:absolute;left:50%;top:-2px;width:1px;height:12px;background:rgba(238,242,247,.35)}
+.ppl .sc{font-size:13px;font-weight:700;text-align:right}
+.ppl li.old{opacity:.5}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.feed{list-style:none}
+.feed li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:2px 10px;padding:7px 0;border-top:1px solid var(--rule)}
+.feed li:first-child{border-top:0;padding-top:0}
+.chip{display:inline-flex;align-items:center;justify-content:center;height:22px;border-radius:4px;font-size:12px;font-weight:700;color:#0a1120}
+.chip.na{background:rgba(148,163,184,.18);color:var(--mut);font-weight:500;font-size:10.5px}
+.feed .who{font-size:13px;color:var(--ink);font-weight:500}
+.feed .who small{font-size:11.5px;color:var(--dim);font-weight:400;margin-left:6px}
+.feed p{grid-column:2;font-size:12.5px;color:var(--ink2);line-height:1.55}
+.feed p a{color:var(--mut);font-size:11.5px;margin-left:4px}
+.mt{padding:6px 0 10px;border-top:1px solid var(--rule)}
+.mt:first-of-type{border-top:0;padding-top:0}
+.mt h3{font-size:14px;color:var(--ink);font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tagd{font-size:12px;padding:0 7px;border-radius:4px;border:1px solid;line-height:1.6;font-weight:500}
+.mt .m{font-size:12px;color:var(--mut);margin:2px 0 4px}
+.mt p{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.mt .lk{font-size:12px;color:var(--mut);margin-top:3px}
+.mt .lk a{margin-right:10px}
+.bb,.feed{flex:1;display:flex;flex-direction:column;justify-content:space-between}.bb{list-style:none}
+.bb li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.55}
+.bb li:first-child{border-top:0;padding-top:0}
+.bb b{font-weight:500;font-size:12px;text-align:center;border-radius:4px;border:1px solid var(--rule2);height:22px;line-height:20px;color:var(--ink2)}
+.bb b.up{color:#ffb070;border-color:rgba(255,138,76,.5)}.bb b.dn{color:#8fbaf2;border-color:rgba(126,176,240,.5)}
+.bb .src{font-size:12px;color:var(--mut);margin-top:6px}
+@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}#index{grid-column:1/-1}.cols3{grid-template-columns:1fr 1fr}#speeches{grid-column:1/-1}}
+@media(max-width:680px){.cols,.cols3{grid-template-columns:1fr}.ihead{grid-template-columns:1fr}.gauge{max-width:250px}.kv3{grid-template-columns:repeat(3,auto);gap:2px 12px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ Research · 用大师的眼光看宏观</span></a>
+  <nav><a href="/macro/">宏观</a><a class="on" href="/fed/">美联储</a><a href="/stress/">压力</a><a href="/labor/">劳动力</a><a href="/week/">本周日历</a></nav>
+  <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>
+</div></header>
+
+<main class="wrap">
+  <section class="lead">
+    <p class="kicker">美联储观察</p>
+    <h1 class="serif" id="headline">—</h1>
+    <p class="deck">把 FOMC 19 位参与者每一次公开讲话按 0（最鸽）到 100（最鹰）打分，合成一个鸽鹰指数，再对照市场定价的利率路径。每个工作日更新；这是框架观察，不是投资建议。</p>
+    <div class="stamp">数据更新<b class="num" id="upd">—</b><span id="asof-d" style="display:block;font-size:11px;line-height:1.5"></span></div>
+  </section>
+
+  <div class="cols">
+    <section class="card c1" id="index"><span class="idx">01</span>
+      <div class="sec"><h2>AFQ 鸽鹰指数<small>0 最鸽 · 50 中性 · 100 最鹰</small></h2>
+        <div class="rng" id="rng"><button data-d="92">3M</button><button data-d="183">6M</button><button data-d="400" aria-pressed="true">1Y</button></div></div>
+      <div class="ihead">
+        <div class="gauge" id="gauge"></div>
+        <div>
+          <div class="ibig"><b class="num" id="iv">—</b><span id="ib">—</span></div>
+          <div class="ichg" id="ichg"></div>
+          <p class="iread" id="iread"></p>
+        </div>
+      </div>
+      <div class="hchart" id="hchart"></div>
+      <p class="cyc" id="cyc"></p>
+<!--L2-->
+      <p class="foot-note">折线为鸽鹰指数，阴影为参与者当前评分的 20%–80% 区间；圆点是每次讲话的评分（实心为当年票委），灰点为没有利率表态的讲话；竖线为议息会议及其决定。</p>
+<!--/L2--><!--L1:
+      <p class="foot-note">折线为鸽鹰指数，阴影为参与者当前评分的 20%–80% 区间；竖线为议息会议及其决定。</p>
+-->
+    </section>
+
+    <section class="card c2" id="rates"><span class="idx">02</span>
+      <div class="sec"><h2>市场定价的利率路径<small id="mkt-asof"></small></h2></div>
+      <div class="kv3" id="kv"></div>
+      <ul class="path" id="path"></ul>
+<!--L2-->
+      <p class="sl">期货隐含的各月平均利率（%）</p>
+      <div class="fcurve" id="fcurve"></div>
+<!--/L2--><!--L1:
+      <ul class="nextl" id="next"></ul>
+-->
+    </section>
+
+    <section class="card c4" id="officials"><span class="idx">03</span>
+      <div class="sec"><h2>官员光谱<small>每人最近一次利率表态</small></h2></div>
+      <div class="tally" id="tally"></div>
+      <ul class="ppl" id="ppl"></ul>
+      <p class="foot-note">票 = 2026 年有投票权。超过 120 天没有新表态的读数变灰，不计入指数。<!--L2-->悬停查看要点。<!--/L2--></p>
+    </section>
+  </div>
+
+<!--L2-->
+  <div class="cols3">
+    <section class="card c2" id="speeches"><span class="idx">04</span>
+      <div class="sec"><h2>最近的讲话<small>评分 0–100</small></h2></div>
+      <ul class="feed" id="feed"></ul>
+    </section>
+    <section class="card c3" id="meetings"><span class="idx">05</span>
+      <div class="sec"><h2>最近两次决议</h2></div>
+      <div id="meet"></div>
+      <ul class="nextl" id="next"></ul>
+    </section>
+    <section class="card c5" id="beige"><span class="idx">06</span>
+      <div class="sec"><h2>褐皮书要点<small id="bdate"></small></h2></div>
+      <ul class="bb" id="bb"></ul>
+    </section>
+  </div>
+
+<!--/L2-->
+  <div class="subs" style="margin-top:14px"><div><b>每周六晚（美东），一期周报讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>
+
+  <details>
+    <summary>方法说明与声明</summary>
+    <p>鸽鹰评分：FOMC 参与者（7 位理事和 12 位地区联储主席）的每一次公开讲话、采访、反对票声明和记者会，按它对利率的表态打 0–100 分：10 主张立即降息；25 倾向近期继续降息；35–45 维持但偏向降息或更担心就业；50 维持、两边风险平衡；55–62 维持但更担心通胀、不排除加息；65–72 认为需要加息；75–82 主张立即加息或要求多次加息；85–90 主张更快或一次 50bp。没有利率表态的讲话不打分。评分是框架判断。</p>
+    <p>鸽鹰指数：每天取每位参与者 120 天内最近一次有评分的表态，当年票委权重 1、非票委 0.6，加权平均；少于 3 人的日子不计算。低于 40 记偏鸽，40–60 中性，高于 60 偏鹰。已离开 FOMC 的人，离任后的言论不计入。</p>
+    <p>利率路径：由联邦基金期货各月合约折算每次会议后的隐含利率；“加息概率”是本次会议定价幅度相对 25bp 的比例（封顶 100%），“累计”是相对当前有效利率的加息基点数和折合的 25bp 次数。会议决议、纪要和褐皮书取自美联储官网，要点为转述。</p>
+    <p>本页由 AFQ Research 独立整理计算，内容是框架观察，不构成投资建议。</p>
+  </details>
+
+  <footer><span>AFQ RESEARCH · 这是框架观察，不是投资建议</span><span>谷哥看美股 · afqresearch.com</span></footer>
+</main>
+
+<script>
+{
+  const NS='http://www.w3.org/2000/svg';
+  const sv=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+  const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  const $=id=>document.getElementById(id)||document.createElement('div');
+  const P=s=>Date.parse(String(s).slice(0,10)+'T00:00:00Z'),DAY=864e5;
+  const md=s=>s?(+s.slice(5,7))+'/'+(+s.slice(8,10)):'';
+  const sg=(v,d)=>v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d==null?1:d);
+  const STOPS=[[0,[74,120,201]],[35,[142,178,234]],[50,[185,189,198]],[68,[227,154,69]],[100,[214,93,56]]];
+  const col=v=>{if(v==null)return '#8a98ad';for(let i=1;i<STOPS.length;i++)if(v<=STOPS[i][0]){const [a,ca]=STOPS[i-1],[b,cb]=STOPS[i],t=(v-a)/(b-a);return 'rgb('+ca.map((c,k)=>Math.round(c+(cb[k]-c)*t)).join(',')+')';}return 'rgb(214,93,56)';};
+  const stance=v=>v>60?'偏鹰':v<40?'偏鸽':'中性';
+  const scls=v=>v>60?'hk':v<40?'dv':'nu';
+  const DEC=d=>!d?['','#8a98ad']:/加息/.test(d)?['加 '+(d.match(/\d+/)||['25'])[0],'#ff8a4c']:/降息/.test(d)?['降 '+(d.match(/\d+/)||['25'])[0],'#7eb0f0']:['维持','#94a3b8'];
+  const short=n=>String(n).split(' ').slice(-1)[0];
+  let RANGE=window.innerWidth<560?183:400;
+
+  const gauge=(el,D)=>{
+    el.replaceChildren();const W=210,H=132,cx=105,cy=108,R=80,r=60;const v=D.index.value;
+    const s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'鸽鹰指数 '+v.toFixed(1)},el);
+    const pt=(val,rad)=>{const a=Math.PI*(1-val/100);return [cx+rad*Math.cos(a),cy-rad*Math.sin(a)];};
+    for(let i=0;i<50;i++){const a=i*2,b=a+2.2,[x1,y1]=pt(a,R),[x2,y2]=pt(Math.min(b,100),R),[x3,y3]=pt(Math.min(b,100),r),[x4,y4]=pt(a,r);
+      sv('path',{d:`M${x1},${y1} A${R},${R} 0 0 1 ${x2},${y2} L${x3},${y3} A${r},${r} 0 0 0 ${x4},${y4}Z`,fill:col(a+1),'fill-opacity':.85},s);}
+    [40,60].forEach(q=>{const [x1,y1]=pt(q,r-2),[x2,y2]=pt(q,R+2);sv('line',{x1,y1,x2,y2,stroke:'#0a1120','stroke-width':2},s);});
+    D.people.filter(p=>p.score!=null&&!p.stale).forEach((p,i)=>{const [x,y]=pt(p.score,R+8+(i%3)*6);sv('circle',{cx:x,cy:y,r:2.6,fill:col(p.score),stroke:p.v26?'#eef2f7':'none','stroke-width':p.v26?0.8:0},s);});
+    [[0,'0 鸽'],[50,'50'],[100,'鹰 100']].forEach(([q,l])=>{const [x,y]=q===50?pt(q,r-12):[pt(q,(R+r)/2)[0],cy+14];const t=sv('text',{x,y:y+3,fill:'#5d6b80','font-size':9.5,'text-anchor':'middle','font-family':'DejaVu Sans,Noto Sans SC,system-ui'},s);t.textContent=l;});
+    const [nx,ny]=pt(v,R-3);
+    sv('line',{x1:cx,y1:cy,x2:nx,y2:ny,stroke:'#eef2f7','stroke-width':2.8,'stroke-linecap':'round'},s);
+    sv('circle',{cx,cy,r:5.5,fill:'#eef2f7'},s);
+  };
+
+  const hchart=(el,D)=>{
+    el.replaceChildren();
+    const W=Math.max(el.clientWidth,300),H=Math.max(el.clientHeight,220),nar=W<560,m={t:24,r:12,b:20,l:28};
+    const hs=D.hist,last=P(hs[hs.length-1][0]);
+    const nm=D.policy.next_meeting,tn=P(nm);
+    const t1=Math.max(last,tn<=last+20*DAY?tn+3*DAY:last)+2*DAY,t0=Math.max(P(hs[0][0]),last-RANGE*DAY);
+    const X=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r),Y=v=>m.t+(100-v)/100*(H-m.t-m.b);
+    const s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'鸽鹰指数走势，最新 '+D.index.value.toFixed(1)},el);
+    [[60,100,'rgba(255,138,76,.05)'],[0,40,'rgba(126,176,240,.05)']].forEach(([a,b,c])=>sv('rect',{x:m.l,width:W-m.l-m.r,y:Y(b),height:Y(a)-Y(b),fill:c},s));
+    [0,20,40,60,80,100].forEach(v=>{sv('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v===50?'rgba(148,163,184,.4)':'rgba(148,163,184,.12)','stroke-dasharray':v===50?'3 3':null},s);
+      const t=sv('text',{x:m.l-5,y:Y(v)+3,fill:'#5d6b80','font-size':9,'text-anchor':'end','font-family':'DejaVu Sans,system-ui'},s);t.textContent=v;});
+    sv('line',{x1:m.l,x2:W-m.r,y1:Y(50),y2:Y(50),stroke:'rgba(148,163,184,.4)','stroke-dasharray':'3 3'},s);
+    // months
+    const d0=new Date(t0);const span=(t1-t0)/DAY,step=span>250&&nar?2:1;
+    for(let y=d0.getUTCFullYear(),mo=d0.getUTCMonth()+1;;mo++){if(mo>11){mo=0;y++;}const t=Date.UTC(y,mo,1);if(t>t1)break;if(mo%step)continue;
+      const tx=sv('text',{x:X(t),y:H-5,fill:'#8a98ad','font-size':9.5,'text-anchor':'middle','font-family':'DejaVu Sans,Noto Sans SC,system-ui'},s);tx.textContent=mo===0?String(y):(mo+1)+'月';}
+    // meetings
+    D.fomc.forEach(([d,dec])=>{const t=P(d);if(t<t0||t>t1)return;const x=X(t),[lab0,c]=dec?DEC(dec):[md(d)+' 议息','#e8b45a'],lab=nar&&lab0==='维持'?'':lab0;
+      sv('line',{x1:x,x2:x,y1:m.t-4,y2:H-m.b,stroke:c,'stroke-opacity':dec?.45:.8,'stroke-dasharray':dec?'2 3':'4 3'},s);
+      const tx=sv('text',{x,y:m.t-8,fill:c,'font-size':nar?9:10,'text-anchor':'middle','font-family':'Noto Sans SC,system-ui','font-weight':500},s);tx.textContent=lab;});
+    const vis=hs.filter(r=>P(r[0])>=t0);
+    if(vis.length>1){sv('path',{d:'M'+vis.map(r=>X(P(r[0])).toFixed(1)+' '+Y(r[3]).toFixed(1)).join('L')+'L'+vis.slice().reverse().map(r=>X(P(r[0])).toFixed(1)+' '+Y(r[2]).toFixed(1)).join('L')+'Z',fill:'rgba(34,211,238,.10)'},s);}
+    const dots=[];const idxAt=t=>{let v=null;for(const r of hs){if(P(r[0])<=t)v=r[1];else break;}return v;};
+    (D.speech||[]).forEach(r=>{const t=P(r[0]);if(t<t0||t>t1)return;const pol=r[4]!=null,v=pol?r[4]:idxAt(t);if(v==null)return;
+      const x=X(t),y=Y(v),c=pol?col(v):'#7b8597';
+      sv('circle',{cx:x,cy:y,r:nar?2.6:3.3,fill:r[3]?c:'#0a1120',stroke:c,'stroke-width':r[3]?0:1.3,opacity:pol?.95:.6},s);dots.push({x,y,r});});
+    if(vis.length){let p='M'+X(P(vis[0][0])).toFixed(1)+' '+Y(vis[0][1]).toFixed(1);vis.forEach((r,i)=>{if(i)p+='H'+X(P(r[0])).toFixed(1)+'V'+Y(r[1]).toFixed(1);});
+      sv('path',{d:p,fill:'none',stroke:'#22d3ee','stroke-width':2,'stroke-linejoin':'round'},s);
+      const L=vis[vis.length-1];sv('circle',{cx:X(P(L[0])),cy:Y(L[1]),r:4.5,fill:'#22d3ee',stroke:'#0a1120','stroke-width':1.5},s);
+      const t=sv('text',{x:X(P(L[0]))+7,y:Y(L[1])+4,fill:'#eef2f7','font-size':11,'font-weight':700,'font-family':'DejaVu Sans,system-ui'},s);t.textContent=L[1].toFixed(1);}
+    const tip=h('div','tip');tip.hidden=true;tip.style.whiteSpace='normal';tip.style.maxWidth='280px';el.append(tip);
+    const hv=sv('line',{y1:m.t,y2:H-m.b,x1:-9,x2:-9,stroke:'rgba(238,242,247,.3)'},s);
+    s.addEventListener('pointermove',e=>{const b=s.getBoundingClientRect(),sx=(e.clientX-b.left)/b.width*W,sy=(e.clientY-b.top)/b.height*H;
+      let best=null,bd=12;dots.forEach(d=>{const q=Math.hypot(d.x-sx,d.y-sy);if(q<bd){bd=q;best=d;}});tip.replaceChildren();let x;
+      if(best){const r=best.r;x=best.x;tip.append(h('b','',short(r[1])+' · '+md(r[0])+' · '+(r[4]==null?'无利率表态':'评分 '+r[4])),h('div','',r[6]));}
+      else{const t=t0+(sx-m.l)/(W-m.l-m.r)*(t1-t0);let r=vis[0];vis.forEach(q=>{if(Math.abs(P(q[0])-t)<Math.abs(P(r[0])-t))r=q;});if(!r)return;x=X(P(r[0]));
+        tip.append(h('b','',md(r[0])+' · '+r[1].toFixed(1)+' '+stance(r[1])),h('div','','区间 '+r[2]+'–'+r[3]+' · '+r[4]+' 人'));}
+      hv.setAttribute('x1',x);hv.setAttribute('x2',x);tip.hidden=false;
+      const px=x/W*b.width;tip.style.left=Math.max(0,Math.min(el.clientWidth-tip.offsetWidth,px+10))+'px';tip.style.top='0px';});
+    s.addEventListener('pointerleave',()=>{tip.hidden=true;hv.setAttribute('x1',-9);hv.setAttribute('x2',-9);});
+  };
+
+  const fcurve=(el,D)=>{
+    el.replaceChildren();const F=D.fut||[];if(F.length<2)return;const W=Math.max(el.clientWidth,220),H=Math.max(el.clientHeight,80),m={t:14,r:8,b:16,l:30};
+    const s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'期货隐含利率曲线'},el);
+    const vals=F.map(f=>f[1]).concat(D.effr!=null?[D.effr]:[]);const lo=Math.floor(Math.min(...vals)*10)/10,hi=Math.ceil(Math.max(...vals)*10)/10;
+    const x=i=>m.l+i*(W-m.l-m.r)/(F.length-1),y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+    [lo,hi].forEach(q=>{sv('line',{x1:m.l,x2:W-m.r,y1:y(q),y2:y(q),stroke:'rgba(148,163,184,.12)'},s);const t=sv('text',{x:m.l-4,y:y(q)+3,fill:'#5d6b80','font-size':9,'text-anchor':'end','font-family':'DejaVu Sans,system-ui'},s);t.textContent=q.toFixed(1);});
+    if(D.effr!=null){sv('line',{x1:m.l,x2:W-m.r,y1:y(D.effr),y2:y(D.effr),stroke:'#8a98ad','stroke-dasharray':'3 3'},s);const t=sv('text',{x:W-m.r,y:y(D.effr)-3,fill:'#8a98ad','font-size':9,'text-anchor':'end','font-family':'Noto Sans SC,system-ui'},s);t.textContent='当前有效利率 '+D.effr.toFixed(2)+'%';}
+    sv('polyline',{points:F.map((f,i)=>x(i)+','+y(f[1])).join(' '),fill:'none',stroke:'#e8b45a','stroke-width':1.8},s);
+    F.forEach((f,i)=>{sv('circle',{cx:x(i),cy:y(f[1]),r:2.2,fill:'#e8b45a'},s);if((i%3===0&&i<F.length-2)||i===F.length-1){const t=sv('text',{x:x(i),y:H-3,fill:'#8a98ad','font-size':9,'text-anchor':'middle','font-family':'DejaVu Sans,system-ui'},s);t.textContent=f[0].slice(2,4)+'/'+(+f[0].slice(5,7));}});
+    const pk=F.reduce((a,b)=>b[1]>a[1]?b:a),pi=F.indexOf(pk);const t=sv('text',{x:x(pi),y:y(pk[1])-5,fill:'#eef2f7','font-size':10,'font-weight':700,'text-anchor':'middle','font-family':'DejaVu Sans,system-ui'},s);t.textContent=pk[1].toFixed(2);
+  };
+
+  const render=D0=>{
+    const D=Object.assign({speech:[],meet:[],beige:{rows:[]},fut:[],cal:[],watch:[]},D0);
+    const I=D.index,p0=D.path[0],pl=D.path[D.path.length-1];
+    const Hh=$('headline');Hh.replaceChildren();const add=(t,c)=>Hh.append(c?h('span',c,t):document.createTextNode(t));
+    if(D.headline)add(D.headline);else{
+      add('鸽鹰指数 ');add(I.value.toFixed(1)+' '+I.stance,scls(I.value));
+      add('：'+md(p0.meeting)+' 加息概率 ');add(p0.prob+'%','c');
+      add('，市场押注到 '+pl.meeting.slice(0,4)+' 年 '+(+pl.meeting.slice(5,7))+' 月累计加息约 ');add(pl.hikes.toFixed(1)+' 次','c');}
+    $('upd').textContent=D.updated;
+    const A=$('asof-d');A.replaceChildren(document.createTextNode('利率定价截至 '+md(D.asof_market)+' 收盘'),h('br'),document.createTextNode('讲话收录至 '+md(D.asof_speech)));
+
+    gauge($('gauge'),D);
+    const iv=$('iv');iv.textContent=I.value.toFixed(1);iv.style.color=col(I.value);
+    const ib=$('ib');ib.textContent=I.stance;ib.style.color=col(I.value);
+    const C=$('ichg');C.replaceChildren();const ch=(l,v)=>{const s=h('span','',l);s.append(h('b','num',v));C.append(s);};
+    if(I.chg30!=null)ch('较 30 天前',sg(I.chg30));ch('评分区间',I.lo.toFixed(0)+'–'+I.hi.toFixed(0));ch('计入',I.n+' 人');
+    $('iread').textContent=D.read||'';
+
+    const cy=D.cycles,c=cy[cy.length-1],pc=cy[cy.length-2];const Y=$('cyc');Y.replaceChildren();
+    if(c){Y.append(document.createTextNode('本轮会议周期（'+md(c.start)+' 起）：'),h('b','num',c.people+''),document.createTextNode(' 位官员 '),h('b','num',c.n+''),document.createTextNode(' 次讲话，其中 '),h('b','num',c.pol+''),document.createTextNode(' 次谈利率，平均 '));
+      const a=h('b','num',c.avg==null?'—':c.avg.toFixed(1)+' '+stance(c.avg));a.style.color=col(c.avg);Y.append(a);
+      if(pc&&pc.avg!=null)Y.append(document.createTextNode('；上一轮平均 '+pc.avg.toFixed(1)+'。'));}
+
+    $('mkt-asof').textContent='截至 '+md(D.asof_market);
+    const K=$('kv');K.replaceChildren();[['目标区间',D.policy.range],['有效利率',D.policy.effr||'—'],['下次议息',md(D.policy.next_meeting)]].forEach(([l,v])=>{const d=h('div');d.append(h('span','',l),h('b','num',v));d.style.display='flex';d.style.flexDirection='column';K.append(d);});
+    const L=$('path');L.replaceChildren();
+    D.path.forEach(r=>{const li=h('li');li.append(h('span','d num',md(r.meeting)));
+      const b=h('div','bar');const i=h('i');i.style.width=Math.max(r.prob,1)+'%';i.style.background=r.prob>=50?'#ff8a4c':'rgba(232,180,90,.55)';b.append(i);
+      b.append(h('span',r.prob>=22?'':'o','加息 '+r.prob+'%'));if(r.prob<22)b.lastChild.style.left=(r.prob+3)+'%';
+      li.append(b,h('span','r num',r.implied.toFixed(2)+'%'));
+      li.append(h('span','s','本次 '+sg(r.step,0)+'bp · 较现在累计 '+sg(r.cum,0)+'bp（约 '+r.hikes.toFixed(1)+' 次）'));L.append(li);});
+    const N=$('next');N.replaceChildren(h('li','hd','接下来的日程'));
+    (D.watch&&D.watch.length?D.watch:D.cal.map(x=>[md(x[0]),x[1]])).slice(0,6).forEach(x=>{const li=h('li');li.append(h('b','num',x[0]),h('span','',x[1]));N.append(li);});
+
+    const T=$('tally');T.replaceChildren();const t=D.tally26;
+    T.append(document.createTextNode('2026 票委 '+t.n+' 人：'));
+    [['偏鹰',t.hawk,'#ff8a4c'],['中性',t.mid,'#b9bdc6'],['偏鸽',t.dove,'#7eb0f0'],['无近期表态',t.none,'#8a98ad']].forEach(([l,v,c])=>{if(!v&&l==='无近期表态')return;const s=h('span','',l);const b=h('b','num',v+'');b.style.color=c;s.append(b);T.append(s);});
+    const U=$('ppl');U.replaceChildren();
+    D.people.forEach(p=>{const li=h('li',p.score==null||p.stale?'old':'');
+      const n=h('span','n',short(p.name));n.append(h('small','',p.role.replace('主席、FOMC 副主席','').replace('联储主席','').replace('临时','')));if(p.v26)n.append(h('span','v','票'));
+      const tr=h('span','tr');tr.append(h('span','m'));if(p.score!=null){const k=h('i');k.style.left=p.score+'%';k.style.background=col(p.score);tr.append(k);}
+      const sc=h('span','sc num',p.score==null?'—':String(p.score));sc.style.color=col(p.score);
+      if(p.gist)li.title=p.name+(p.date?' · '+p.date:'')+'\n'+p.gist;else li.style.cursor='default';li.append(n,tr,sc);U.append(li);});
+
+    const F=$('feed');F.replaceChildren();
+    D.speech.slice().reverse().slice(0,6).forEach(r=>{const li=h('li');const v=r[4];
+      const c=h('span','chip'+(v==null?' na':''),v==null?'无表态':String(v));if(v!=null)c.style.background=col(v);
+      const w=h('span','who',short(r[1]));w.append(h('small','',md(r[0])+' · '+r[2]+(r[3]?' · 票委':'')+' · '+r[5]));
+      const p=h('p','',r[6]);if(r[7]){const a=h('a','','来源 ↗');a.href=r[7];a.target='_blank';a.rel='noopener';p.append(a);}
+      li.append(c,w,p);F.append(li);});
+
+    const M=$('meet');M.replaceChildren();
+    D.meet.forEach(r=>{const d=h('div','mt');const h3=h('h3');const [lab,cc]=DEC(r.decision);const tg=h('span','tagd',r.decision);tg.style.color=cc;tg.style.borderColor=cc;
+      h3.append(tg,document.createTextNode(r.date.slice(0,4)+' 年 '+md(r.date)));d.append(h3,h('div','m','目标区间 '+r.range+' · 表决 '+r.vote+' · 反对：'+r.dissent),h('p','',r.gist));
+      const lk=h('div','lk');[[r.url,'声明原文 ↗'],[r.minutes,'会议纪要 ↗']].forEach(([u,t])=>{if(/^https:/.test(u||'')){const a=h('a','',t);a.href=u;a.target='_blank';a.rel='noopener';lk.append(a);}});d.append(lk);M.append(d);});
+
+    $('bdate').textContent=D.beige.date?D.beige.date.slice(0,4)+' 年 '+md(D.beige.date)+' 发布':'';
+    const B=$('bb');B.replaceChildren();
+    D.beige.rows.forEach(([tp,tl,tx])=>{const li=h('li');li.append(h('b',tl>0?'up':tl<0?'dn':'',tp),h('span','',tx));B.append(li);});
+    if(/^https:/.test(D.beige.url||'')){const li=h('li');li.style.display='block';const a=h('a','','褐皮书原文 ↗');a.href=D.beige.url;a.target='_blank';a.rel='noopener';a.style.color='var(--mut)';li.append(a);B.append(li);}
+
+    requestAnimationFrame(()=>{hchart($('hchart'),D);fcurve($('fcurve'),D);});
+  };
+  document.querySelectorAll('#rng button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===RANGE?'true':'false'));
+  document.querySelectorAll('#rng button').forEach(b=>b.addEventListener('click',()=>{RANGE=+b.dataset.d;document.querySelectorAll('#rng button').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));data&&hchart($('hchart'),data);}));
+  let data=window.AFQ_DATA;
+  const go=d=>{data=d;render(d);};
+  if(data)go(data);else fetch('data/latest.json',{cache:'no-cache'}).then(r=>r.json()).then(go);
+  let tm;window.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>data&&render(data),150);});
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Build site/fed/data/latest.json (美联储观察) from the private dashboard's Fed datasets.
+"""Build pro/fed/data/latest.json (美联储观察) from the private dashboard's Fed datasets.
 
 Usage: python3 scripts/build_fed.py <input dir> [<out file>]
 Input dir holds one file per dataset, as read_asset returns it ({"rows": [...], "meta": ...}):
@@ -25,7 +25,7 @@ DEPARTED = {"Stephen Miran": "2026-05-21"}  # resigned from the Board (federalre
 WIN, VW, NW, MINN = 120, 1.0, 0.6, 3
 
 src = sys.argv[1]
-out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'fed', 'data', 'latest.json')
+out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pro', 'fed', 'data', 'latest.json')
 
 def ld(name, need=True):
     p = os.path.join(src, name + '.json')
@@ -152,3 +152,8 @@ p0 = path[0]
 print('index %.1f %s (30d %+.1f, n=%d) | next %s prob %d%% cum %+.0fbp | to %s %.1f hikes | speeches %d (last %s) | %s' % (
     index['value'], index['stance'], index['chg30'] or 0, index['n'], p0['meeting'], p0['prob'], p0['cum'],
     path[-1]['meeting'], path[-1]['hikes'], len(speech), speech[-1]['date'], os.path.relpath(out)))
+if len(sys.argv) <= 2:
+    # 生成线上的精简版（site/fed/），见 scripts/build_tiers.py
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_tiers
+    build_tiers.main()

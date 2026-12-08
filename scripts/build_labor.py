@@ -1,4 +1,4 @@
-"""Build site/labor/data/latest.json for dashboard.afqresearch.com/labor/.
+"""Build pro/labor/data/latest.json for dashboard.afqresearch.com/labor/.
 
 Usage: python3 scripts/build_labor.py <input_dir>
 <input_dir> holds
@@ -12,7 +12,7 @@ import csv, datetime as dt, json, os, sys
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "site/labor/data/latest.json")
+OUT = os.path.join(ROOT, "pro/labor/data/latest.json")
 IN = sys.argv[1]
 ld = lambda n: json.load(open(os.path.join(IN, n), encoding="utf-8"))
 old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
@@ -146,3 +146,8 @@ out = dict(
 json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(f"asof {asof_week}/{asof_month} index {idx:+d} {name} pillars", {p['key']: p['score'] for p in pillars},
       "prev", prev, "3m", out["index"]["chg_3m"], "hist", hist[0], hist[-1], len(hist))
+
+# 生成线上的精简版（site/labor/），见 scripts/build_tiers.py
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_tiers
+build_tiers.main()

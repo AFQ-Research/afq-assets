@@ -1,4 +1,4 @@
-"""Build site/macro/data/latest.json for dashboard.afqresearch.com.
+"""Build pro/macro/data/latest.json for dashboard.afqresearch.com.
 
 Usage: python3 scripts/build_latest.py <input_dir>
 <input_dir> holds JSON copies of the private dashboard datasets
@@ -12,7 +12,7 @@ Only derived numbers are published (scores, probabilities, directions), never ra
 import datetime as dt, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "site/macro/data/latest.json")
+OUT = os.path.join(ROOT, "pro/macro/data/latest.json")
 IN = sys.argv[1]
 ld = lambda n: json.load(open(os.path.join(IN, n), encoding="utf-8"))
 rows = lambda n: ld(n)["rows"]
@@ -89,3 +89,8 @@ out = dict(asof=asof, built=dt.date.today().isoformat(), panel=panel, cycle=cycl
 json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(json.dumps(dict(asof=asof, scores={p["key"]: p["score"] for p in panel}, cycle=cycle["reading"],
                       fed=[p[:2] for p in fed["path"][:3]], quad=[qmonth, code, g_up, i_up]), ensure_ascii=False))
+
+# 生成线上的精简版（site/macro/），见 scripts/build_tiers.py
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_tiers
+build_tiers.main()

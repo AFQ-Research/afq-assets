@@ -202,9 +202,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
         <div class="sec"><h2>关键读数</h2></div>
         <div class="tiles" id="tiles"></div>
       </section>
-      <section class="card c3" id="surveys"><span class="idx">03</span>
-        <div class="sec"><h2>调查与替代数据<small>最新一期 vs 前值</small></h2></div>
-        <ul class="alt" id="alt"></ul>
+      <section class="card c3" id="ahead"><span class="idx">03</span>
+        <div class="sec"><h2>下次非农与看点</h2></div>
+        <div class="cons" id="cons"></div>
+        <ul class="nextl" id="next"></ul>
       </section>
     </div>
 
@@ -215,15 +216,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       <div class="urc" id="urc"></div>
       <p class="sl">Sahm 实时值</p>
       <div class="sahm" id="sahm"></div>
-      <div class="cons" id="cons"></div>
-      <ul class="nextl" id="next"></ul>
     </section>
   </div>
 
-  <section class="card c5 turns" id="turns"><span class="idx">05</span>
-    <div class="sec"><h2>换档条件<small>出现什么，分项会明显转冷或转热</small></h2></div>
-    <div class="tgrid" id="tgrid"></div>
-  </section>
 
   <div class="subs"><div><b>每周六晚（美东），一期周报讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>
 
@@ -243,7 +238,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   const NS='http://www.w3.org/2000/svg';
   const sv=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
   const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
-  const $=id=>document.getElementById(id);
+  const $=id=>document.getElementById(id)||document.createElement('div');
   const sg=v=>v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v);
   const BANDS=[[-100,-50,'过冷','#5b8def'],[-50,-20,'偏冷','#7ec8f0'],[-20,20,'温和','#94a3b8'],[20,50,'偏热','#e8b45a'],[50,100,'过热','#ff7a45']];
   const bandOf=v=>[...BANDS].reverse().find(b=>v>=b[0])||BANDS[0];
@@ -333,7 +328,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     const L=R[R.length-1];sv('circle',{cx:x(R.length-1),cy:y(L[1]),r:3.5,fill:'#22d3ee'},s);
     const t=sv('text',{x:x(R.length-1)+5,y:y(L[1])+4,fill:'#eef2f7','font-size':11,'font-weight':700,'font-family':'DejaVu Sans,system-ui'},s);t.textContent=L[1].toFixed(1);
   };
-  const render=D=>{
+  const render=D0=>{
+    const D=Object.assign({alt:[],turns:[]},D0);
     const I=D.index,b=I.band;
     const Hh=$('headline');Hh.replaceChildren();
     const add=(t,c)=>Hh.append(c?h('span',c,t):document.createTextNode(t));
@@ -358,7 +354,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       const sc=h('span','pscore num',sg(p.score));sc.style.color=tc(p.score);
       const t=h('div','abar');const w=Math.abs(p.score)/2;const i=h('i');i.style.width=Math.max(w,1)+'%';i.style.left=(p.score>=0?50:50-w)+'%';i.style.background=tc(p.score);t.append(i,h('span','mid'));
       r.append(h('span','pname',p.name),sc,t);
-      const it=h('div','pitems');p.items.forEach(q=>{const s=h('span','',q.label);const v=h('b','num',fmt(q.value,q.unit));v.style.color=tc(q.score);s.append(v);it.append(s);});
+      const it=h('div','pitems');(p.items||[]).forEach(q=>{const s=h('span','',q.label);const v=h('b','num',fmt(q.value,q.unit));v.style.color=tc(q.score);s.append(v);it.append(s);});
       r.append(it);L.append(r);});
 
     const T=$('tiles');T.replaceChildren();

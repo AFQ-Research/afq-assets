@@ -217,38 +217,21 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       </div>
       <div class="hchart" id="hchart"></div>
       <p class="cyc" id="cyc"></p>
-      <p class="foot-note">折线为鸽鹰指数，阴影为参与者当前评分的 20%–80% 区间；圆点是每次讲话的评分（实心为当年票委），灰点为没有利率表态的讲话；竖线为议息会议及其决定。</p>
+      <p class="foot-note">折线为鸽鹰指数，阴影为参与者当前评分的 20%–80% 区间；竖线为议息会议及其决定。</p>
     </section>
 
     <section class="card c2" id="rates"><span class="idx">02</span>
       <div class="sec"><h2>市场定价的利率路径<small id="mkt-asof"></small></h2></div>
       <div class="kv3" id="kv"></div>
       <ul class="path" id="path"></ul>
-      <p class="sl">期货隐含的各月平均利率（%）</p>
-      <div class="fcurve" id="fcurve"></div>
+      <ul class="nextl" id="next"></ul>
     </section>
 
     <section class="card c4" id="officials"><span class="idx">03</span>
       <div class="sec"><h2>官员光谱<small>每人最近一次利率表态</small></h2></div>
       <div class="tally" id="tally"></div>
       <ul class="ppl" id="ppl"></ul>
-      <p class="foot-note">票 = 2026 年有投票权。超过 120 天没有新表态的读数变灰，不计入指数。悬停查看要点。</p>
-    </section>
-  </div>
-
-  <div class="cols3">
-    <section class="card c2" id="speeches"><span class="idx">04</span>
-      <div class="sec"><h2>最近的讲话<small>评分 0–100</small></h2></div>
-      <ul class="feed" id="feed"></ul>
-    </section>
-    <section class="card c3" id="meetings"><span class="idx">05</span>
-      <div class="sec"><h2>最近两次决议</h2></div>
-      <div id="meet"></div>
-      <ul class="nextl" id="next"></ul>
-    </section>
-    <section class="card c5" id="beige"><span class="idx">06</span>
-      <div class="sec"><h2>褐皮书要点<small id="bdate"></small></h2></div>
-      <ul class="bb" id="bb"></ul>
+      <p class="foot-note">票 = 2026 年有投票权。超过 120 天没有新表态的读数变灰，不计入指数。</p>
     </section>
   </div>
 
@@ -270,7 +253,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   const NS='http://www.w3.org/2000/svg';
   const sv=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
   const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
-  const $=id=>document.getElementById(id);
+  const $=id=>document.getElementById(id)||document.createElement('div');
   const P=s=>Date.parse(String(s).slice(0,10)+'T00:00:00Z'),DAY=864e5;
   const md=s=>s?(+s.slice(5,7))+'/'+(+s.slice(8,10)):'';
   const sg=(v,d)=>v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d==null?1:d);
@@ -319,7 +302,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     const vis=hs.filter(r=>P(r[0])>=t0);
     if(vis.length>1){sv('path',{d:'M'+vis.map(r=>X(P(r[0])).toFixed(1)+' '+Y(r[3]).toFixed(1)).join('L')+'L'+vis.slice().reverse().map(r=>X(P(r[0])).toFixed(1)+' '+Y(r[2]).toFixed(1)).join('L')+'Z',fill:'rgba(34,211,238,.10)'},s);}
     const dots=[];const idxAt=t=>{let v=null;for(const r of hs){if(P(r[0])<=t)v=r[1];else break;}return v;};
-    D.speech.forEach(r=>{const t=P(r[0]);if(t<t0||t>t1)return;const pol=r[4]!=null,v=pol?r[4]:idxAt(t);if(v==null)return;
+    (D.speech||[]).forEach(r=>{const t=P(r[0]);if(t<t0||t>t1)return;const pol=r[4]!=null,v=pol?r[4]:idxAt(t);if(v==null)return;
       const x=X(t),y=Y(v),c=pol?col(v):'#7b8597';
       sv('circle',{cx:x,cy:y,r:nar?2.6:3.3,fill:r[3]?c:'#0a1120',stroke:c,'stroke-width':r[3]?0:1.3,opacity:pol?.95:.6},s);dots.push({x,y,r});});
     if(vis.length){let p='M'+X(P(vis[0][0])).toFixed(1)+' '+Y(vis[0][1]).toFixed(1);vis.forEach((r,i)=>{if(i)p+='H'+X(P(r[0])).toFixed(1)+'V'+Y(r[1]).toFixed(1);});
@@ -339,7 +322,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   };
 
   const fcurve=(el,D)=>{
-    el.replaceChildren();const F=D.fut;const W=Math.max(el.clientWidth,220),H=Math.max(el.clientHeight,80),m={t:14,r:8,b:16,l:30};
+    el.replaceChildren();const F=D.fut||[];if(F.length<2)return;const W=Math.max(el.clientWidth,220),H=Math.max(el.clientHeight,80),m={t:14,r:8,b:16,l:30};
     const s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'期货隐含利率曲线'},el);
     const vals=F.map(f=>f[1]).concat(D.effr!=null?[D.effr]:[]);const lo=Math.floor(Math.min(...vals)*10)/10,hi=Math.ceil(Math.max(...vals)*10)/10;
     const x=i=>m.l+i*(W-m.l-m.r)/(F.length-1),y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
@@ -350,7 +333,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     const pk=F.reduce((a,b)=>b[1]>a[1]?b:a),pi=F.indexOf(pk);const t=sv('text',{x:x(pi),y:y(pk[1])-5,fill:'#eef2f7','font-size':10,'font-weight':700,'text-anchor':'middle','font-family':'DejaVu Sans,system-ui'},s);t.textContent=pk[1].toFixed(2);
   };
 
-  const render=D=>{
+  const render=D0=>{
+    const D=Object.assign({speech:[],meet:[],beige:{rows:[]},fut:[],cal:[],watch:[]},D0);
     const I=D.index,p0=D.path[0],pl=D.path[D.path.length-1];
     const Hh=$('headline');Hh.replaceChildren();const add=(t,c)=>Hh.append(c?h('span',c,t):document.createTextNode(t));
     if(D.headline)add(D.headline);else{
@@ -391,7 +375,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       const n=h('span','n',short(p.name));n.append(h('small','',p.role.replace('主席、FOMC 副主席','').replace('联储主席','').replace('临时','')));if(p.v26)n.append(h('span','v','票'));
       const tr=h('span','tr');tr.append(h('span','m'));if(p.score!=null){const k=h('i');k.style.left=p.score+'%';k.style.background=col(p.score);tr.append(k);}
       const sc=h('span','sc num',p.score==null?'—':String(p.score));sc.style.color=col(p.score);
-      li.title=p.name+(p.date?' · '+p.date:'')+'\n'+p.gist;li.append(n,tr,sc);U.append(li);});
+      if(p.gist)li.title=p.name+(p.date?' · '+p.date:'')+'\n'+p.gist;else li.style.cursor='default';li.append(n,tr,sc);U.append(li);});
 
     const F=$('feed');F.replaceChildren();
     D.speech.slice().reverse().slice(0,6).forEach(r=>{const li=h('li');const v=r[4];

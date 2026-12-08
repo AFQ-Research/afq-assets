@@ -49,3 +49,9 @@
 - `fed/index.html` 读取 `fed/data/latest.json`。模块：#index（AFQ 鸽鹰指数）#rates（市场定价的利率路径）#officials（官员光谱）#speeches #meetings #beige。
 - `scripts/build_fed.py <输入目录>`：输入为私有看板美联储页的九个数据集（fed_speech / fed_fomc / fed_market / fed_fut / fed_view / fed_officials / fed_meetings / fed_beige / fed_cal，各一份 read_asset 原文）和本次公开文案 text.json（read，可选 headline、watch）。鸽鹰指数逐行移植自私有看板 fdh.js 的 fed_dh，两边规则改动时要同步；唯一差别是离开 FOMC 的人离任后的言论不计入（脚本里的 DEPARTED）。输出不含数据供应商名称和原始行情。
 - 由定时任务每个工作日美东 16:53 运行（私有看板的美联储任务 16:23 更新之后），数据有变化就提交。
+
+## 精简版与完整版（2026-12-08 起）
+- 线上的 /macro/、/fed/、/labor/ 是精简版，由 `scripts/build_tiers.py` 从完整版生成：完整版页面和数据在仓库根目录的 `pro/<看板>/`（不部署）。
+- 要改页面，改 `pro/<看板>/index.html`（唯一的手工维护源），再跑 `python3 scripts/build_tiers.py`；不要直接改 `site/<看板>/index.html`。页面里 `<!--L2-->…<!--/L2-->` 只在完整版，`<!--L1: … -->` 只在精简版。
+- build_latest.py / build_labor.py / build_fed.py 现在写 `pro/<看板>/data/latest.json`，随后自动生成 `site/<看板>/data/latest.json`（裁掉了页面上不显示的内容），并把两处文件都 git add 进暂存区。更新任务照旧提交 `site/<看板>/data/latest.json` 即可，完整版数据会随同一次提交入库。
+- /stress/ 和 /week/ 不分版本，维持原样。
