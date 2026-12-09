@@ -63,7 +63,9 @@
 - 生成：build_latest / build_fed / build_labor / build_stress 结束时自动调用 build_tiers；build_week 只生成到输出目录，本周日历任务把页面复制进 site/week/ 后要再跑 python3 scripts/build_tiers.py。
 - 专业版口令：wrangler.jsonc 的 PREMIUM_KEY_HASHES（目前一个，Grant 自用，周报初稿任务读压力数据也用它）。收费方式定下来后把说明窗按钮接上付费入口。
 
-## 墨金 G1 设计（2026-12-09 起逐页替换）
-- 规范见项目文档《看板设计指引-墨金G1》。已改：/macro/ 与 /pro/macro/（源文件 pro/macro/index.html）。待改：/fed/、/labor/、/week/、/stress/、看板首页。
-- 宏观页两版都一屏看完（2026-12-09）：顶部四类资产指标条，下面三栏；专业版第三栏是转向条件，全景版是其他读数。专业版不再放美联储利率路径（由美联储观察页覆盖）。
-- 专业版菜单与说明窗的 G1 外观目前写在页面里（html.g1 前缀覆盖 PRO_CSS）；全部页面改完后再并进 build_tiers 的 PRO_CSS。
+## 墨金 G1 设计（2026-12-09 全站上线）
+- 规范见项目文档《看板设计指引-墨金G1》。宏观页（pro/macro/index.html）是完整按 G1 重写的页面，<html class="g1">。
+- 其余页面（美联储、劳动力、压力、本周日历、看板首页、afqresearch.com 订阅页）由 scripts/build_tiers.py 统一套 G1：G1_MAP 把旧配色逐个换成 G1 配色（只换颜色和图表字体），G1_SKIN 是外观层，G1_MENU 是专业版菜单与说明窗，HOME_SKIN 给订阅页。源文件仍是旧配色，生成时换掉；各定时任务不用改。
+- 本周日历：数据分类灰蓝、财报金、事件藕紫（dress 里对 week 先换色）。X 用的日历竖图 PNG 不在此列，由帖图模板管。
+- 口令页在 worker/index.js 的 GATE，已改为 G1。
+- 宏观页两版都一屏看完：顶部四类资产指标条，下面三栏；专业版第三栏是转向条件，全景版是其他读数。专业版不放美联储利率路径（由美联储观察页覆盖）。
