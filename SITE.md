@@ -62,3 +62,8 @@
 - 本地预览：node scripts/preview_server.mjs（测试口令 sub-test 订阅者、pro-test 专业版）。
 - 生成：build_latest / build_fed / build_labor / build_stress 结束时自动调用 build_tiers；build_week 只生成到输出目录，本周日历任务把页面复制进 site/week/ 后要再跑 python3 scripts/build_tiers.py。
 - 专业版口令：wrangler.jsonc 的 PREMIUM_KEY_HASHES（目前一个，Grant 自用，周报初稿任务读压力数据也用它）。收费方式定下来后把说明窗按钮接上付费入口。
+
+## 墨金 G1 设计（2026-12-09 起逐页替换）
+- 规范见项目文档《看板设计指引-墨金G1》。已改：/macro/ 与 /pro/macro/（源文件 pro/macro/index.html）。待改：/fed/、/labor/、/week/、/stress/、看板首页。
+- 全景版宏观页要求一屏看完：源文件里用 `<main class="wrap lite">`（L1 标记）切换紧凑排版，四类资产并入顶部指标条，下面三栏。
+- 专业版菜单与说明窗的 G1 外观目前写在页面里（html.g1 前缀覆盖 PRO_CSS）；全部页面改完后再并进 build_tiers 的 PRO_CSS。
