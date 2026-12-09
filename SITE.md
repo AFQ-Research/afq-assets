@@ -54,11 +54,11 @@
 - 线上的 /macro/、/fed/、/labor/ 是精简版，由 `scripts/build_tiers.py` 从完整版生成：完整版页面和数据在仓库根目录的 `pro/<看板>/`（不部署）。
 - 要改页面，改 `pro/<看板>/index.html`（唯一的手工维护源），再跑 `python3 scripts/build_tiers.py`；不要直接改 `site/<看板>/index.html`。页面里 `<!--L2-->…<!--/L2-->` 只在完整版，`<!--L1: … -->` 只在精简版。
 - build_latest.py / build_labor.py / build_fed.py 现在写 `pro/<看板>/data/latest.json`，随后自动生成 `site/<看板>/data/latest.json`（裁掉了页面上不显示的内容），并把两处文件都 git add 进暂存区。更新任务照旧提交 `site/<看板>/data/latest.json` 即可，完整版数据会随同一次提交入库。
-- /stress/ 和 /week/ 不分版本，维持原样。
 
-## AFQ 投研看板：全景版 / 专业版（分支 pro-sample，样板，未上线）
+## AFQ 投研看板：全景版 / 专业版（2026-12-09 上线；收费未实施）
 - 全景版（周报订阅者）：/macro/ /fed/ /labor/ /week/；专业版（付费）：/pro/macro/ /pro/stress/ /pro/fed/ /pro/labor/。/stress/ 只在专业版。
 - 菜单：全景版平铺，右侧“专业版 ▾”下拉（电脑悬停、手机点按）。非专业版用户点下拉或首页专业版卡片：弹出说明窗，不跳转、不提价格。专业版栏目清单在 scripts/build_tiers.py 的 PRO_ITEMS，新栏目逐项加在那里。
 - 门禁：worker/index.js 的 tierOf / serve；专业版口令哈希放 wrangler.jsonc 的 PREMIUM_KEY_HASHES（留空 = 没有人是专业版）。非专业版访问 /pro/ 页面会被转回对应的全景版并弹出说明窗；专业版数据文件返回 403。
 - 本地预览：node scripts/preview_server.mjs（测试口令 sub-test 订阅者、pro-test 专业版）。
-- 上线前：build_week.py 生成本周日历后要再跑 build_tiers.py（否则菜单被覆盖）；压力热力图任务生成后要跑 build_tiers.py（复制到 /pro/stress/）；周报初稿任务读压力数据要换专业版口令；专业版开放后把说明窗按钮接上付费入口。
+- 生成：build_latest / build_fed / build_labor / build_stress 结束时自动调用 build_tiers；build_week 只生成到输出目录，本周日历任务把页面复制进 site/week/ 后要再跑 python3 scripts/build_tiers.py。
+- 专业版口令：wrangler.jsonc 的 PREMIUM_KEY_HASHES（目前一个，Grant 自用，周报初稿任务读压力数据也用它）。收费方式定下来后把说明窗按钮接上付费入口。

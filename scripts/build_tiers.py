@@ -142,8 +142,9 @@ const h=location.hash.match(/^#pro-(\w+)/);if(h&&!t2)open(h[1]);})();
 def dress(html, key, pro):
     html, n = re.subn(r'<nav>.*?</nav>', lambda m: nav(key, pro), html, count=1, flags=re.S)
     if not n: sys.exit('STOP: no <nav> in ' + key)
-    html = re.sub(r'/\*EDITION\*/.*?/\*END EDITION\*/\n?', '', html, flags=re.S)
     html = re.sub(r'<script>/\*EDITION\*/.*?</script>\n?', '', html, flags=re.S)
+    html = re.sub(r'<script></script>\n?', '', html)
+    html = re.sub(r'/\*EDITION\*/.*?/\*END EDITION\*/\n?', '', html, flags=re.S)
     html = html.replace('</style>', PRO_CSS + '\n</style>', 1)
     js = PRO_JS % json.dumps({k: [n, d] for k, n, d in PRO_ITEMS}, ensure_ascii=False)
     html = html.replace('</body>', js + '\n</body>', 1)
@@ -166,8 +167,9 @@ def editions():
         w(p, dress(open(p).read(), k, False))
     hub = os.path.join(SITE, 'index.html')  # 看板首页：只加说明窗，不改它自己的锚点菜单
     h = open(hub).read()
-    h = re.sub(r'/\*EDITION\*/.*?/\*END EDITION\*/\n?', '', h, flags=re.S)
     h = re.sub(r'<script>/\*EDITION\*/.*?</script>\n?', '', h, flags=re.S)
+    h = re.sub(r'<script></script>\n?', '', h)
+    h = re.sub(r'/\*EDITION\*/.*?/\*END EDITION\*/\n?', '', h, flags=re.S)
     h = h.replace('</style>', re.sub(r'@media\(max-width:680px\).*?\}\}', '', PRO_CSS, flags=re.S) + '\n</style>', 1)
     w(hub, h.replace('</body>', PRO_JS % json.dumps({k: [n, d] for k, n, d in PRO_ITEMS}, ensure_ascii=False) + '\n</body>', 1))
     print('editions: 全景版 %d 页，专业版 %d 页' % (len(FREE), len(PRO_ITEMS)))

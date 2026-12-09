@@ -13,8 +13,8 @@
   // 订阅者口令的 SHA-256（口令本身只出现在周报链接里）。换口令：在前面加新哈希，旧的保留到下一期周报发出后再删。
   "vars": {
     "SUB_KEY_HASHES": "2306f6ea1b8b2038807da684eadd2a77f57697420da9b92f3f82c4b7c081edbf",
-    // 专业版口令的 SHA-256，格式同上。留空 = 还没有任何人是专业版
-    "PREMIUM_KEY_HASHES": "",
+    // 专业版口令的 SHA-256，格式同上（目前只有 Grant 自用和周报初稿任务读数用的一个）。留空 = 还没有任何人是专业版
+    "PREMIUM_KEY_HASHES": "574ae457a2c34bcf2a8dfb300153bf29aaf9c658efd11d3fc4b1c29ed89e2853",
     // 过渡期截止日（含当天，UTC）：第 2 期邮件里的无口令链接（utm_source=substack）在此之前放行
     "GRACE_UNTIL": "2026-12-20"
   }

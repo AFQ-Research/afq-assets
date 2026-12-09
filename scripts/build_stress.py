@@ -166,3 +166,8 @@ json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=
 print("asof", asof, "avg", avg, lvl(avg), "high", out["summary"]["high"], "n", len(rows), "chg5", out["summary"]["chg5"],
       "groups", {g["key"]: g["avg"] for g in groups}, "hist", hist[0], len(hist))
 print(" ".join(f'{r["id"]}:{r["score"]}' for r in rows))
+
+# 专业版页面 /pro/stress/ 与全景版宏观页里的压力摘要由 build_tiers 生成，见 scripts/build_tiers.py
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_tiers
+build_tiers.main()
