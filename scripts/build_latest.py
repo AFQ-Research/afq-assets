@@ -37,7 +37,14 @@ for k in NAMES:
     s = round(hist[-1][1])
     st, tone = stance(k, s)
     t = T.get("panel", {}).get(k, {})
-    panel.append(dict(key=k, name=NAMES[k], score=s, stance=st, tone=tone, hist=hist,
+    # 周度得分：每周最后一个交易日的收盘得分（与 X 上的四类资产周图同口径），最近 12 周
+    wk = {}
+    for d in dates:
+        y, wn, _ = dt.date.fromisoformat(d).isocalendar(); wk[(y, wn)] = d
+    wd = sorted(wk.values())
+    if wd and dt.date.fromisoformat(wd[-1]).weekday() < 4: wd = wd[:-1]  # 本周还没到周五：不算一周
+    weekly = [[d, round(r["score"])] for d in wd[-12:] for r in H if r["date"] == d and r["asset"] == k]
+    panel.append(dict(key=k, name=NAMES[k], score=s, stance=st, tone=tone, hist=hist, weekly=weekly,
                       text=t.get("text") or oldp[k]["text"], turn=t.get("turn") or oldp[k]["turn"], note=NOTES[k]))
 
 # ---- cycle ----

@@ -206,7 +206,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   <div class="cols">
     <section class="card c1" id="index"><span class="idx">01</span>
       <div class="sec"><h2>AFQ 鸽鹰指数<small>0 最鸽 · 50 中性 · 100 最鹰</small></h2>
-        <div class="rng" id="rng"><button data-d="92">3M</button><button data-d="183">6M</button><button data-d="400" aria-pressed="true">1Y</button></div></div>
+<!--L2-->        <div class="rng" id="rng"><button data-d="92">3M</button><button data-d="183">6M</button><button data-d="400" aria-pressed="true">1Y</button></div><!--/L2--></div>
       <div class="ihead">
         <div class="gauge" id="gauge"></div>
         <div>
@@ -215,12 +215,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
           <p class="iread" id="iread"></p>
         </div>
       </div>
+<!--L2-->
       <div class="hchart" id="hchart"></div>
       <p class="cyc" id="cyc"></p>
-<!--L2-->
       <p class="foot-note">折线为鸽鹰指数，阴影为参与者当前评分的 20%–80% 区间；圆点是每次讲话的评分（实心为当年票委），灰点为没有利率表态的讲话；竖线为议息会议及其决定。</p>
 <!--/L2--><!--L1:
-      <p class="foot-note">折线为鸽鹰指数，阴影为参与者当前评分的 20%–80% 区间；竖线为议息会议及其决定。</p>
+      <ul class="nextl" id="next"></ul>
+      <p class="foot-note">指数由 FOMC 参与者近 120 天每次谈利率的公开讲话打分合成：0 最鸽，100 最鹰，票委权重 1，非票委 0.6。</p>
 -->
     </section>
 
@@ -231,9 +232,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 <!--L2-->
       <p class="sl">期货隐含的各月平均利率（%）</p>
       <div class="fcurve" id="fcurve"></div>
-<!--/L2--><!--L1:
-      <ul class="nextl" id="next"></ul>
--->
+<!--/L2-->
     </section>
 
     <section class="card c4" id="officials"><span class="idx">03</span>
@@ -244,16 +243,17 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     </section>
   </div>
 
-<!--L2-->
   <div class="cols3">
     <section class="card c2" id="speeches"><span class="idx">04</span>
-      <div class="sec"><h2>最近的讲话<small>评分 0–100</small></h2></div>
+      <div class="sec"><h2>最近的讲话<small><!--L2-->评分 0–100<!--/L2--><!--L1:要点与原文--></small></h2></div>
       <ul class="feed" id="feed"></ul>
     </section>
     <section class="card c3" id="meetings"><span class="idx">05</span>
       <div class="sec"><h2>最近两次决议</h2></div>
       <div id="meet"></div>
+<!--L2-->
       <ul class="nextl" id="next"></ul>
+<!--/L2-->
     </section>
     <section class="card c5" id="beige"><span class="idx">06</span>
       <div class="sec"><h2>褐皮书要点<small id="bdate"></small></h2></div>
@@ -261,7 +261,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     </section>
   </div>
 
-<!--/L2-->
   <div class="subs" style="margin-top:14px"><div><b>每周六晚（美东），一期周报讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>
 
   <details>
@@ -309,7 +308,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   const hchart=(el,D)=>{
     el.replaceChildren();
     const W=Math.max(el.clientWidth,300),H=Math.max(el.clientHeight,220),nar=W<560,m={t:24,r:12,b:20,l:28};
-    const hs=D.hist,last=P(hs[hs.length-1][0]);
+    if(!D.hist||!el.isConnected)return;const hs=D.hist,last=P(hs[hs.length-1][0]);
     const nm=D.policy.next_meeting,tn=P(nm);
     const t1=Math.max(last,tn<=last+20*DAY?tn+3*DAY:last)+2*DAY,t0=Math.max(P(hs[0][0]),last-RANGE*DAY);
     const X=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r),Y=v=>m.t+(100-v)/100*(H-m.t-m.b);
@@ -378,7 +377,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     if(I.chg30!=null)ch('较 30 天前',sg(I.chg30));ch('评分区间',I.lo.toFixed(0)+'–'+I.hi.toFixed(0));ch('计入',I.n+' 人');
     $('iread').textContent=D.read||'';
 
-    const cy=D.cycles,c=cy[cy.length-1],pc=cy[cy.length-2];const Y=$('cyc');Y.replaceChildren();
+    const cy=D.cycles||[],c=cy[cy.length-1],pc=cy[cy.length-2];const Y=$('cyc');Y.replaceChildren();
     if(c){Y.append(document.createTextNode('本轮会议周期（'+md(c.start)+' 起）：'),h('b','num',c.people+''),document.createTextNode(' 位官员 '),h('b','num',c.n+''),document.createTextNode(' 次讲话，其中 '),h('b','num',c.pol+''),document.createTextNode(' 次谈利率，平均 '));
       const a=h('b','num',c.avg==null?'—':c.avg.toFixed(1)+' '+stance(c.avg));a.style.color=col(c.avg);Y.append(a);
       if(pc&&pc.avg!=null)Y.append(document.createTextNode('；上一轮平均 '+pc.avg.toFixed(1)+'。'));}
@@ -406,7 +405,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 
     const F=$('feed');F.replaceChildren();
     D.speech.slice().reverse().slice(0,6).forEach(r=>{const li=h('li');const v=r[4];
-      const c=h('span','chip'+(v==null?' na':''),v==null?'无表态':String(v));if(v!=null)c.style.background=col(v);
+      const c=h('span','chip'+(v==null?' na':''),v==null?'无表态':String(v));if(v!=null)c.style.background=col(v);if(D.noscore)c.hidden=true;
       const w=h('span','who',short(r[1]));w.append(h('small','',md(r[0])+' · '+r[2]+(r[3]?' · 票委':'')+' · '+r[5]));
       const p=h('p','',r[6]);if(r[7]){const a=h('a','','来源 ↗');a.href=r[7];a.target='_blank';a.rel='noopener';p.append(a);}
       li.append(c,w,p);F.append(li);});

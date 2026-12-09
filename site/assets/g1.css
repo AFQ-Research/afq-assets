@@ -1,0 +1,62 @@
+/* 墨金 G1 公共样式（新建页面用；见项目文档《看板设计指引-墨金G1》） */
+:root{
+  --bg:#100f0d;--bg-raise:#17150f;--bg-hover:#1f1c15;
+  --ink:#ece6d8;--ink-2:#9a9282;--ink-3:#6f685b;
+  --gold:#c9a96a;--gold-line:rgba(201,169,106,.45);--gold-faint:rgba(201,169,106,.18);--grid:rgba(236,230,216,.08);
+  --bull:#8fb38a;--bear:#d27a5c;--neutral:#8a8272;
+  --f-title:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;
+  --f-body:"Noto Sans SC","Noto Sans CJK SC","PingFang SC",sans-serif;
+  --f-hero:"Bodoni Moda","Playfair Display",serif;--f-num:"Playfair Display",serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ink2:var(--ink-2);--mut:var(--ink-2);--dim:var(--ink-3);--rule:var(--grid);--rule2:var(--gold-faint);--cyan:var(--gold);--pro:var(--gold)
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg)}
+body{background:radial-gradient(ellipse at 15% 0%,#1d1a15 0%,var(--bg) 50%) fixed;color:var(--ink);font:14px/1.7 var(--f-body);overflow-x:clip;min-height:100vh}
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:60}
+body::before{inset:12px;border:1px solid var(--gold-line)}body::after{inset:17px;border:1px solid var(--gold-faint)}
+a{color:inherit}
+.num,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.lbl{font:400 11px/1.5 var(--f-mono);letter-spacing:2px;text-transform:uppercase;color:var(--ink-2)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 52px}
+.mast{padding-top:16px}
+.mast .wrap{display:flex;align-items:center;gap:28px;min-height:44px;background:linear-gradient(var(--gold-line),var(--gold-line)) bottom/calc(100% - 104px) 1px no-repeat}
+.logo{display:flex;align-items:baseline;gap:12px;text-decoration:none;white-space:nowrap}
+.logo b{font:900 17px/1 var(--f-title);letter-spacing:4px;color:var(--ink)}
+.logo span{font:400 11px/1 var(--f-mono);letter-spacing:3px;color:var(--gold)}
+.mast nav{display:flex;align-items:center;gap:22px;font:400 12px/1 var(--f-mono);letter-spacing:2px}
+.mast nav>a{color:var(--ink-2);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.mast nav>a:hover{color:var(--ink)}.mast nav>a.on{color:var(--gold);border-bottom-color:var(--gold)}
+.cta{margin-left:auto;display:inline-flex;align-items:center;height:30px;padding:0 14px;border:1px solid var(--gold);border-radius:2px;color:var(--gold);text-decoration:none;font:400 11px/1 var(--f-mono);letter-spacing:2px;white-space:nowrap}
+.cta:hover{background:var(--gold);color:var(--bg)}
+.lead{padding:14px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 40px;align-items:end;border-bottom:1px solid var(--gold-line)}
+.kicker{grid-column:1;font:400 11px/1.6 var(--f-mono);letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.kicker .ed{color:var(--ink-2);margin-right:14px}.kicker .ed b{font-weight:400;color:var(--ink)}
+.lead h1{grid-column:1;font:900 24px/1.35 var(--f-title);letter-spacing:.5px;color:var(--ink)}
+.lead h1 em{font-style:normal;color:var(--gold)}
+.thesis{grid-column:1;font:700 15px/1.55 var(--f-title);color:var(--ink);max-width:900px}
+.thesis .r{color:var(--bear)}.thesis .g{color:var(--bull)}.thesis .a{color:var(--gold)}
+.deck{grid-column:1;color:var(--ink-2);font-size:12px;max-width:900px}
+.stamp{grid-row:1/span 4;grid-column:2;align-self:start;text-align:right;font:400 11px/1.9 var(--f-mono);letter-spacing:2px;text-transform:uppercase;color:var(--ink-2)}
+.stamp b{display:block;font:400 13px/1.4 var(--f-mono);letter-spacing:1px;color:var(--ink)}
+.idx{display:block;font:400 11px/1 var(--f-mono);letter-spacing:2px;color:var(--gold);margin-bottom:4px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--gold-line)}
+.sec h2{font:700 16px/1.35 var(--f-title);color:var(--ink)}
+.sec h2 small{display:block;font:400 10.5px/1.6 var(--f-mono);letter-spacing:.5px;color:var(--ink-2);margin-top:2px}
+.bull{color:var(--bull)}.bear{color:var(--bear)}.flat{color:var(--neutral)}
+.st{display:inline-block;font:400 11px/1.6 var(--f-mono);letter-spacing:1px;padding:0 7px;border-radius:2px;border:1px solid currentColor;white-space:nowrap}
+.note{font-size:11px;color:var(--ink-3);line-height:1.7}
+.subs{border-top:1px solid var(--gold-line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 0;margin-top:6px}
+.subs b{font:700 15px/1.5 var(--f-title);color:var(--ink)}.subs span{color:var(--ink-2);font-size:13px;margin-left:12px}.subs .cta{margin-left:0}
+details{padding:8px 0;color:var(--ink-2);font-size:12.5px;border-top:1px solid var(--gold-faint)}
+summary{cursor:pointer;font:400 11px/1.8 var(--f-mono);letter-spacing:2px;color:var(--ink-2)}summary:hover{color:var(--gold)}
+details p{margin-top:8px;max-width:980px;line-height:1.8}
+footer{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px 24px;padding:14px 0 40px;border-top:1px solid var(--gold-line)}
+footer .wm{display:flex;align-items:baseline;gap:14px}
+footer .wm b{font:900 16px/1 var(--f-title);letter-spacing:4px;color:var(--ink)}
+footer .wm span{font:400 11px/1 var(--f-mono);letter-spacing:3px;color:var(--gold)}
+footer .fr{font-size:11px;color:var(--ink-3)}
+.tip{position:fixed;pointer-events:none;background:var(--bg-raise);border:1px solid var(--gold-line);padding:6px 10px;font:400 11.5px/1.6 var(--f-mono);color:var(--ink);z-index:80;max-width:320px}
+@media(max-width:680px){.wrap{padding:0 18px}.mast{padding-top:10px}.mast .wrap{flex-wrap:wrap;row-gap:6px;padding-bottom:4px;background-size:calc(100% - 36px) 1px}.logo span{display:none}
+ .mast nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none;gap:16px;padding-bottom:6px}.mast nav::-webkit-scrollbar{display:none}
+ .lead{grid-template-columns:1fr}.stamp{grid-row:auto;grid-column:1;text-align:left}.stamp b{display:inline;margin:0 8px}.subs span{display:block;margin:4px 0 0}}
+@media(max-width:480px){body::before{inset:0 0 auto 0;height:0;border:0;border-top:2px solid var(--gold)}body::after{display:none}.lead h1{font-size:21px}}

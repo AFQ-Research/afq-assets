@@ -289,12 +289,20 @@ footer.g1f .wm span{font:400 11px/1 var(--f-mono);letter-spacing:3px;color:var(-
 footer.g1f .fr{font-size:11px;color:var(--ink-3)}
 /*END EDITION*/
 </style>
+<!--L1:<style>
+/* 全景版：只给平均分、走势与四组读数，三栏一屏 */
+.cols{grid-template-columns:1fr!important}
+.stack{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);column-gap:32px;align-items:stretch}
+.stack>.card{margin:0}
+@media(max-width:1100px){.stack{grid-template-columns:1fr 1fr}.stack>#trend{grid-column:1/-1;order:3}}
+@media(max-width:680px){.stack{grid-template-columns:1fr}}
+</style>-->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500&family=Bodoni+Moda:ital,wght@1,900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 <header class="mast"><div class="wrap">
   <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ RESEARCH</span></a>
-  <nav><a href="/macro/">宏观</a><a href="/fed/">美联储</a><a href="/labor/">劳动力</a><a href="/week/">本周日历</a><div class="prodd on"><button type="button" class="pbtn" aria-expanded="false">专业版<i></i></button><div class="pmenu"><p class="ph">AFQ 投研看板 · 专业版<small>该怎么理解、该警惕什么</small></p><a class="pi" href="/pro/macro/" data-k="macro"><b>AFQ 跨资产看板</b><span>四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据</span></a><a class="pi" href="/pro/stress/" data-k="stress"><b>AFQ 跨资产压力热力图</b><span>信用、波动、趋势、周期四组 16 项指标在两年里的分位</span></a><a class="pi" href="/pro/fed/" data-k="fed"><b>美联储观察 · 专业版</b><span>每次讲话的鸽鹰评分与要点、决议与纪要、褐皮书、期货隐含利率曲线</span></a><a class="pi" href="/pro/labor/" data-k="labor"><b>劳动力市场观察 · 专业版</b><span>12 个分项读数与得分、调查与替代数据、换档条件</span></a><p class="pf">专业版即将开放</p></div></div></nav>
+  <nav><a href="/macro/">宏观</a><a href="/fed/">美联储</a><a href="/labor/">劳动力</a><a href="/stress/">压力</a><a href="/sectors/">行业</a><a href="/reflex/">反身性</a><a href="/week/">日历</a><a href="/record/">记录</a></nav>
   <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>
 </div></header>
 
@@ -307,14 +315,16 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
   </section>
 
   <div class="cols">
+<!--L2-->
     <section class="card c4" id="heat"><span class="idx">01</span>
       <div class="sec"><h2>压力热力图<small>1 分最平静，10 分压力最大；按分数排序，悬停看指标说明</small></h2></div>
       <div class="hhead"><span>指标</span><span>得分</span><span>分位</span><span>最新读数</span><span>5 日</span></div>
       <div id="rows"></div>
     </section>
+<!--/L2-->
 
     <div class="stack">
-      <section class="card c2" id="score"><span class="idx">02</span>
+      <section class="card c2" id="score"><span class="idx"><!--L2-->02<!--/L2--><!--L1:01--></span>
         <div class="sec"><h2>压力平均分<small>16 个指标的平均</small></h2></div>
         <div class="ghead">
           <div class="gauge" id="gauge"></div>
@@ -326,11 +336,11 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
         <div class="kv3"><span>较 5 个交易日前</span><span>较 20 个交易日前</span><span>7 分以上</span><b class="num" id="c5">—</b><b class="num" id="c20">—</b><b class="num" id="hi">—</b></div>
         <p class="sread" id="read"></p>
       </section>
-      <section class="card c1 grow" id="trend"><span class="idx">03</span>
+      <section class="card c1 grow" id="trend"><span class="idx"><!--L2-->03<!--/L2--><!--L1:02--></span>
         <div class="sec"><h2>两年走势<small>每日平均分，虚线 7 分为高压力</small></h2></div>
         <div class="hc" id="hc"></div>
       </section>
-      <section class="card c3" id="groups"><span class="idx">04</span>
+      <section class="card c3" id="groups"><span class="idx"><!--L2-->04<!--/L2--><!--L1:03--></span>
         <div class="sec"><h2>分组压力<small>组内指标平均分，1–10</small></h2></div>
         <div id="grp"></div>
       </section>
@@ -405,7 +415,7 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
     add('：'+S.high+' 项在 7 分以上，最紧的是'+top);
     $('asof').textContent=D.asof;
 
-    const R=$('rows');R.replaceChildren();
+    const R=$('rows');if(R){R.replaceChildren();
     D.rows.forEach(r=>{const row=h('div','hrow');row.tabIndex=0;
       row.append(h('span','hname',r.name));
       const sc=h('span','hsc');const b=h('b','num',String(r.score));b.style.color=col(r.score);sc.append(b,document.createTextNode(' '+r.level));
@@ -416,7 +426,7 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
       const on=()=>{tip.textContent=(X[r.id]||'')+' 分数是最新压力值在过去约两年里的分位。';tip.hidden=false;const c=$('heat').getBoundingClientRect(),q=row.getBoundingClientRect();tip.style.left='18px';tip.style.top=(q.bottom-c.top+4)+'px';};
       row.addEventListener('pointerenter',on);row.addEventListener('focus',on);row.addEventListener('pointerleave',()=>{tip.hidden=true;});row.addEventListener('blur',()=>{tip.hidden=true;});
       R.append(row);});
-    $('heat').append(tip);
+    $('heat').append(tip);}
 
     const a=$('avg');a.textContent=S.avg.toFixed(1);a.style.color=col(S.avg);
     const l=$('lvl');l.replaceChildren(h('span','',S.level+'压力'),h('br'),h('small','','两年第 '+S.pct+' 百分位'));l.style.color=col(S.avg);l.querySelector('small').style.cssText='font-size:12px;color:var(--mut);font-weight:400';
@@ -436,7 +446,7 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
 </script>
 <script>/*EDITION*/
 (()=>{const t2=/(?:^|; )afq_tier=2/.test(document.cookie);if(t2)document.documentElement.classList.add('t2');
-const P={"macro": ["AFQ 跨资产看板", "四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据"], "stress": ["AFQ 跨资产压力热力图", "信用、波动、趋势、周期四组 16 项指标在两年里的分位"], "fed": ["美联储观察 · 专业版", "每次讲话的鸽鹰评分与要点、决议与纪要、褐皮书、期货隐含利率曲线"], "labor": ["劳动力市场观察 · 专业版", "12 个分项读数与得分、调查与替代数据、换档条件"]};
+const P={"macro": ["AFQ 跨资产看板", "四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据"], "stress": ["AFQ 跨资产压力热力图", "信用、波动、趋势、周期四组 16 项指标在两年里的分位"], "fed": ["美联储观察 · 专业版", "鸽鹰指数一年走势、每次讲话的评分、本轮会议周期统计、期货隐含利率曲线"]};
 const dd=document.querySelector('.prodd'),b=dd&&dd.querySelector('.pbtn');
 if(b){b.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',()=>dd.classList.remove('open'));}
 const m=document.createElement('div');m.className='pmodal';m.innerHTML='<div class="box" role="dialog" aria-modal="true"><button class="x" aria-label="关闭">×</button><span class="tag">AFQ 投研看板 · 专业版</span><h3></h3><p class="what"></p><p class="why">全景版回答“市场现在什么状态”；专业版回答“该怎么理解、该警惕什么”：大师框架的逐项拆解、风险看板，以及之后陆续加入的栏目。</p><div class="row"><span class="soon">专业版即将开放</span><a href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener" style="font-size:13px;color:var(--mut)">往期周报 ↗</a></div></div>';

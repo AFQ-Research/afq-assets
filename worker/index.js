@@ -32,17 +32,17 @@ async function tierOf(key, env) {
   return (await isValid(key, env)) ? 1 : 0;
 }
 
-// /pro/ 下是专业版；/stress/ 只有专业版。非专业版用户：页面转到对应的全景版并弹出说明窗，数据返回 403。
+// /pro/ 下是专业版（暂不公开，只有专业版口令能看）。非专业版用户：页面转到对应的全景版，数据返回 403。
 async function serve(req, url, tier, env, cache) {
   const p = url.pathname, isData = p.endsWith('.json');
-  const proOnly = p.startsWith('/pro/') || /^\/stress(\/|$)/.test(p);
+  const proOnly = p.startsWith('/pro/');
   if (proOnly && tier < 2) {
     if (isData) return new Response('{"error":"pro only"}', { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
     const k = (p.replace(/^\/pro/, '').match(/^\/([a-z]+)/) || [])[1] || 'macro';
-    const back = ['macro', 'fed', 'labor'].includes(k) ? '/' + k + '/' : '/';
-    return new Response(null, { status: 302, headers: { Location: back + '#pro-' + k, 'Cache-Control': 'no-store' } });
+    const back = ['macro', 'fed', 'labor', 'stress'].includes(k) ? '/' + k + '/' : '/';
+    return new Response(null, { status: 302, headers: { Location: back, 'Cache-Control': 'no-store' } });
   }
-  const target = /^\/stress(\/|$)/.test(p) ? '/pro' + p : p;
+  const target = p;
   const res = target === p ? await env.ASSETS.fetch(req) : await env.ASSETS.fetch(new Request(new URL(target + url.search, url.origin).toString(), req));
   const r = withHeaders(res, { 'Cache-Control': cache, 'X-Robots-Tag': 'noindex' });
   if (!isData) r.headers.append('Set-Cookie', `afq_tier=${tier}; Max-Age=${MAX_AGE}; Path=/; Secure; SameSite=Lax`);
@@ -113,7 +113,7 @@ export default {
     }
     if (host === 'afqresearch.com') {
       // 旧链接里的看板路径转到子域名
-      if (/^\/(dashboard|macro|fed|stress|labor|week|pro)(\/|$)/.test(url.pathname)) {
+      if (/^\/(dashboard|macro|fed|stress|labor|week|pro|sectors|reflex|record)(\/|$)/.test(url.pathname)) {
         url.hostname = 'dashboard.afqresearch.com';
         return Response.redirect(url.toString(), 301);
       }

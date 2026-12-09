@@ -315,7 +315,7 @@ html.is-pro .kicker .ed b{color:var(--pro)}
 <body>
 <header class="mast"><div class="wrap">
   <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ RESEARCH</span></a>
-  <nav><a href="/macro/">宏观</a><a href="/fed/">美联储</a><a href="/labor/">劳动力</a><a href="/week/">本周日历</a><div class="prodd on"><button type="button" class="pbtn" aria-expanded="false">专业版<i></i></button><div class="pmenu"><p class="ph">AFQ 投研看板 · 专业版<small>该怎么理解、该警惕什么</small></p><a class="pi" href="/pro/macro/" data-k="macro"><b>AFQ 跨资产看板</b><span>四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据</span></a><a class="pi" href="/pro/stress/" data-k="stress"><b>AFQ 跨资产压力热力图</b><span>信用、波动、趋势、周期四组 16 项指标在两年里的分位</span></a><a class="pi" href="/pro/fed/" data-k="fed"><b>美联储观察 · 专业版</b><span>每次讲话的鸽鹰评分与要点、决议与纪要、褐皮书、期货隐含利率曲线</span></a><a class="pi" href="/pro/labor/" data-k="labor"><b>劳动力市场观察 · 专业版</b><span>12 个分项读数与得分、调查与替代数据、换档条件</span></a><p class="pf">专业版即将开放</p></div></div></nav>
+  <nav><a href="/macro/">宏观</a><a href="/fed/">美联储</a><a href="/labor/">劳动力</a><a href="/stress/">压力</a><a href="/sectors/">行业</a><a href="/reflex/">反身性</a><a href="/week/">日历</a><a href="/record/">记录</a></nav>
   <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>
 </div></header>
 
@@ -395,17 +395,17 @@ html.is-pro .kicker .ed b{color:var(--pro)}
   const bar=(score,tone)=>{const t=h('div','abar');const w=Math.abs(score)/2;const i=h('i');i.style.width=Math.max(w,1)+'%';i.style.left=(score>=0?50:50-w)+'%';i.style.background=col(tone);t.append(i);[35,65].forEach(x=>{const m=h('span','th');m.style.left=x+'%';t.append(m);});t.append(h('span','mid'));t.setAttribute('role','img');t.setAttribute('aria-label','得分 '+sg(score)+'，范围 −100 到 +100');return t;};
 
   const render=D=>{
-    const P=D.panel,neg=P.filter(p=>p.score<=-30).length,pos=P.filter(p=>p.score>=30).length,neu=P.length-neg-pos,nf=D.fed.path[0];
+    const P=D.panel,neg=P.filter(p=>p.score<=-30).length,pos=P.filter(p=>p.score>=30).length,neu=P.length-neg-pos;
     const H=$('headline');H.replaceChildren();
     const add=(t,c)=>H.append(c?h('span',c,t):document.createTextNode(t));
-    add('四类资产 ');add(neg+' 类偏空或风险偏高','r');add('、'+neu+' 类中性'+(pos?'、'+pos+' 类偏多':'')+'，周期钟摆 ');add(D.cycle.reading+'/10 '+D.cycle.posture,'a');if(LITE){add('，'+(+nf[0].slice(5,7))+' 月议息加息概率 ');add(nf[1]+'%','c');}else if(D.quad){add('，宏观象限 ');add(D.quad.quadrant,'c');}
-    $('asof').textContent=D.asof;
+    add('四类资产 ');add(neg+' 类偏空或风险偏高','r');add('、'+neu+' 类中性'+(pos?'、'+pos+' 类偏多':'')+'，周期钟摆 ');add(D.cycle.reading+'/10 '+D.cycle.posture,'a');if(D.quad){add('，宏观象限 ');add(D.quad.quadrant,'c');}
+    $('asof').textContent=LITE&&D.wasof?D.wasof:D.asof;if(LITE&&D.wasof){const S=document.querySelector('.stamp');S.firstChild.textContent='Week ending';S.lastChild.textContent='US close · 每周得分';}
 
     const K=$('kpis');K.replaceChildren();
     P.forEach(p=>{const k=h('div','kpi');k.append(h('span','lbl',(EN[p.key]||p.key)+' · '+p.name));k.append(h('span','v '+cls(p.tone),sg(p.score)));
       const st=h('span','st '+cls(p.tone),p.stance);k.append(st);if(p.text)k.append(h('p','kt',p.text));
       const v0=p.hist&&p.hist.length?p.hist[0][1]:null,dd=v0==null?null:p.score-v0;
-      const d=h('p','d');d.append(document.createTextNode((p.hist?p.hist.length-1:0)+'D '));const c=h('span',dd>0?'bull':dd<0?'bear':'flat',dd==null?'—':dd===0?'— 0':(dd>0?'▲ ':'▼ ')+Math.abs(dd));d.append(c);k.append(d);K.append(k);});
+      const d=h('p','d');d.append(document.createTextNode((p.hist?p.hist.length-1:0)+(LITE?'W ':'D ')));const c=h('span',dd>0?'bull':dd<0?'bear':'flat',dd==null?'—':dd===0?'— 0':(dd>0?'▲ ':'▼ ')+Math.abs(dd));d.append(c);k.append(d);K.append(k);});
     const R=$('rows');R.replaceChildren();
     P.forEach(p=>{
       const r=h('div','arow');
@@ -428,6 +428,7 @@ html.is-pro .kicker .ed b{color:var(--pro)}
       Q.cells.forEach(c=>{const e=h('div','qc'+(c[0]===Q.code?' on':''));e.title=c[1]+'，顺风：'+c[2];e.append(h('b','',c[1]),document.createTextNode('顺风：'+c[2]));G.append(e);});
       $('qsig').textContent=Q.month+' · 增长 '+Q.g_up+'/3 上行，通胀 '+Q.i_up+'/3 上行';
       $('qnote').textContent=Q.note;}
+    if(D.fed&&D.fed.path&&$('fed-chart')&&document.getElementById('fed-chart')){
     $('fd-range').textContent=D.fed.range;$('fd-read').textContent=D.fed.read||'';$('fd-stance').textContent=D.fed.stance;
     const last=D.fed.path[D.fed.path.length-1];$('fd-cum').textContent='+'+Math.round(last[2])+'bp';
     const F=$('fed-chart');F.replaceChildren();
@@ -443,6 +444,7 @@ html.is-pro .kicker .ed b{color:var(--pro)}
       b.addEventListener('pointerenter',()=>{tip.textContent=r[0]+'：加息概率 '+r[1]+'%，较现在累计 +'+Math.round(r[2])+'bp';tip.hidden=false;tip.style.left=Math.max(0,Math.min(F.clientWidth-tip.offsetWidth,(x0/FW)*F.clientWidth-20))+'px';tip.style.top='-8px';});
       b.addEventListener('pointerleave',()=>{tip.hidden=true;});
     });
+    }
     const MR=$('mrows');MR.replaceChildren();(D.more||[]).forEach(x=>{const a=h('a','mrow');a.href=x.href;a.append(h('span','ml',x.label));const b=h('b','',x.value);b.className=tone(x.color);a.append(b,h('span','ms',x.sub||''),h('span','mg','查看 ›'));MR.append(a);});
     const N=$('next');N.replaceChildren(h('li','hd','接下来的看点'));
     D.next.forEach(x=>{const li=h('li');li.append(h('b','num',x[0]),h('span','',x[1]));N.append(li);});
@@ -458,7 +460,7 @@ html.is-pro .kicker .ed b{color:var(--pro)}
 </script>
 <script>/*EDITION*/
 (()=>{const t2=/(?:^|; )afq_tier=2/.test(document.cookie);if(t2)document.documentElement.classList.add('t2');
-const P={"macro": ["AFQ 跨资产看板", "四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据"], "stress": ["AFQ 跨资产压力热力图", "信用、波动、趋势、周期四组 16 项指标在两年里的分位"], "fed": ["美联储观察 · 专业版", "每次讲话的鸽鹰评分与要点、决议与纪要、褐皮书、期货隐含利率曲线"], "labor": ["劳动力市场观察 · 专业版", "12 个分项读数与得分、调查与替代数据、换档条件"]};
+const P={"macro": ["AFQ 跨资产看板", "四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据"], "stress": ["AFQ 跨资产压力热力图", "信用、波动、趋势、周期四组 16 项指标在两年里的分位"], "fed": ["美联储观察 · 专业版", "鸽鹰指数一年走势、每次讲话的评分、本轮会议周期统计、期货隐含利率曲线"]};
 const dd=document.querySelector('.prodd'),b=dd&&dd.querySelector('.pbtn');
 if(b){b.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',()=>dd.classList.remove('open'));}
 const m=document.createElement('div');m.className='pmodal';m.innerHTML='<div class="box" role="dialog" aria-modal="true"><button class="x" aria-label="关闭">×</button><span class="tag">AFQ 投研看板 · 专业版</span><h3></h3><p class="what"></p><p class="why">全景版回答“市场现在什么状态”；专业版回答“该怎么理解、该警惕什么”：大师框架的逐项拆解、风险看板，以及之后陆续加入的栏目。</p><div class="row"><span class="soon">专业版即将开放</span><a href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener" style="font-size:13px;color:var(--mut)">往期周报 ↗</a></div></div>';

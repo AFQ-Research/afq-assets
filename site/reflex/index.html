@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="g1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AFQ 反身性矩阵 · 谷哥看美股</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500&family=Bodoni+Moda:ital,wght@1,900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/g1.css">
+<style>
+/* 矩阵 */
+.mx{margin-top:14px}
+.mtab{width:100%;border-collapse:collapse;table-layout:fixed}
+.mtab th{font:400 10.5px/1.45 var(--f-mono);letter-spacing:.5px;color:var(--ink-2);text-align:left;vertical-align:bottom;padding:0 6px 8px;border-bottom:1px solid var(--gold-line);cursor:help}
+.mtab th b{display:block;font:900 15px/1 var(--f-num);color:var(--gold);margin-bottom:4px}
+.mtab th.tn{width:150px;cursor:default}.mtab th.tw{width:84px;text-align:right;cursor:default}
+.mtab td{padding:0;border-bottom:1px solid var(--grid);height:62px;vertical-align:middle}
+.mtab td.tn{padding-right:10px}
+.mtab td.tn b{display:block;font:700 15px/1.3 var(--f-title);color:var(--ink)}
+.mtab td.tn span{font:400 10.5px/1.5 var(--f-mono);color:var(--ink-3);letter-spacing:.5px}
+.mtab td.tw{text-align:right}
+.cell{position:relative;height:46px;margin:0 2px;display:flex;flex-direction:column;justify-content:center;padding:0 7px;font:400 10.5px/1.35 var(--f-mono);color:var(--ink-3)}
+.cell.past{background:rgba(201,169,106,.07);color:var(--ink-2)}
+.cell.past::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(201,169,106,.35)}
+.cell.now{background:rgba(201,169,106,.16);outline:1px solid var(--gold);outline-offset:-1px;color:var(--ink)}
+.cell.now em{font-style:normal;font:600 10px/1 var(--f-mono);letter-spacing:2px;color:var(--gold);margin-bottom:3px}
+.cell.fut{color:transparent}
+.cell.fut::after{content:"";position:absolute;left:7px;right:7px;top:50%;border-top:1px dashed var(--grid)}
+.win{font:400 11px/1.6 var(--f-mono)}
+.w-open{color:var(--bull)}.w-tight{color:var(--gold)}.w-shut{color:var(--bear)}
+/* 主题判断 */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-top:1px solid var(--gold-line)}
+.card{padding:12px 22px 6px;border-left:1px solid var(--gold-faint)}
+.card:first-child{border-left:0;padding-left:0}.card:last-child{padding-right:0}
+.card h3{font:700 15px/1.4 var(--f-title);color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card .stg{display:flex;align-items:baseline;gap:10px;margin:4px 0 6px}
+.card .stg b{font:900 40px/1 var(--f-num);color:var(--gold)}
+.card .stg span{font:700 14px/1.4 var(--f-title);color:var(--ink)}
+.card .stg small{display:block;font:400 10.5px/1.5 var(--f-mono);color:var(--ink-2)}
+.card p{font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.log{margin-top:4px;font-size:12px;color:var(--ink-2)}
+@media(max-width:1100px){.cards{grid-template-columns:1fr 1fr}.card:nth-child(3){border-left:0;padding-left:0}.card:nth-child(n+3){border-top:1px solid var(--gold-faint);padding-top:14px}}
+@media(max-width:900px){.mx{overflow-x:auto}.mtab{min-width:860px}}
+@media(max-width:680px){.cards{grid-template-columns:1fr}.card{border-left:0!important;padding:12px 0!important;border-top:1px solid var(--gold-faint)}.card:first-child{border-top:0}}
+/*EDITION*/
+html{--pro:#e8b45a}
+.mast .wrap{position:relative}
+.mast nav{align-items:center}
+.prodd{position:relative}
+.pbtn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid rgba(232,180,90,.55);border-radius:999px;color:var(--pro);font:inherit;font-size:13px;padding:1px 10px;cursor:pointer;line-height:20px}
+.pbtn i{width:0;height:0;border:4px solid transparent;border-top-color:currentColor;margin-top:4px}
+.prodd.on .pbtn,.pbtn:hover{background:rgba(232,180,90,.12)}
+.pmenu{display:none;position:absolute;right:0;top:calc(100% + 10px);width:340px;padding:8px;background:#0e1729;border:1px solid rgba(232,180,90,.35);border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:50}
+.prodd.open .pmenu{display:block}
+@media(hover:hover){.prodd:hover .pmenu{display:block}.prodd:hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}}
+.pmenu .ph{padding:6px 10px 8px;border-bottom:1px solid var(--rule);margin-bottom:4px;font-size:13px;color:var(--pro);font-weight:700}
+.pmenu .ph small{display:block;font-size:11.5px;color:var(--dim);font-weight:400}
+.pmenu .pi{display:block;padding:8px 10px;border-radius:4px;text-decoration:none}
+.pmenu .pi:hover{background:rgba(232,180,90,.08)}
+.pmenu .pi b{display:block;font-size:13.5px;color:var(--ink);font-weight:500}
+.pmenu .pi span{display:block;font-size:12px;color:var(--mut);line-height:1.5}
+.pmenu .pf{padding:8px 10px 4px;border-top:1px solid var(--rule);margin-top:4px;font-size:11.5px;color:var(--dim)}
+html.t2 .pmenu .pf{display:none}
+.kicker .ed{color:var(--mut);margin-right:8px}.kicker .ed b{font-weight:500;color:var(--cyan)}
+html.is-pro .kicker .ed b{color:var(--pro)}
+.pmodal{position:fixed;inset:0;background:rgba(5,9,18,.72);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.pmodal.open{display:flex}
+.pmodal .box{max-width:460px;width:100%;background:#0e1729;border:1px solid rgba(232,180,90,.45);border-radius:8px;padding:24px 24px 20px;position:relative}
+.pmodal .tag{font-size:11.5px;color:var(--pro);border:1px solid rgba(232,180,90,.5);border-radius:999px;padding:1px 9px}
+.pmodal h3{font-size:19px;color:var(--ink);margin:12px 0 4px}
+.pmodal .what{font-size:13.5px;color:var(--ink2);line-height:1.7;margin-bottom:10px}
+.pmodal .why{font-size:13px;color:var(--mut);line-height:1.7;border-top:1px solid var(--rule);padding-top:10px}
+.pmodal .row{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.pmodal .soon{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:rgba(232,180,90,.16);color:var(--pro);font-size:13.5px}
+.pmodal .x{position:absolute;right:12px;top:8px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+@media(max-width:680px){.mast .wrap{flex-wrap:wrap;row-gap:4px}.mast .logo span{display:none}
+ .mast nav{display:flex!important;order:3;width:100%;margin-left:0;gap:16px;font-size:13px;padding:2px 0 8px;overflow-x:auto;scrollbar-width:none}
+ .mast nav::-webkit-scrollbar{display:none}.mast nav>a,.pbtn{white-space:nowrap;flex:none}.pmenu .pi{white-space:normal}
+ .pmenu{position:fixed;left:12px;right:12px;top:92px;width:auto}}
+/*END EDITION*/
+/*EDITION*/
+.pbtn{border-radius:2px!important;border-color:var(--gold-line)!important;font:400 12px/20px var(--f-mono)!important;letter-spacing:2px;padding:2px 10px!important}
+.prodd.on .pbtn,.pbtn:hover{background:var(--gold)!important;color:var(--bg)!important}
+.pmenu{background:var(--bg-raise)!important;border:1px solid var(--gold-line)!important;border-radius:0!important;box-shadow:none!important;text-transform:none;letter-spacing:0}
+.pmenu .ph{font:700 15px/1.5 var(--f-title)!important;border-bottom-color:var(--gold-line)!important}
+.pmenu .ph small{font:400 10px/1.8 var(--f-mono)!important;letter-spacing:2px;color:var(--ink-2)!important}
+.pmenu .pi{border-radius:0!important;border-left:2px solid transparent}
+.pmenu .pi:hover{background:var(--bg-hover)!important;border-left-color:var(--gold)}
+.pmenu .pi b{font:700 14px/1.6 var(--f-title)!important}
+.pmenu .pi span{font:400 12px/1.6 var(--f-body)!important;color:var(--ink-2)!important}
+.pmenu .pf{font:400 10px/1.8 var(--f-mono)!important;letter-spacing:2px;border-top-color:var(--gold-faint)!important}
+.pmodal{background:rgba(10,9,7,.8)!important}
+.pmodal .box{background:var(--bg-raise)!important;border:1px solid var(--gold-line)!important;border-radius:0!important;outline:1px solid var(--gold-faint);outline-offset:-6px;padding:28px 28px 24px!important}
+.pmodal .tag{border-radius:0!important;border:0!important;padding:0!important;font:400 11px/1 var(--f-mono)!important;letter-spacing:2px}
+.pmodal h3{font:900 22px/1.4 var(--f-title)!important}
+.pmodal .why{border-top-color:var(--gold-faint)!important}
+.pmodal .soon{border-radius:2px!important;background:transparent!important;border:1px solid var(--gold);font:400 11px/1 var(--f-mono)!important;letter-spacing:2px;height:32px!important}
+/*END EDITION*/
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ RESEARCH</span></a>
+  <nav><a href="/macro/">宏观</a><a href="/fed/">美联储</a><a href="/labor/">劳动力</a><a href="/stress/">压力</a><a href="/sectors/">行业</a><a class="on" href="/reflex/">反身性</a><a href="/week/">日历</a><a href="/record/">记录</a></nav>
+  <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>
+</div></header>
+<main class="wrap">
+  <section class="lead">
+    <p class="kicker"><span class="ed">AFQ 投研看板 · <b>全景版</b></span>AFQ Research · Reflexivity Matrix</p>
+    <h1>AFQ <em>反身性矩阵</em></h1>
+    <p class="thesis" id="headline">—</p>
+    <p class="deck">按 Soros 的繁荣—崩溃八阶段，判断几条市场叙事各自走到了哪一步：价格和基本面互相推高，还是已经互相拖累。每周日更新；阶段是框架判断，不是投资建议。</p>
+    <div class="stamp">As of<b id="asof">—</b>每周日更新</div>
+  </section>
+
+  <section class="mx" aria-label="反身性矩阵">
+    <span class="idx">01</span>
+    <div class="sec"><h2>矩阵总览<small>行是主题，列是八个阶段；金框为当前阶段，格内是走过该阶段的时间。悬停阶段名看定义</small></h2></div>
+    <table class="mtab" id="mtab"></table>
+  </section>
+
+  <section class="cards" id="cards" aria-label="各主题当前判断"></section>
+  <p class="log" id="log"></p>
+
+  <div class="subs"><div><b>每周六晚（美东），一期周报讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>
+
+  <details>
+    <summary>METHOD · 方法说明与声明</summary>
+    <p>八个阶段：① 趋势尚未被识别；② 自我强化开始；③ 成功通过考验；④ 信念增强，认知与现实的差距拉大；⑤ 关键时刻，缺陷被看见；⑥ 黄昏期；⑦ 交叉点之后，反向自我强化；⑧ 崩溃与危机。主题按融资方式分三类：资本开支型（靠自有现金流和发债投入）、股权续命型（靠增发和可转债维持）、私募估值型（靠一级市场估值轮次）。融资窗口：能正常融资为“敞开”，能融但代价明显上升为“收窄”，交易被取消或无人承接为“关闭”。</p>
+    <p>阶段由 AFQ Research 根据公开的融资、财报、监管文件和价格表现每周判断，属于框架观察；框架借鉴了 George Soros 在《金融炼金术》中提出的反身性与繁荣—崩溃序列，具体划分与判断由 AFQ Research 独立完成，与其本人及其机构无关。本页不构成投资建议。</p>
+  </details>
+
+  <footer><div class="wm"><b>谷哥看美股</b><span>AFQ RESEARCH</span></div><span class="fr">框架观察，不是投资建议 · afqresearch.com</span></footer>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  const WC={'敞开':'w-open','收窄':'w-tight','关闭':'w-shut'};
+  const CN='①②③④⑤⑥⑦⑧';
+  const render=D=>{
+    $('asof').textContent=D.asof;
+    const by={};D.themes.forEach(t=>{(by[t.stage]=by[t.stage]||[]).push(t);});
+    const Hd=$('headline');Hd.replaceChildren();
+    const ks=Object.keys(by).map(Number).sort((a,b)=>b-a);
+    ks.forEach((k,i)=>{const ts=by[k];const nm=D.stages[k-1].name.replace('交叉点之后：','').replace('：缺陷被看见','');
+      if(i)Hd.append(document.createTextNode('；'));
+      Hd.append(document.createTextNode(ts.map(t=>t.name).join('、')+' 处在'));
+      Hd.append(h('span',k>=7?'r':k>=5?'a':'g','第 '+k+' 阶段（'+nm+'）'));});
+    const tight=D.themes.filter(t=>t.window!=='敞开').length;
+    Hd.append(document.createTextNode('。融资窗口 '+tight+' 个收窄或关闭。'));
+
+    const T=$('mtab');T.replaceChildren();
+    const hr=h('tr');hr.append(h('th','tn','主题'));
+    D.stages.forEach(s=>{const th=h('th');th.title=s.n+'. '+s.name+'：'+s.soros;th.append(h('b','',CN[s.n-1]),document.createTextNode(s.name.replace('交叉点之后：','').replace('，认知与现实的差距拉大','').replace('：缺陷被看见','')));hr.append(th);});
+    hr.append(h('th','tw','融资窗口'));T.append(hr);
+    D.themes.forEach(t=>{const tr=h('tr');const n=h('td','tn');n.append(h('b','',t.name),h('span','',t.type));tr.append(n);
+      D.stages.forEach(s=>{const td=h('td');const w=(s.when[t.key]||'').trim();
+        const st=s.n<t.stage?'past':s.n===t.stage?'now':'fut';
+        const c=h('div','cell '+st);
+        if(st==='now'){c.append(h('em','','当前'),document.createTextNode(t.since?t.since+' 起':w));}
+        else if(st==='past'){c.textContent=w&&w!=='尚未出现'?w:'已走过';}
+        c.title=t.name+' · '+s.n+'. '+s.name+(w&&st!=='fut'?'：'+w:'');
+        td.append(c);tr.append(td);});
+      const wd=h('td','tw');wd.append(h('span','win '+(WC[t.window]||''),t.window));tr.append(wd);T.append(tr);});
+
+    const C=$('cards');C.replaceChildren();
+    D.themes.forEach(t=>{const c=h('article','card');const h3=h('h3');h3.append(document.createTextNode(t.name),h('span','st '+(WC[t.window]||''),'融资窗口 '+t.window));c.append(h3);
+      const sg=h('div','stg');const nm=h('span','',t.stage_name);nm.append(h('small','',(t.since?t.since+' 起 · ':'')+t.type));sg.append(h('b','',String(t.stage)),nm);c.append(sg,h('p','',t.headline));C.append(c);});
+
+    const L=$('log');L.replaceChildren();
+    if(D.log&&D.log.length){L.append(document.createTextNode('阶段变化记录：'));D.log.slice().reverse().slice(0,6).forEach((x,i)=>{if(i)L.append(document.createTextNode('；'));L.append(document.createTextNode(x.date+' '+x.name+' 第 '+x.frm+' → '+x.to+' 阶段'));});}
+  };
+  if(window.AFQ_DATA)render(window.AFQ_DATA);
+  else fetch('data/latest.json',{cache:'no-cache'}).then(r=>r.json()).then(render).catch(()=>{$('headline').textContent='数据暂时无法读取，请稍后刷新。';});
+})();
+</script>
+</body>
+</html>

@@ -289,7 +289,7 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
 <body>
 <header class="mast"><div class="wrap">
   <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ RESEARCH</span></a>
-  <nav><a href="/macro/">宏观</a><a href="/fed/">美联储</a><a class="on" href="/labor/">劳动力</a><a href="/week/">本周日历</a><div class="prodd"><button type="button" class="pbtn" aria-expanded="false">专业版<i></i></button><div class="pmenu"><p class="ph">AFQ 投研看板 · 专业版<small>该怎么理解、该警惕什么</small></p><a class="pi" href="/pro/macro/" data-k="macro"><b>AFQ 跨资产看板</b><span>四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据</span></a><a class="pi" href="/pro/stress/" data-k="stress"><b>AFQ 跨资产压力热力图</b><span>信用、波动、趋势、周期四组 16 项指标在两年里的分位</span></a><a class="pi" href="/pro/fed/" data-k="fed"><b>美联储观察 · 专业版</b><span>每次讲话的鸽鹰评分与要点、决议与纪要、褐皮书、期货隐含利率曲线</span></a><a class="pi" href="/pro/labor/" data-k="labor"><b>劳动力市场观察 · 专业版</b><span>12 个分项读数与得分、调查与替代数据、换档条件</span></a><p class="pf">专业版即将开放</p></div></div></nav>
+  <nav><a href="/macro/">宏观</a><a href="/fed/">美联储</a><a class="on" href="/labor/">劳动力</a><a href="/stress/">压力</a><a href="/sectors/">行业</a><a href="/reflex/">反身性</a><a href="/week/">日历</a><a href="/record/">记录</a></nav>
   <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>
 </div></header>
 
@@ -322,10 +322,10 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
         <div class="sec"><h2>关键读数</h2></div>
         <div class="tiles" id="tiles"></div>
       </section>
-      <section class="card c3" id="ahead"><span class="idx">03</span>
-        <div class="sec"><h2>下次非农与看点</h2></div>
-        <div class="cons" id="cons"></div>
-        <ul class="nextl" id="next"></ul>
+
+      <section class="card c3" id="surveys"><span class="idx">03</span>
+        <div class="sec"><h2>调查与替代数据<small>最新一期 vs 前值</small></h2></div>
+        <ul class="alt" id="alt"></ul>
       </section>
     </div>
 
@@ -336,15 +336,25 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
       <div class="urc" id="urc"></div>
       <p class="sl">Sahm 实时值</p>
       <div class="sahm" id="sahm"></div>
+
+      <div class="cons" id="cons"></div>
+      <ul class="nextl" id="next"></ul>
+
     </section>
   </div>
+
+
+  <section class="card c5 turns" id="turns"><span class="idx">05</span>
+    <div class="sec"><h2>换档条件<small>出现什么，分项会明显转冷或转热</small></h2></div>
+    <div class="tgrid" id="tgrid"></div>
+  </section>
 
 
   <div class="subs"><div><b>每周六晚（美东），一期周报讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>
 
   <details>
     <summary>方法说明与声明</summary>
-    <p>AFQ 劳动力冷热指数由 12 个公开指标合成，分四组：就业增长（非农三个月均值、Sahm 实时值、25–54 岁就业率）、申领与招聘（首次申领 4 周均值、持续申领、Indeed 招聘岗位同比）、供需与流动（职位空缺/失业人数、主动离职率、招聘率）、工资（亚特兰大联储工资追踪、平均时薪同比、雇佣成本指数同比）。</p>
+    <p>AFQ 劳动力冷热指数由 11 个政府公开指标合成，分四组：就业增长（非农三个月均值、Sahm 实时值、25–54 岁就业率）、申领（首次申领 4 周均值、持续申领）、供需与流动（职位空缺/失业人数、主动离职率、招聘率）、工资（亚特兰大联储工资追踪、平均时薪同比、雇佣成本指数同比）。</p>
     <p>每个指标按三个锚点线性映射：冷锚点 = −100，温和锚点 = 0，热锚点 = +100，超出截断。锚点参考 2017–2019 年的温和状态、2022 年的过热和历次降温阶段设定，是框架判断，不是统计估计。分组取平均，指数取四组平均；≥ +50 过热，+20 到 +50 偏热，−20 到 +20 温和，−50 到 −20 偏冷，≤ −50 过冷。</p>
     <p>本周读数用每项最新可得的数值：申领每周更新，非农和失业率每月更新，职位空缺等数据滞后一个月，雇佣成本指数按季度更新。历史折线用月度数据（申领取当月平均）。2025 年 10 月因政府停摆缺少当月数据。Sahm 实时值 = 失业率三个月均值减去过去 12 个月内三个月均值的最低点，达到 0.50 历史上对应衰退开始。</p>
     <p>本页由 AFQ Research 独立整理计算，内容是框架观察，不构成投资建议。</p>
@@ -510,18 +520,5 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
   let tm;window.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>data&&render(data),150);});
 }
 </script>
-<script>/*EDITION*/
-(()=>{const t2=/(?:^|; )afq_tier=2/.test(document.cookie);if(t2)document.documentElement.classList.add('t2');
-const P={"macro": ["AFQ 跨资产看板", "四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据"], "stress": ["AFQ 跨资产压力热力图", "信用、波动、趋势、周期四组 16 项指标在两年里的分位"], "fed": ["美联储观察 · 专业版", "每次讲话的鸽鹰评分与要点、决议与纪要、褐皮书、期货隐含利率曲线"], "labor": ["劳动力市场观察 · 专业版", "12 个分项读数与得分、调查与替代数据、换档条件"]};
-const dd=document.querySelector('.prodd'),b=dd&&dd.querySelector('.pbtn');
-if(b){b.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',()=>dd.classList.remove('open'));}
-const m=document.createElement('div');m.className='pmodal';m.innerHTML='<div class="box" role="dialog" aria-modal="true"><button class="x" aria-label="关闭">×</button><span class="tag">AFQ 投研看板 · 专业版</span><h3></h3><p class="what"></p><p class="why">全景版回答“市场现在什么状态”；专业版回答“该怎么理解、该警惕什么”：大师框架的逐项拆解、风险看板，以及之后陆续加入的栏目。</p><div class="row"><span class="soon">专业版即将开放</span><a href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener" style="font-size:13px;color:var(--mut)">往期周报 ↗</a></div></div>';
-document.body.appendChild(m);
-const open=k=>{const x=P[k]||P.macro;m.querySelector('h3').textContent=x[0];m.querySelector('.what').textContent=x[1];m.classList.add('open');};
-m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('x'))m.classList.remove('open')});
-addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('open')});
-document.querySelectorAll('a[href^="/pro/"]').forEach(a=>a.addEventListener('click',e=>{if(t2)return;e.preventDefault();if(dd)dd.classList.remove('open');open(a.dataset.k||a.getAttribute('href').split('/')[2]);}));
-const h=location.hash.match(/^#pro-(\w+)/);if(h&&!t2)open(h[1]);})();
-/*END EDITION*/</script>
 </body>
 </html>

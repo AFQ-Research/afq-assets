@@ -311,7 +311,7 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
 <body>
 <header class="mast"><div class="wrap">
   <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ RESEARCH</span></a>
-  <nav><a href="/macro/">宏观</a><a class="on" href="/fed/">美联储</a><a href="/labor/">劳动力</a><a href="/week/">本周日历</a><div class="prodd"><button type="button" class="pbtn" aria-expanded="false">专业版<i></i></button><div class="pmenu"><p class="ph">AFQ 投研看板 · 专业版<small>该怎么理解、该警惕什么</small></p><a class="pi" href="/pro/macro/" data-k="macro"><b>AFQ 跨资产看板</b><span>四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据</span></a><a class="pi" href="/pro/stress/" data-k="stress"><b>AFQ 跨资产压力热力图</b><span>信用、波动、趋势、周期四组 16 项指标在两年里的分位</span></a><a class="pi" href="/pro/fed/" data-k="fed"><b>美联储观察 · 专业版</b><span>每次讲话的鸽鹰评分与要点、决议与纪要、褐皮书、期货隐含利率曲线</span></a><a class="pi" href="/pro/labor/" data-k="labor"><b>劳动力市场观察 · 专业版</b><span>12 个分项读数与得分、调查与替代数据、换档条件</span></a><p class="pf">专业版即将开放</p></div></div></nav>
+  <nav><a href="/macro/">宏观</a><a class="on" href="/fed/">美联储</a><a href="/labor/">劳动力</a><a href="/stress/">压力</a><a href="/sectors/">行业</a><a href="/reflex/">反身性</a><a href="/week/">日历</a><a href="/record/">记录</a></nav>
   <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>
 </div></header>
 
@@ -326,7 +326,7 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
   <div class="cols">
     <section class="card c1" id="index"><span class="idx">01</span>
       <div class="sec"><h2>AFQ 鸽鹰指数<small>0 最鸽 · 50 中性 · 100 最鹰</small></h2>
-        <div class="rng" id="rng"><button data-d="92">3M</button><button data-d="183">6M</button><button data-d="400" aria-pressed="true">1Y</button></div></div>
+</div>
       <div class="ihead">
         <div class="gauge" id="gauge"></div>
         <div>
@@ -335,16 +335,14 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
           <p class="iread" id="iread"></p>
         </div>
       </div>
-      <div class="hchart" id="hchart"></div>
-      <p class="cyc" id="cyc"></p>
-      <p class="foot-note">折线为鸽鹰指数，阴影为参与者当前评分的 20%–80% 区间；竖线为议息会议及其决定。</p>
+      <ul class="nextl" id="next"></ul>
+      <p class="foot-note">指数由 FOMC 参与者近 120 天每次谈利率的公开讲话打分合成：0 最鸽，100 最鹰，票委权重 1，非票委 0.6。</p>
     </section>
 
     <section class="card c2" id="rates"><span class="idx">02</span>
       <div class="sec"><h2>市场定价的利率路径<small id="mkt-asof"></small></h2></div>
       <div class="kv3" id="kv"></div>
       <ul class="path" id="path"></ul>
-      <ul class="nextl" id="next"></ul>
     </section>
 
     <section class="card c4" id="officials"><span class="idx">03</span>
@@ -352,6 +350,21 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
       <div class="tally" id="tally"></div>
       <ul class="ppl" id="ppl"></ul>
       <p class="foot-note">票 = 2026 年有投票权。超过 120 天没有新表态的读数变灰，不计入指数。</p>
+    </section>
+  </div>
+
+  <div class="cols3">
+    <section class="card c2" id="speeches"><span class="idx">04</span>
+      <div class="sec"><h2>最近的讲话<small>要点与原文</small></h2></div>
+      <ul class="feed" id="feed"></ul>
+    </section>
+    <section class="card c3" id="meetings"><span class="idx">05</span>
+      <div class="sec"><h2>最近两次决议</h2></div>
+      <div id="meet"></div>
+    </section>
+    <section class="card c5" id="beige"><span class="idx">06</span>
+      <div class="sec"><h2>褐皮书要点<small id="bdate"></small></h2></div>
+      <ul class="bb" id="bb"></ul>
     </section>
   </div>
 
@@ -402,7 +415,7 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
   const hchart=(el,D)=>{
     el.replaceChildren();
     const W=Math.max(el.clientWidth,300),H=Math.max(el.clientHeight,220),nar=W<560,m={t:24,r:12,b:20,l:28};
-    const hs=D.hist,last=P(hs[hs.length-1][0]);
+    if(!D.hist||!el.isConnected)return;const hs=D.hist,last=P(hs[hs.length-1][0]);
     const nm=D.policy.next_meeting,tn=P(nm);
     const t1=Math.max(last,tn<=last+20*DAY?tn+3*DAY:last)+2*DAY,t0=Math.max(P(hs[0][0]),last-RANGE*DAY);
     const X=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r),Y=v=>m.t+(100-v)/100*(H-m.t-m.b);
@@ -471,7 +484,7 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
     if(I.chg30!=null)ch('较 30 天前',sg(I.chg30));ch('评分区间',I.lo.toFixed(0)+'–'+I.hi.toFixed(0));ch('计入',I.n+' 人');
     $('iread').textContent=D.read||'';
 
-    const cy=D.cycles,c=cy[cy.length-1],pc=cy[cy.length-2];const Y=$('cyc');Y.replaceChildren();
+    const cy=D.cycles||[],c=cy[cy.length-1],pc=cy[cy.length-2];const Y=$('cyc');Y.replaceChildren();
     if(c){Y.append(document.createTextNode('本轮会议周期（'+md(c.start)+' 起）：'),h('b','num',c.people+''),document.createTextNode(' 位官员 '),h('b','num',c.n+''),document.createTextNode(' 次讲话，其中 '),h('b','num',c.pol+''),document.createTextNode(' 次谈利率，平均 '));
       const a=h('b','num',c.avg==null?'—':c.avg.toFixed(1)+' '+stance(c.avg));a.style.color=col(c.avg);Y.append(a);
       if(pc&&pc.avg!=null)Y.append(document.createTextNode('；上一轮平均 '+pc.avg.toFixed(1)+'。'));}
@@ -499,7 +512,7 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
 
     const F=$('feed');F.replaceChildren();
     D.speech.slice().reverse().slice(0,6).forEach(r=>{const li=h('li');const v=r[4];
-      const c=h('span','chip'+(v==null?' na':''),v==null?'无表态':String(v));if(v!=null)c.style.background=col(v);
+      const c=h('span','chip'+(v==null?' na':''),v==null?'无表态':String(v));if(v!=null)c.style.background=col(v);if(D.noscore)c.hidden=true;
       const w=h('span','who',short(r[1]));w.append(h('small','',md(r[0])+' · '+r[2]+(r[3]?' · 票委':'')+' · '+r[5]));
       const p=h('p','',r[6]);if(r[7]){const a=h('a','','来源 ↗');a.href=r[7];a.target='_blank';a.rel='noopener';p.append(a);}
       li.append(c,w,p);F.append(li);});
@@ -524,18 +537,5 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
   let tm;window.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>data&&render(data),150);});
 }
 </script>
-<script>/*EDITION*/
-(()=>{const t2=/(?:^|; )afq_tier=2/.test(document.cookie);if(t2)document.documentElement.classList.add('t2');
-const P={"macro": ["AFQ 跨资产看板", "四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据"], "stress": ["AFQ 跨资产压力热力图", "信用、波动、趋势、周期四组 16 项指标在两年里的分位"], "fed": ["美联储观察 · 专业版", "每次讲话的鸽鹰评分与要点、决议与纪要、褐皮书、期货隐含利率曲线"], "labor": ["劳动力市场观察 · 专业版", "12 个分项读数与得分、调查与替代数据、换档条件"]};
-const dd=document.querySelector('.prodd'),b=dd&&dd.querySelector('.pbtn');
-if(b){b.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',()=>dd.classList.remove('open'));}
-const m=document.createElement('div');m.className='pmodal';m.innerHTML='<div class="box" role="dialog" aria-modal="true"><button class="x" aria-label="关闭">×</button><span class="tag">AFQ 投研看板 · 专业版</span><h3></h3><p class="what"></p><p class="why">全景版回答“市场现在什么状态”；专业版回答“该怎么理解、该警惕什么”：大师框架的逐项拆解、风险看板，以及之后陆续加入的栏目。</p><div class="row"><span class="soon">专业版即将开放</span><a href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener" style="font-size:13px;color:var(--mut)">往期周报 ↗</a></div></div>';
-document.body.appendChild(m);
-const open=k=>{const x=P[k]||P.macro;m.querySelector('h3').textContent=x[0];m.querySelector('.what').textContent=x[1];m.classList.add('open');};
-m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('x'))m.classList.remove('open')});
-addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('open')});
-document.querySelectorAll('a[href^="/pro/"]').forEach(a=>a.addEventListener('click',e=>{if(t2)return;e.preventDefault();if(dd)dd.classList.remove('open');open(a.dataset.k||a.getAttribute('href').split('/')[2]);}));
-const h=location.hash.match(/^#pro-(\w+)/);if(h&&!t2)open(h[1]);})();
-/*END EDITION*/</script>
 </body>
 </html>

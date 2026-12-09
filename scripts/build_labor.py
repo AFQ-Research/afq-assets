@@ -3,9 +3,9 @@
 Usage: python3 scripts/build_labor.py <input_dir>
 <input_dir> holds
   lab_m.json lab_w.json lab_q.json lab_alt.json  (same layout as the private 劳动力市场 datasets: {"rows": [...]})
-  wm.csv   FRED ICSA, CCSA, IHLIDXUS monthly averages, rows "YYYY-MM-01,icsa,ccsa,indeed" (no header), for history
+  wm.csv   FRED ICSA, CCSA (IHLIDXUS column, if present, is ignored) monthly averages, rows "YYYY-MM-01,icsa,ccsa[,indeed]" (no header), for history
   text.json (optional) {"read": "...", "headline": "..."}  public wording for this run; missing keys keep the old value
-AFQ 劳动力冷热指数: 12 components, each mapped piecewise-linearly from (cold, neutral, hot) anchors
+AFQ 劳动力冷热指数: 11 components (government data only), each mapped piecewise-linearly from (cold, neutral, hot) anchors
 to -100 / 0 / +100 and clamped; 4 pillars = mean of their components; index = mean of pillars.
 Only derived readings are published."""
 import csv, datetime as dt, json, os, sys
@@ -23,9 +23,9 @@ PILLARS = [
     ("jobs", "就业增长", [("nfp_3m", "非农三个月均值", "千人", (-25, 75, 250), 0),
                           ("sahm", "Sahm 实时值", "", (0.5, 0.2, -0.2), 2),
                           ("epop", "25–54 岁就业率", "%", (79.5, 80.3, 81.0), 1)]),
-    ("front", "申领与招聘", [("icsa_4w", "首次申领 4 周均值", "千人", (300, 230, 190), 0),
-                            ("ccsa", "持续申领", "万人", (230, 185, 150), 0),
-                            ("indeed_yoy", "Indeed 招聘岗位同比", "%", (-15, 0, 15), 1)]),
+    ("front", "申领", [("icsa_4w", "首次申领 4 周均值", "千人", (300, 230, 190), 0),
+                            ("ccsa", "持续申领", "万人", (230, 185, 150), 0)]),
+    # 2026-12-09：去掉 Indeed 招聘岗位同比（第三方版权数据，公开使用需 Indeed 预先批准），指数改由 11 个政府公开指标合成
     ("flow", "供需与流动", [("vu", "空缺 / 失业", "倍", (0.7, 1.0, 1.6), 2),
                            ("quits", "主动离职率", "%", (1.7, 2.2, 2.8), 1),
                            ("hires", "招聘率", "%", (3.0, 3.6, 4.3), 1)]),
@@ -67,7 +67,6 @@ for i, r in enumerate(M):
     if w:
         v["icsa_4w"] = f(w[1]) / 1000 if f(w[1]) else None
         v["ccsa"] = f(w[2]) / 1e4 if f(w[2]) else None
-        v["indeed_yoy"] = round((f(w[3]) / f(wy[3]) - 1) * 100, 2) if wy and f(w[3]) and f(wy[3]) else None
     for k, x in list(v.items()):
         if x is None and k in carry: v[k] = carry[k]
         elif x is not None: carry[k] = x
@@ -86,7 +85,6 @@ for k in ("nfp_3m", "sahm", "epop", "vu", "quits", "hires", "atl_wage", "ahe_yoy
     cur[k], per[k] = last(M, k, "month")
 cur["icsa_4w"], per["icsa_4w"] = last(W, "icsa_4w", "week"); cur["icsa_4w"] /= 1000
 cur["ccsa"], per["ccsa"] = last(W, "ccsa", "week"); cur["ccsa"] /= 1e4
-cur["indeed_yoy"], per["indeed_yoy"] = last(W, "indeed_yoy", "week")
 cur["eci_yoy"], per["eci_yoy"] = Q[-1]["eci_yoy"], Q[-1]["quarter"]
 idx, ps = combine(cur)
 name, tone = band(idx)
@@ -129,7 +127,7 @@ cons = A.get("nfp_cons")
 nextnfp = dict(label=cons["label"], value=cons["value"], unit=cons["unit"], note=T.get("cons_note") or old.get("next_nfp", {}).get("note", "")) if cons else None
 
 TURN = {"jobs": ("非农三个月均值跌破 2.5 万，或 Sahm 升到 0.3 以上", "非农三个月均值站上 25 万，失业率回到 12 个月低点"),
-        "front": ("首次申领 4 周均值升过 26 万，持续申领突破 200 万", "首次申领回到 19 万以下，招聘岗位同比转为两位数增长"),
+        "front": ("首次申领 4 周均值升过 26 万，持续申领突破 200 万", "首次申领回到 19 万以下，持续申领回到 170 万以下"),
         "flow": ("空缺/失业跌破 0.8，离职率回到 1.8% 以下", "空缺/失业回到 1.3 以上，离职率回到 2.6%"),
         "wage": ("工资追踪跌破 3.3%，时薪同比低于 3%", "工资追踪回到 4.5% 以上，雇佣成本指数同比升过 4%")}
 out = dict(

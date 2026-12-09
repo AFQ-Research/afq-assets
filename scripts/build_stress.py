@@ -1,4 +1,4 @@
-"""Build site/stress/data/latest.json (跨资产压力热力图) for dashboard.afqresearch.com/stress/.
+"""Build pro/stress/data/latest.json (跨资产压力热力图) for dashboard.afqresearch.com/stress/.
 
 Usage: python3 scripts/build_stress.py <input_dir>
 <input_dir> holds one raw file per series, named <key>.json, each either
@@ -16,7 +16,7 @@ Only scores, levels and derived readings are published, never price series."""
 import bisect, csv, datetime as dt, json, math, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "site/stress/data/latest.json")
+OUT = os.path.join(ROOT, "pro/stress/data/latest.json")  # 完整版；全景版 site/stress/ 由 build_tiers 生成
 IN = sys.argv[1]
 KEYS = "spx vix vix3m tnx cor1m hyg ief bkln xlp xly xli iyt cwb uso gld xlk xlf xle xlv xlu xlb xlre xlc vvix".split()
 CUT = (dt.date.today() - dt.timedelta(days=730)).isoformat()
