@@ -139,6 +139,133 @@ document.querySelectorAll('a[href^="/pro/"]').forEach(a=>a.addEventListener('cli
 const h=location.hash.match(/^#pro-(\w+)/);if(h&&!t2)open(h[1]);})();
 /*END EDITION*/</script>"""
 
+
+# ---------------- 墨金 G1（2026-12-09 定稿，见项目文档《看板设计指引-墨金G1》） ----------------
+# 已按 G1 重写的页面在 <html> 上带 class="g1"（例如宏观页），不再套外观层。
+# 其余页面：生成时先把旧配色逐个换成 G1 配色（G1_MAP，只换颜色和图表字体，不动数据和逻辑），再追加 G1_SKIN 外观层。
+G1_FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500&family=Bodoni+Moda:ital,wght@1,900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">'
+G1_MAP = [
+    ('#0a1120', '#100f0d'), ('#080e1a', '#100f0d'), ('#0d0f14', '#100f0d'), ('#111318', '#100f0d'), ('#15171c', '#100f0d'),
+    ('#0e1729', '#17150f'), ('#111c31', '#17150f'), ('#23262e', '#1f1c15'), ('#04202a', '#100f0d'),
+    ('#eef2f7', '#ece6d8'), ('#f8fafc', '#ece6d8'), ('#e2e8f0', '#ece6d8'), ('#f3f4f6', '#ece6d8'),
+    ('#c9d3e0', '#c8c0b0'), ('#d6d6d2', '#d8d1c2'), ('#b9bdc6', '#b8b0a0'), ('#b9bcc6', '#b8b0a0'), ('#a4a8b3', '#a39a89'),
+    ('#8a98ad', '#9a9282'), ('#8b8f9a', '#8a8272'), ('#94a3b8', '#8a8272'), ('#7d818c', '#7a7365'),
+    ('#5d6b80', '#6f685b'), ('#64748b', '#6f685b'), ('#6c6f77', '#6f685b'), ('#4a4d55', '#4a453b'),
+    ('#ff5a4e', '#d27a5c'), ('#ff6b5e', '#d27a5c'), ('#ff7a70', '#d27a5c'), ('#ff8a5c', '#d27a5c'), ('#ff8a4c', '#d27a5c'), ('#ff7a45', '#d27a5c'),
+    ('#3ddc97', '#8fb38a'),
+    ('#22d3ee', '#c9a96a'), ('#7ee8f8', '#c9a96a'), ('#1f9bb0', '#c9a96a'), ('#e8b45a', '#c9a96a'),
+    ('#a78bfa', '#b08ca8'), ('#7ec8f0', '#7f9cb5'), ('#7eb0f0', '#7f9cb5'), ('#5b8def', '#7f9cb5'),
+    ('#f4f4f2', '#ece6d8'), ('#ecece9', '#ece6d8'), ('#e5e7eb', '#ece6d8'), ('#d6d8de', '#d8d1c2'), ('#9a9ea9', '#9a9282'),
+    ('rgba(255,255,255,', 'rgba(236,230,216,'),
+    ('rgba(148,163,184,', 'rgba(236,230,216,'), ('rgba(226,232,240,', 'rgba(236,230,216,'),
+    ('rgba(34,211,238,', 'rgba(201,169,106,'), ('rgba(232,180,90,', 'rgba(201,169,106,'),
+    ('rgba(255,90,78,', 'rgba(210,122,92,'), ('rgba(255,138,92,', 'rgba(210,122,92,'), ('rgba(61,220,151,', 'rgba(143,179,138,'),
+    ('rgba(9,13,22,', 'rgba(16,15,13,'), ('rgba(9,14,24,', 'rgba(16,15,13,'), ('rgba(9,16,28,', 'rgba(16,15,13,'), ('rgba(5,9,18,', 'rgba(10,9,7,'),
+    ("'DejaVu Sans,Noto Sans SC,system-ui'", "'IBM Plex Mono,Noto Sans SC,monospace'"), ("'DejaVu Sans,system-ui'", "'IBM Plex Mono,monospace'"),
+    ("'Noto Sans SC,system-ui'", "'Noto Sans SC,sans-serif'"),
+    # 鸽鹰色阶：鸽 = 灰蓝，中性 = 暖灰，鹰 = 金到陶红
+    ('rgba(74,120,201,', 'rgba(127,156,181,'), ('rgba(185,189,198,', 'rgba(138,130,114,'), ('rgba(214,93,56,', 'rgba(210,122,92,'),
+    ('[[0,[74,120,201]],[35,[142,178,234]],[50,[185,189,198]],[68,[227,154,69]],[100,[214,93,56]]]',
+     '[[0,[95,125,160]],[35,[127,156,181]],[50,[138,130,114]],[68,[201,169,106]],[100,[210,122,92]]]'),
+]
+G1_SKIN = r"""/*EDITION*/
+:root{--bg:#100f0d;--bg-raise:#17150f;--bg-hover:#1f1c15;--ink:#ece6d8;--ink-2:#9a9282;--ink-3:#6f685b;--gold:#c9a96a;--gold-line:rgba(201,169,106,.45);--gold-faint:rgba(201,169,106,.18);--grid:rgba(236,230,216,.08);--bull:#8fb38a;--bear:#d27a5c;--neutral:#8a8272;
+ --f-title:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;--f-body:"Noto Sans SC","Noto Sans CJK SC","PingFang SC",sans-serif;--f-num:"Playfair Display",serif;--f-hero:"Bodoni Moda","Playfair Display",serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;
+ --ink2:#b8b0a0;--mut:#9a9282;--dim:#6f685b;--rule:rgba(236,230,216,.08);--rule2:rgba(201,169,106,.18);--red:#d27a5c;--green:#8fb38a;--cyan:#c9a96a;--amber:#c9a96a;--pro:#c9a96a}
+html{background:var(--bg)}
+body{background:radial-gradient(ellipse at 15% 0%,#1d1a15 0%,var(--bg) 50%) fixed;color:var(--ink);font-family:var(--f-body)}
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:60}
+body::before{inset:12px;border:1px solid var(--gold-line)}body::after{inset:17px;border:1px solid var(--gold-faint)}
+.num{font-family:var(--f-mono)!important;font-variant-numeric:tabular-nums}
+.serif,h1,h2,h3{font-family:var(--f-title)}
+.wrap{padding-left:52px;padding-right:52px}
+.mast{border-bottom:0;padding-top:14px}
+.mast .wrap{min-height:44px;height:auto;gap:28px;background:linear-gradient(var(--gold-line),var(--gold-line)) bottom/calc(100% - 104px) 1px no-repeat}
+.logo{align-items:baseline;gap:12px}
+.logo b{font:900 17px/1 var(--f-title);letter-spacing:4px;color:var(--ink)}
+.logo span{font:400 11px/1 var(--f-mono);letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.mast nav{gap:22px;font:400 12px/1 var(--f-mono);letter-spacing:2px;align-items:center}
+.mast nav>a{color:var(--ink-2);padding:6px 0;border-bottom:1px solid transparent}
+.mast nav>a.on{color:var(--gold);border-bottom-color:var(--gold)}
+.cta{display:inline-flex;align-items:center;height:30px;padding:0 14px;border:1px solid var(--gold);border-radius:2px;color:var(--gold);font:400 11px/1 var(--f-mono);letter-spacing:2px}
+.cta:hover{background:var(--gold);color:var(--bg)}
+.lead{border-bottom:1px solid var(--gold-line);padding:14px 0 12px}
+.kicker{font:400 11px/1.6 var(--f-mono)!important;letter-spacing:2px;text-transform:uppercase;color:var(--gold)!important}
+.kicker .ed{color:var(--ink-2);margin-right:14px}.kicker .ed b{font-weight:400;color:var(--ink)}html.is-pro .kicker .ed b{color:var(--gold)}
+.lead h1{font:700 20px/1.45 var(--f-title)!important;color:var(--ink);letter-spacing:.5px}
+.deck{color:var(--ink-2);font-size:12.5px}
+.stamp{font:400 11px/1.8 var(--f-mono);letter-spacing:1.5px;color:var(--ink-2)}
+.stamp b{font:400 14px/1.4 var(--f-mono)!important;color:var(--ink)!important;letter-spacing:1px}
+/* 卡片 → 无底色无圆角，顶部一条金线 */
+.card{background:none!important;border:0!important;border-top:1px solid var(--gold-line)!important;border-radius:0!important;box-shadow:none!important;padding:12px 0 10px!important}
+.cols,.cols2,.cols3,.grid4{column-gap:32px!important}
+.card .idx{position:static!important;display:block;background:none!important;padding:0!important;margin-bottom:4px;font:400 11px/1 var(--f-mono)!important;letter-spacing:2px;color:var(--gold)!important}
+.sec{border-bottom:1px solid var(--grid);padding-bottom:6px;margin-bottom:10px}
+.sec h2{font:700 16px/1.4 var(--f-title)!important;color:var(--ink)}
+.sec h2 small{font:400 10.5px/1.6 var(--f-mono)!important;letter-spacing:.5px;color:var(--ink-2)!important}
+.sec a{font-family:var(--f-mono)!important;letter-spacing:1px;color:var(--gold)!important}
+.st{border-radius:2px!important;font:400 11px/1.6 var(--f-mono)!important;letter-spacing:1px;background:transparent!important}
+.foot-note{color:var(--ink-3)!important;font-size:11px!important}
+.nextl li b{font-family:var(--f-mono);font-weight:400;color:var(--gold)!important}
+.subs{border-top:1px solid var(--gold-line)!important;border-bottom:0!important;padding:12px 0!important}
+.subs b{font:700 15px/1.5 var(--f-title)}
+details{border-top:1px solid var(--gold-faint);border-bottom:0!important;padding:8px 0!important}
+summary{font:400 11px/1.8 var(--f-mono);letter-spacing:2px;color:var(--ink-2)}
+footer{border-top:1px solid var(--gold-line);padding:14px 0 40px!important;font:400 11px/1.6 var(--f-body)!important;color:var(--ink-3)!important;letter-spacing:.5px}
+.tip{background:var(--bg-raise)!important;border:1px solid var(--gold-line)!important;border-radius:0!important;font-family:var(--f-mono)!important;color:var(--ink)!important}
+.ibig b,.big,.lv b{font-family:var(--f-num)!important;font-weight:900!important;font-variant-numeric:lining-nums}
+/* 按钮、胶囊 → 细边框直角 */
+.btn,.xlink,.excl,.tag,.bcard .go b,.sh i,.st,.pill,button{border-radius:2px!important}
+.btn{min-height:36px!important;font:400 12px/1 var(--f-mono)!important;letter-spacing:2px}
+.b1{background:transparent!important;border:1px solid var(--gold)!important;color:var(--gold)!important}.b1:hover{background:var(--gold)!important;color:var(--bg)!important}
+.card{--c:var(--gold)!important}
+.bcard:hover,.bcard:focus-visible{transform:none!important;box-shadow:none!important;background:var(--bg-hover)!important}
+.sh i{font-family:var(--f-mono)!important}
+@media(min-width:1281px){.grid4{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+/* 美联储：官员光谱行距收紧，全景版一屏 */
+.ppl li{padding:1px 0!important}
+svg text{font-family:var(--f-mono)}
+@media(max-width:680px){.wrap{padding-left:18px;padding-right:18px}.mast .wrap{background-size:calc(100% - 36px) 1px;flex-wrap:wrap}}
+@media(max-width:480px){body::before{inset:0 0 auto 0;height:0;border:0;border-top:2px solid var(--gold)}body::after{display:none}.lead h1{font-size:17px!important}}
+footer.g1f{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px 24px}
+footer.g1f .wm{display:flex;align-items:baseline;gap:14px}
+footer.g1f .wm b{font:900 16px/1 var(--f-title);letter-spacing:4px;color:var(--ink)}
+footer.g1f .wm span{font:400 11px/1 var(--f-mono);letter-spacing:3px;color:var(--gold)}
+footer.g1f .fr{font-size:11px;color:var(--ink-3)}
+/*END EDITION*/"""
+G1_MENU = r"""/*EDITION*/
+.pbtn{border-radius:2px!important;border-color:var(--gold-line)!important;font:400 12px/20px var(--f-mono)!important;letter-spacing:2px;padding:2px 10px!important}
+.prodd.on .pbtn,.pbtn:hover{background:var(--gold)!important;color:var(--bg)!important}
+.pmenu{background:var(--bg-raise)!important;border:1px solid var(--gold-line)!important;border-radius:0!important;box-shadow:none!important;text-transform:none;letter-spacing:0}
+.pmenu .ph{font:700 15px/1.5 var(--f-title)!important;border-bottom-color:var(--gold-line)!important}
+.pmenu .ph small{font:400 10px/1.8 var(--f-mono)!important;letter-spacing:2px;color:var(--ink-2)!important}
+.pmenu .pi{border-radius:0!important;border-left:2px solid transparent}
+.pmenu .pi:hover{background:var(--bg-hover)!important;border-left-color:var(--gold)}
+.pmenu .pi b{font:700 14px/1.6 var(--f-title)!important}
+.pmenu .pi span{font:400 12px/1.6 var(--f-body)!important;color:var(--ink-2)!important}
+.pmenu .pf{font:400 10px/1.8 var(--f-mono)!important;letter-spacing:2px;border-top-color:var(--gold-faint)!important}
+.pmodal{background:rgba(10,9,7,.8)!important}
+.pmodal .box{background:var(--bg-raise)!important;border:1px solid var(--gold-line)!important;border-radius:0!important;outline:1px solid var(--gold-faint);outline-offset:-6px;padding:28px 28px 24px!important}
+.pmodal .tag{border-radius:0!important;border:0!important;padding:0!important;font:400 11px/1 var(--f-mono)!important;letter-spacing:2px}
+.pmodal h3{font:900 22px/1.4 var(--f-title)!important}
+.pmodal .why{border-top-color:var(--gold-faint)!important}
+.pmodal .soon{border-radius:2px!important;background:transparent!important;border:1px solid var(--gold);font:400 11px/1 var(--f-mono)!important;letter-spacing:2px;height:32px!important}
+/*END EDITION*/"""
+
+G1_FOOT = '<footer class="g1f"><div class="wm"><b>谷哥看美股</b><span>AFQ RESEARCH</span></div><span class="fr">框架观察，不是投资建议 · afqresearch.com</span></footer>'
+
+def g1(html):
+    """非 G1 页面：换色、加字体、追加外观层（可重复运行，结果不变）。"""
+    if 'class="g1' in html[:400]:
+        return html
+    for a, b in G1_MAP:
+        html = html.replace(a, b)
+    if 'family=IBM+Plex+Mono' not in html:
+        html = html.replace('</head>', G1_FONTS + '\n</head>', 1)
+    html = re.sub(r'(<a class="logo"[^>]*><b>谷哥看美股</b>)<span>[^<]*</span>', r'\1<span>AFQ RESEARCH</span>', html, count=1)
+    html = re.sub(r'<footer>.*?</footer>', G1_FOOT, html, count=1, flags=re.S)
+    return html.replace('</style>', G1_SKIN + '\n</style>', 1)
+
 def dress(html, key, pro):
     html, n = re.subn(r'<nav>.*?</nav>', lambda m: nav(key, pro), html, count=1, flags=re.S)
     if not n: sys.exit('STOP: no <nav> in ' + key)
@@ -146,6 +273,10 @@ def dress(html, key, pro):
     html = re.sub(r'<script></script>\n?', '', html)
     html = re.sub(r'/\*EDITION\*/.*?/\*END EDITION\*/\n?', '', html, flags=re.S)
     html = html.replace('</style>', PRO_CSS + '\n</style>', 1)
+    html = html.replace('</style>', G1_MENU + '\n</style>', 1)
+    if key == 'week':  # 日历分类：数据用灰蓝，和财报的金色分开
+        html = html.replace('#22d3ee', '#7f9cb5')
+    html = g1(html)
     js = PRO_JS % json.dumps({k: [n, d] for k, n, d in PRO_ITEMS}, ensure_ascii=False)
     html = html.replace('</body>', js + '\n</body>', 1)
     ed = '<span class="ed">AFQ 投研看板 · <b>%s</b></span>' % ('专业版' if pro else '全景版')
@@ -153,6 +284,35 @@ def dress(html, key, pro):
     if pro:
         html = html.replace('<html lang="zh-CN">', '<html lang="zh-CN" class="is-pro">', 1)
     return html
+
+
+HOME_SKIN = r"""/*EDITION*/
+:root{--bg:#100f0d;--ink:#ece6d8;--ink-2:#9a9282;--gold:#c9a96a;--gold-line:rgba(201,169,106,.45);--gold-faint:rgba(201,169,106,.18);
+ --f-title:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;--f-body:"Noto Sans SC","Noto Sans CJK SC","PingFang SC",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace}
+body{background:#100f0d!important;font-family:var(--f-body)}
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:60}
+body::before{inset:12px;border:1px solid var(--gold-line)}body::after{inset:17px;border:1px solid var(--gold-faint)}
+.serif{font-family:var(--f-title)!important;font-weight:900!important;letter-spacing:1px}
+.tick{font-family:var(--f-mono)!important}
+input[type=email]{background:transparent!important;color:var(--ink)!important;border:0!important;border-bottom:1px solid var(--gold)!important;padding:0 4px!important}
+input[type=email]::placeholder{color:#6f685b}
+input:focus{outline:0!important;border-bottom-width:2px!important}
+button[type=submit]{background:transparent!important;border:1px solid var(--gold)!important;color:var(--gold)!important;border-radius:2px!important;font:400 13px/1 var(--f-mono)!important;letter-spacing:3px;margin-left:12px}
+button[type=submit]:hover{background:var(--gold)!important;color:var(--bg)!important}
+@media(max-width:480px){body::before{inset:0 0 auto 0;height:0;border:0;border-top:2px solid var(--gold)}body::after{display:none}}
+/*END EDITION*/"""
+
+def home():
+    """afqresearch.com 订阅页（site/home/）：换 G1 配色、字体和外框。叙事线金色，真相线象牙白。"""
+    p = os.path.join(SITE, 'home', 'index.html')
+    h = open(p).read()
+    h = re.sub(r'/\*EDITION\*/.*?/\*END EDITION\*/\n?', '', h, flags=re.S)
+    h = h.replace('#22d3ee', '#ece6d8').replace('rgba(34,211,238,', 'rgba(236,230,216,')
+    for a, b in G1_MAP:
+        h = h.replace(a, b)
+    if 'family=IBM+Plex+Mono' not in h:
+        h = h.replace('</head>', G1_FONTS + '\n</head>', 1)
+    w(p, h.replace('</style>', HOME_SKIN + '\n</style>', 1))
 
 def editions():
     import shutil
@@ -171,7 +331,9 @@ def editions():
     h = re.sub(r'<script></script>\n?', '', h)
     h = re.sub(r'/\*EDITION\*/.*?/\*END EDITION\*/\n?', '', h, flags=re.S)
     h = h.replace('</style>', re.sub(r'@media\(max-width:680px\).*?\}\}', '', PRO_CSS, flags=re.S) + '\n</style>', 1)
+    h = g1(h.replace('</style>', G1_MENU + '\n</style>', 1))
     w(hub, h.replace('</body>', PRO_JS % json.dumps({k: [n, d] for k, n, d in PRO_ITEMS}, ensure_ascii=False) + '\n</body>', 1))
+    home()
     print('editions: 全景版 %d 页，专业版 %d 页' % (len(FREE), len(PRO_ITEMS)))
 
 def main():

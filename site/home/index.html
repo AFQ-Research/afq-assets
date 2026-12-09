@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>谷哥看美股 · 拆解市场叙事，挖掘背后真相</title>
 <meta name="description" content="一份用数据说话的美股周报：每期一个明确判断、一组关键读数，以及让判断失效的条件。每周六晚（美东）发出，免费订阅。">
-<meta name="theme-color" content="#0d0f14">
+<meta name="theme-color" content="#100f0d">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://afqresearch.com/">
 <meta property="og:title" content="谷哥看美股 · 拆解市场叙事，挖掘背后真相">
@@ -17,56 +17,72 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0d0f14}
+body{margin:0;background:#100f0d}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 40px;box-sizing:border-box}
 .wide{max-width:1320px;padding:0 56px}
 .serif{font-family:'Noto Serif SC','Songti SC',serif;font-weight:500}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
-.nav a:hover{color:#f3f4f6}.ul:hover{text-decoration:underline;text-underline-offset:4px}
-input:focus{outline:1px solid #e5e7eb;outline-offset:2px}
+.nav a:hover{color:#ece6d8}.ul:hover{text-decoration:underline;text-underline-offset:4px}
+input:focus{outline:1px solid #ece6d8;outline-offset:2px}
 html{scroll-snap-type:y proximity}
 .screen{min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;scroll-snap-align:start}
 .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
-.herobg{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(9,13,22,.93) 0%,rgba(9,13,22,.86) 30%,rgba(9,14,24,.62) 58%,rgba(9,16,28,.42) 100%),linear-gradient(0deg,rgba(9,13,22,.85) 0%,rgba(9,13,22,0) 32%),linear-gradient(180deg,rgba(9,13,22,.7) 0%,rgba(9,13,22,0) 22%),url(/floor.jpg) center 40%/cover no-repeat,#0d0f14}
-.tick{position:absolute;left:-2%;right:-2%;white-space:nowrap;overflow:hidden;font:400 15px/1 "DejaVu Sans Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;color:rgba(232,180,90,.34);pointer-events:none}
+.herobg{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(16,15,13,.93) 0%,rgba(16,15,13,.86) 30%,rgba(16,15,13,.62) 58%,rgba(16,15,13,.42) 100%),linear-gradient(0deg,rgba(16,15,13,.85) 0%,rgba(16,15,13,0) 32%),linear-gradient(180deg,rgba(16,15,13,.7) 0%,rgba(16,15,13,0) 22%),url(/floor.jpg) center 40%/cover no-repeat,#100f0d}
+.tick{position:absolute;left:-2%;right:-2%;white-space:nowrap;overflow:hidden;font:400 15px/1 "DejaVu Sans Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;color:rgba(201,169,106,.34);pointer-events:none}
 .chart{position:absolute;right:max(4%,calc((100vw - 1320px)/2 + 40px));top:50%;width:min(40vw,600px);transform:translateY(-44%);pointer-events:none;opacity:.58}
-@media (max-width:820px){.chart{display:none}.herobg{background:linear-gradient(rgba(9,13,22,.84),rgba(9,13,22,.9)),url(/floor.jpg) 60% center/cover no-repeat,#0d0f14}}
+@media (max-width:820px){.chart{display:none}.herobg{background:linear-gradient(rgba(16,15,13,.84),rgba(16,15,13,.9)),url(/floor.jpg) 60% center/cover no-repeat,#100f0d}}
 @media (max-width:820px){.grid3,.split{grid-template-columns:minmax(0,1fr);gap:36px}.nav{display:none!important}.h1{font-size:36px!important}.wrap{padding:0 22px}}
+/*EDITION*/
+:root{--bg:#100f0d;--ink:#ece6d8;--ink-2:#9a9282;--gold:#c9a96a;--gold-line:rgba(201,169,106,.45);--gold-faint:rgba(201,169,106,.18);
+ --f-title:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;--f-body:"Noto Sans SC","Noto Sans CJK SC","PingFang SC",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace}
+body{background:#100f0d!important;font-family:var(--f-body)}
+body::before,body::after{content:"";position:fixed;pointer-events:none;z-index:60}
+body::before{inset:12px;border:1px solid var(--gold-line)}body::after{inset:17px;border:1px solid var(--gold-faint)}
+.serif{font-family:var(--f-title)!important;font-weight:900!important;letter-spacing:1px}
+.tick{font-family:var(--f-mono)!important}
+input[type=email]{background:transparent!important;color:var(--ink)!important;border:0!important;border-bottom:1px solid var(--gold)!important;padding:0 4px!important}
+input[type=email]::placeholder{color:#6f685b}
+input:focus{outline:0!important;border-bottom-width:2px!important}
+button[type=submit]{background:transparent!important;border:1px solid var(--gold)!important;color:var(--gold)!important;border-radius:2px!important;font:400 13px/1 var(--f-mono)!important;letter-spacing:3px;margin-left:12px}
+button[type=submit]:hover{background:var(--gold)!important;color:var(--bg)!important}
+@media(max-width:480px){body::before{inset:0 0 auto 0;height:0;border:0;border-top:2px solid var(--gold)}body::after{display:none}}
+/*END EDITION*/
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500&family=Bodoni+Moda:ital,wght@1,900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-<div style="font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 15px; line-height: 1.75; color: #b9bcc6; background: #0d0f14">
+<div style="font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 15px; line-height: 1.75; color: #b8b0a0; background: #100f0d">
 
 <!-- 首屏 -->
-<section class="screen herobg" style="border-bottom: 1px solid #23262e">
+<section class="screen herobg" style="border-bottom: 1px solid #1f1c15">
 <div class="tick" aria-hidden="true" style="top: 96px; transform: rotate(-.6deg)">1929.09.03 DOW 381.17 ▲　·　1987.10.19 DOW −22.6% ▼　·　1989.12.29 NIKKEI 38,915.87 ▲　·　1996.12.05 DOW 6,437 “IRRATIONAL EXUBERANCE”　·　2000.03.10 NASDAQ 5,048.62 ▲</div>
 <div class="tick" aria-hidden="true" style="bottom: 26px; transform: rotate(-.6deg)">2000.03.10 NASDAQ 5,048.62 ▲　·　2002.10.09 NASDAQ 1,114.11 ▼　·　2002.10.09 S&amp;P 776.76 ▼　·　2026.11.04 DOW +1,569　·　1929.09.03 DOW 381.17 ▲</div>
 <svg class="chart" viewBox="0 0 700 470" aria-hidden="true" style="font-family: 'Noto Sans SC', sans-serif">
-<defs><linearGradient id="nf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b45a" stop-opacity=".22"/><stop offset="1" stop-color="#e8b45a" stop-opacity="0"/></linearGradient></defs>
-<line x1="36" y1="400" x2="672" y2="400" stroke="rgba(226,232,240,.22)" stroke-width="1"/>
+<defs><linearGradient id="nf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a96a" stop-opacity=".22"/><stop offset="1" stop-color="#c9a96a" stop-opacity="0"/></linearGradient></defs>
+<line x1="36" y1="400" x2="672" y2="400" stroke="rgba(236,230,216,.22)" stroke-width="1"/>
 <path d="M40 330 C 95 325, 140 118, 195 112 C 250 106, 290 300, 340 300 C 385 300, 395 175, 430 172 C 465 169, 470 262, 505 262 C 560 262, 610 70, 660 52 L 660 400 L 40 400 Z" fill="url(#nf)"/>
-<path d="M40 330 C 95 325, 140 118, 195 112 C 250 106, 290 300, 340 300 C 385 300, 395 175, 430 172 C 465 169, 470 262, 505 262 C 560 262, 610 70, 660 52" fill="none" stroke="#e8b45a" stroke-width="3" stroke-linecap="round"/>
-<path d="M40 330 C 260 290, 450 232, 660 186" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" style="filter: drop-shadow(0 0 5px rgba(34,211,238,.6))"/>
-<line x1="660" y1="58" x2="660" y2="180" stroke="#ff5a4e" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M40 330 C 95 325, 140 118, 195 112 C 250 106, 290 300, 340 300 C 385 300, 395 175, 430 172 C 465 169, 470 262, 505 262 C 560 262, 610 70, 660 52" fill="none" stroke="#c9a96a" stroke-width="3" stroke-linecap="round"/>
+<path d="M40 330 C 260 290, 450 232, 660 186" fill="none" stroke="#ece6d8" stroke-width="3" stroke-linecap="round" style="filter: drop-shadow(0 0 5px rgba(236,230,216,.6))"/>
+<line x1="660" y1="58" x2="660" y2="180" stroke="#d27a5c" stroke-width="2" stroke-dasharray="5 5"/>
 <circle cx="40" cy="330" r="6" fill="#ffffff"/>
-<circle cx="660" cy="52" r="6" fill="#e8b45a"/>
-<circle cx="660" cy="186" r="6" fill="#22d3ee" style="filter: drop-shadow(0 0 6px rgba(34,211,238,.9))"/>
-<text x="168" y="88" font-size="26" font-weight="500" fill="#e8b45a">叙事</text>
-<text x="575" y="236" font-size="26" font-weight="500" fill="#22d3ee">真实</text>
-<text x="622" y="128" font-size="28" font-weight="500" fill="#ff5a4e">?</text>
-<text x="40" y="436" font-size="18" fill="rgba(226,232,240,.8)" text-anchor="middle">1996</text>
-<text x="195" y="436" font-size="18" fill="rgba(226,232,240,.8)" text-anchor="middle">2000</text>
-<text x="430" y="436" font-size="18" fill="rgba(226,232,240,.8)" text-anchor="middle">2008</text>
-<text x="660" y="436" font-size="18" fill="rgba(226,232,240,.8)" text-anchor="middle">2026</text>
+<circle cx="660" cy="52" r="6" fill="#c9a96a"/>
+<circle cx="660" cy="186" r="6" fill="#ece6d8" style="filter: drop-shadow(0 0 6px rgba(236,230,216,.9))"/>
+<text x="168" y="88" font-size="26" font-weight="500" fill="#c9a96a">叙事</text>
+<text x="575" y="236" font-size="26" font-weight="500" fill="#ece6d8">真实</text>
+<text x="622" y="128" font-size="28" font-weight="500" fill="#d27a5c">?</text>
+<text x="40" y="436" font-size="18" fill="rgba(236,230,216,.8)" text-anchor="middle">1996</text>
+<text x="195" y="436" font-size="18" fill="rgba(236,230,216,.8)" text-anchor="middle">2000</text>
+<text x="430" y="436" font-size="18" fill="rgba(236,230,216,.8)" text-anchor="middle">2008</text>
+<text x="660" y="436" font-size="18" fill="rgba(236,230,216,.8)" text-anchor="middle">2026</text>
 </svg>
-<header class="wrap wide" style="position: relative; z-index: 2; width: 100%; display: flex; align-items: center; gap: 28px; height: 76px; border-bottom: 1px solid rgba(255,255,255,.08)">
-<a href="#top" style="display: flex; flex-direction: column; line-height: 1.15; color: #f3f4f6">
+<header class="wrap wide" style="position: relative; z-index: 2; width: 100%; display: flex; align-items: center; gap: 28px; height: 76px; border-bottom: 1px solid rgba(236,230,216,.08)">
+<a href="#top" style="display: flex; flex-direction: column; line-height: 1.15; color: #ece6d8">
 <span style="font-size: 14px; letter-spacing: .18em">AFQ RESEARCH</span>
-<span style="font-size: 12px; letter-spacing: .12em; color: #8b8f9a">谷哥看美股</span>
+<span style="font-size: 12px; letter-spacing: .12em; color: #8a8272">谷哥看美股</span>
 </a>
-<nav class="nav" style="display: flex; gap: 28px; margin-left: auto; font-size: 13.5px; color: #9a9ea9">
+<nav class="nav" style="display: flex; gap: 28px; margin-left: auto; font-size: 13.5px; color: #9a9282">
 <a href="#weekly">周报</a>
 <a href="#dash">订阅者看板</a>
 <a href="#letter">关于</a>
@@ -74,37 +90,37 @@ html{scroll-snap-type:y proximity}
 </nav>
 </header>
 <div id="top" class="wrap wide mid" style="position: relative; z-index: 2; width: 100%; padding-top: 64px; padding-bottom: 72px">
-<p style="margin: 0 0 26px; font-size: 13px; letter-spacing: .16em; color: #8b8f9a">美股周报 · 每周六晚（美东）</p>
-<h1 class="serif h1" style="margin: 0; font-size: 48px; line-height: 1.32; letter-spacing: -.01em; color: #ffffff">拆解市场<span style="color: #e8b45a">叙事</span>，<br>挖掘背后<span style="color: #e8b45a">真相</span>。</h1>
-<p style="margin: 28px 0 40px; max-width: 34em; font-size: 16.5px; color: #a4a8b3">我每周用来做判断的数据和框架，整理成一份两千字的周报：一个明确的判断，几组关键读数，以及让这个判断失效的条件。</p>
+<p style="margin: 0 0 26px; font-size: 13px; letter-spacing: .16em; color: #8a8272">美股周报 · 每周六晚（美东）</p>
+<h1 class="serif h1" style="margin: 0; font-size: 48px; line-height: 1.32; letter-spacing: -.01em; color: #ffffff">拆解市场<span style="color: #c9a96a">叙事</span>，<br>挖掘背后<span style="color: #c9a96a">真相</span>。</h1>
+<p style="margin: 28px 0 40px; max-width: 34em; font-size: 16.5px; color: #a39a89">我每周用来做判断的数据和框架，整理成一份两千字的周报：一个明确的判断，几组关键读数，以及让这个判断失效的条件。</p>
 <form id="join" action="https://newsletter.afqresearch.com/api/v1/free?nojs=true" method="post" style="display: flex; flex-wrap: wrap; gap: 0; max-width: 480px">
 <label for="email-top" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">邮箱地址</label>
-<input id="email-top" type="email" name="email" required placeholder="you@example.com" style="flex: 1 1 260px; height: 48px; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 0; background: #f3f4f6; color: #111318; font-size: 15px; font-family: inherit">
-<button type="submit" style="height: 48px; padding: 0 24px; border: 0; border-radius: 0; background: #1f9bb0; color: #ffffff; font-size: 15px; font-family: inherit; cursor: pointer">免费订阅</button>
+<input id="email-top" type="email" name="email" required placeholder="you@example.com" style="flex: 1 1 260px; height: 48px; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 0; background: #ece6d8; color: #100f0d; font-size: 15px; font-family: inherit">
+<button type="submit" style="height: 48px; padding: 0 24px; border: 0; border-radius: 0; background: #c9a96a; color: #ffffff; font-size: 15px; font-family: inherit; cursor: pointer">免费订阅</button>
 </form>
-<p style="margin: 14px 0 0; font-size: 12.5px; color: #7d818c">只需邮箱，随时退订。</p>
+<p style="margin: 14px 0 0; font-size: 12.5px; color: #7a7365">只需邮箱，随时退订。</p>
 <!-- BEGIN:issue-latest -->
-<p style="margin: 56px 0 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); max-width: 480px; font-size: 13px; color: #8b8f9a">最新一期 · 第 2 期　<a class="ul" href="https://newsletter.afqresearch.com/p/weekly-2-funding-tightens" style="color: #d6d8de">指数一周没动，钱先紧了</a></p>
+<p style="margin: 56px 0 0; padding-top: 22px; border-top: 1px solid rgba(236,230,216,.12); max-width: 480px; font-size: 13px; color: #8a8272">最新一期 · 第 2 期　<a class="ul" href="https://newsletter.afqresearch.com/p/weekly-2-funding-tightens" style="color: #d8d1c2">指数一周没动，钱先紧了</a></p>
 <!-- END:issue-latest -->
 </div>
 </section>
 
 <!-- 周报 -->
-<section id="weekly" class="screen" style="background: #f4f4f2; color: #4a4d55; padding: 72px 0">
+<section id="weekly" class="screen" style="background: #ece6d8; color: #4a453b; padding: 72px 0">
 <div class="wrap mid" style="width: 100%">
-<h2 class="serif" style="margin: 0 0 14px; font-size: 34px; line-height: 1.35; color: #15171c">每周一份，只写改变判断的东西</h2>
+<h2 class="serif" style="margin: 0 0 14px; font-size: 34px; line-height: 1.35; color: #100f0d">每周一份，只写改变判断的东西</h2>
 <p style="margin: 0 0 64px; max-width: 36em; font-size: 16px">不复述新闻。每期结构固定，可以对着上一期读，判断对了错了都看得见。</p>
 <div class="grid3">
-<div style="border-top: 1px solid #15171c; padding-top: 22px">
-<h3 class="serif" style="margin: 0 0 10px; font-size: 21px; color: #15171c">一个判断</h3>
+<div style="border-top: 1px solid #100f0d; padding-top: 22px">
+<h3 class="serif" style="margin: 0 0 10px; font-size: 21px; color: #100f0d">一个判断</h3>
 <p style="margin: 0; font-size: 14.5px">开头就给结论，只讲一个方向。可以承认另一面，但不骑墙。</p>
 </div>
-<div style="border-top: 1px solid #15171c; padding-top: 22px">
-<h3 class="serif" style="margin: 0 0 10px; font-size: 21px; color: #15171c">关键读数</h3>
+<div style="border-top: 1px solid #100f0d; padding-top: 22px">
+<h3 class="serif" style="margin: 0 0 10px; font-size: 21px; color: #100f0d">关键读数</h3>
 <p style="margin: 0; font-size: 14.5px">跨资产信号、压力、周期位置和利率路径，与上周对照，每个数字都有出处。</p>
 </div>
-<div style="border-top: 1px solid #15171c; padding-top: 22px">
-<h3 class="serif" style="margin: 0 0 10px; font-size: 21px; color: #15171c">转向条件</h3>
+<div style="border-top: 1px solid #100f0d; padding-top: 22px">
+<h3 class="serif" style="margin: 0 0 10px; font-size: 21px; color: #100f0d">转向条件</h3>
 <p style="margin: 0; font-size: 14.5px">每期写明什么情况下改变判断，下一期逐条回看到没到。</p>
 </div>
 </div>
@@ -112,18 +128,18 @@ html{scroll-snap-type:y proximity}
 </section>
 
 <!-- 订阅者看板 -->
-<section id="dash" class="screen" style="background: #ecece9; color: #4a4d55; padding: 72px 0">
+<section id="dash" class="screen" style="background: #ece6d8; color: #4a453b; padding: 72px 0">
 <div class="mid"><div class="wrap split" style="width: 100%">
 <div>
-<h2 class="serif" style="margin: 0 0 14px; font-size: 34px; line-height: 1.35; color: #15171c">订阅者看板</h2>
+<h2 class="serif" style="margin: 0 0 14px; font-size: 34px; line-height: 1.35; color: #100f0d">订阅者看板</h2>
 <p style="margin: 0; max-width: 26em; font-size: 16px">周报里的读数，订阅者可以随时自己查。入口在每期周报文末，不对外公开。</p>
 </div>
 <div style="font-size: 14.5px">
-<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #15171c"><span style="color: #15171c">宏观看板</span><span style="color: #6c6f77">每个交易日</span></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #d6d6d2"><span style="color: #15171c">美联储观察</span><span style="color: #6c6f77">每个工作日</span></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #d6d6d2"><span style="color: #15171c">跨资产压力热力图</span><span style="color: #6c6f77">每个交易日</span></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #d6d6d2"><span style="color: #15171c">劳动力市场观察</span><span style="color: #6c6f77">有新数据即更新</span></div>
-<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #d6d6d2; border-bottom: 1px solid #d6d6d2"><span style="color: #15171c">本周美股日历</span><span style="color: #6c6f77">每周一，可存入手机日历</span></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #100f0d"><span style="color: #100f0d">宏观看板</span><span style="color: #6f685b">每个交易日</span></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #d8d1c2"><span style="color: #100f0d">美联储观察</span><span style="color: #6f685b">每个工作日</span></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #d8d1c2"><span style="color: #100f0d">跨资产压力热力图</span><span style="color: #6f685b">每个交易日</span></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #d8d1c2"><span style="color: #100f0d">劳动力市场观察</span><span style="color: #6f685b">有新数据即更新</span></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-top: 1px solid #d8d1c2; border-bottom: 1px solid #d8d1c2"><span style="color: #100f0d">本周美股日历</span><span style="color: #6f685b">每周一，可存入手机日历</span></div>
 </div>
 </div></div>
 </section>
@@ -133,12 +149,12 @@ html{scroll-snap-type:y proximity}
 <section class="mid" style="padding: 72px 0 56px">
 <div class="wrap split" style="width: 100%">
 <div>
-<p style="margin: 0 0 18px; font-size: 13px; letter-spacing: .16em; color: #8b8f9a">关于</p>
+<p style="margin: 0 0 18px; font-size: 13px; letter-spacing: .16em; color: #8a8272">关于</p>
 <h2 class="serif" style="margin: 0; font-size: 34px; line-height: 1.35; color: #ffffff">为什么写这份周报</h2>
-<p style="margin: 28px 0 0; font-size: 14px; color: #f3f4f6">谷哥 · Grant</p>
-<p style="margin: 2px 0 0; font-size: 13px; color: #8b8f9a">北大硕士 · 美国 MBA · CFA<br>1997 年来美，美股投资 30 年</p>
+<p style="margin: 28px 0 0; font-size: 14px; color: #ece6d8">谷哥 · Grant</p>
+<p style="margin: 2px 0 0; font-size: 13px; color: #8a8272">北大硕士 · 美国 MBA · CFA<br>1997 年来美，美股投资 30 年</p>
 </div>
-<div style="font-size: 16px; color: #b9bcc6">
+<div style="font-size: 16px; color: #b8b0a0">
 <p style="margin: 0 0 20px">经历过几轮牛熊之后，我更相信两件事：价格常常走在叙事前面；没有退出条件的判断，不值得写下来。</p>
 <p style="margin: 0 0 20px">这份周报是我自己做判断时用的工作底稿。不追热点，不喊买卖，只写我真正在看的数据，并且每个判断都附上让它失效的条件。</p>
 <p style="margin: 0">市场悲观的时候，我会去找机会；市场乐观的时候，我会多看一眼风险。</p>
@@ -147,21 +163,21 @@ html{scroll-snap-type:y proximity}
 </section>
 
 <!-- 结尾 -->
-<section style="border-top: 1px solid #23262e; padding: 56px 0">
+<section style="border-top: 1px solid #1f1c15; padding: 56px 0">
 <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
 <h2 class="serif" style="margin: 0; font-size: 30px; line-height: 1.4; color: #ffffff">每周六晚，一封邮件。</h2>
 <form action="https://newsletter.afqresearch.com/api/v1/free?nojs=true" method="post" style="display: flex; flex-wrap: wrap; flex: 0 1 480px">
 <label for="email-end" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">邮箱地址</label>
-<input id="email-end" type="email" name="email" required placeholder="you@example.com" style="flex: 1 1 260px; height: 48px; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 0; background: #f3f4f6; color: #111318; font-size: 15px; font-family: inherit">
-<button type="submit" style="height: 48px; padding: 0 24px; border: 0; border-radius: 0; background: #1f9bb0; color: #ffffff; font-size: 15px; font-family: inherit; cursor: pointer">免费订阅</button>
+<input id="email-end" type="email" name="email" required placeholder="you@example.com" style="flex: 1 1 260px; height: 48px; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 0; background: #ece6d8; color: #100f0d; font-size: 15px; font-family: inherit">
+<button type="submit" style="height: 48px; padding: 0 24px; border: 0; border-radius: 0; background: #c9a96a; color: #ffffff; font-size: 15px; font-family: inherit; cursor: pointer">免费订阅</button>
 </form>
 </div>
 </section>
 
 <!-- 页脚 -->
-<footer style="border-top: 1px solid #23262e; padding: 32px 0 36px; font-size: 12.5px; color: #7d818c">
+<footer style="border-top: 1px solid #1f1c15; padding: 32px 0 36px; font-size: 12.5px; color: #7a7365">
 <div class="wrap">
-<div style="display: flex; flex-wrap: wrap; gap: 10px 28px; margin-bottom: 22px; color: #a4a8b3">
+<div style="display: flex; flex-wrap: wrap; gap: 10px 28px; margin-bottom: 22px; color: #a39a89">
 <a class="ul" href="https://newsletter.afqresearch.com/archive">往期周报</a>
 <!-- BEGIN:columns -->
 <a class="ul" href="https://x.com/GrantJiao/status/2130295175633092885">博弈：市场的叙事与真相</a>

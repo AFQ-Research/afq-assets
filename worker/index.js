@@ -70,26 +70,35 @@ const GATE = `<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>订阅者专属 · 谷哥看美股</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a1120;--ink:#eef2f7;--ink2:#c9d3e0;--mut:#8a98ad;--cyan:#22d3ee;--amber:#e8b45a}
+/* 墨金 G1 */
+:root{--bg:#100f0d;--ink:#ece6d8;--ink-2:#9a9282;--ink-3:#6f685b;--gold:#c9a96a;--gold-line:rgba(201,169,106,.45);--gold-faint:rgba(201,169,106,.18)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink2);font:15px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding:24px}
-.box{max-width:520px;width:100%;border:1px solid rgba(148,163,184,.22);border-radius:6px;padding:28px 26px;background:rgba(148,163,184,.03)}
-.tag{display:inline-block;font-size:12px;color:var(--amber);border:1px solid rgba(232,180,90,.45);border-radius:999px;padding:1px 10px;margin-bottom:14px}
-h1{font-size:24px;color:var(--ink);line-height:1.35;margin-bottom:10px}
-p{margin-bottom:10px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-a.b{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;text-decoration:none;font-size:14px;white-space:nowrap}
-a.b1{background:var(--cyan);color:#04202a;font-weight:700}a.b2{border:1px solid rgba(148,163,184,.35);color:var(--ink2)}
-small{display:block;margin-top:18px;color:var(--mut);font-size:12.5px}
+body{min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 0%,#1d1a15 0%,var(--bg) 50%) fixed;color:var(--ink-2);font:14px/1.8 "Noto Sans SC","Noto Sans CJK SC","PingFang SC",sans-serif;padding:24px}
+body::before,body::after{content:"";position:fixed;pointer-events:none}
+body::before{inset:12px;border:1px solid var(--gold-line)}body::after{inset:17px;border:1px solid var(--gold-faint)}
+.box{max-width:520px;width:100%;text-align:center}
+.tag{display:block;font:400 11px/1.6 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:3px;color:var(--gold);margin-bottom:18px}
+h1{font:900 30px/1.35 "Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;letter-spacing:2px;color:var(--ink);margin-bottom:6px}
+h1+.rule{width:56px;height:1px;background:var(--gold);margin:16px auto 20px}
+p{margin-bottom:10px;text-align:left}
+p b{color:var(--ink);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+a.b{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:2px;text-decoration:none;font:400 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:2px;white-space:nowrap;border:1px solid var(--gold);color:var(--gold)}
+a.b:hover{background:var(--gold);color:var(--bg)}
+a.b2{border-color:var(--gold-line);color:var(--ink-2)}
+small{display:block;margin-top:26px;padding-top:14px;border-top:1px solid var(--gold-faint);color:var(--ink-3);font-size:11px}
+.wm{display:block;margin-top:10px;font:900 14px/1 "Noto Serif SC",serif;letter-spacing:4px;color:var(--ink)}.wm span{font:400 10px/1 "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--gold);margin-left:10px}
+@media(max-width:480px){body::before{inset:0 0 auto 0;height:0;border:0;border-top:2px solid var(--gold)}body::after{display:none}h1{font-size:24px}}
 </style></head><body>
 <div class="box">
-<span class="tag">● 周报订阅者专属</span>
-<h1>谷哥看美股 · 订阅者看板</h1>
+<span class="tag">AFQ RESEARCH · SUBSCRIBERS ONLY</span>
+<h1>订阅者专属</h1><div class="rule"></div>
 <p>这里是 AFQ 投研看板 · 全景版：宏观看板、美联储观察、劳动力市场观察和本周美股日历，是《谷哥看美股》周报订阅者的专属内容。</p>
-<p>已经订阅：请从<b style="color:var(--ink)">最近一期周报</b>里的看板链接进入，之后 30 天内在这台设备上可以直接打开。</p>
+<p>已经订阅：请从<b>最近一期周报</b>里的看板链接进入，之后 30 天内在这台设备上可以直接打开。</p>
 <div class="btns"><a class="b b1" href="https://afqresearch.com/#join">免费订阅周报 →</a><a class="b b2" href="https://newsletter.afqresearch.com/archive">往期周报 ↗</a></div>
-<small>换了手机或浏览器、清过 cookie，都需要再从周报链接进入一次。 · AFQ Research · afqresearch.com</small>
+<small>换了手机或浏览器、清过 cookie，都需要再从周报链接进入一次。<span class="wm">谷哥看美股<span>AFQ RESEARCH</span></span></small>
 </div></body></html>`;
 
 export default {
