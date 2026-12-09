@@ -96,7 +96,7 @@ def w(path, text):
 # 全景版：site/<看板>/（订阅者可看）；专业版：site/pro/<看板>/（门禁只放行专业版用户）。
 # 菜单：全景版的看板平铺；“专业版 ▾”下拉列出专业版栏目。非专业版用户点下拉里的项目，弹出说明窗，不跳转。
 SHOW_PRO = False  # 2026-12-09 Grant：专业版暂不公开——菜单、首页、说明窗都不出现专业版；/pro/ 门禁照旧，只有专业版口令能看
-FREE = [('macro', '宏观'), ('fed', '美联储'), ('labor', '劳动力'), ('stress', '压力'), ('sectors', '行业'), ('reflex', '反身性'), ('week', '日历'), ('record', '记录')]
+FREE = [('macro', '宏观'), ('fed', '美联储'), ('labor', '劳动力'), ('stress', '压力'), ('week', '日历'), ('record', '记录')]
 PRO_ITEMS = [  # key, 栏目名, 一句话（仓库里已有的才列；新栏目逐项加在这里）
     ('macro', 'AFQ 跨资产看板', '四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据'),
     ('stress', 'AFQ 跨资产压力热力图', '信用、波动、趋势、周期四组 16 项指标在两年里的分位'),
@@ -392,11 +392,7 @@ def record():
             v, a = get(rd(os.path.join(SITE, *path, 'data', 'latest.json'))); row[key] = dict(v=v, asof=a)
         except Exception as e:
             print('  (record: no %s: %s)' % (key, e))
-    try:
-        x = rd(os.path.join(SITE, 'reflex', 'data', 'latest.json'))
-        row['reflex'] = dict(asof=x['asof'], **{t['key']: t['stage'] for t in x['themes']})
-    except Exception as e:
-        print('  (record: no reflex: %s)' % e)
+    # 反身性阶段暂不公开（2026-12-09），不进公开记录
     R['rows'].append(row); R['rows'].sort(key=lambda r: r['week'])
     R['built'] = __import__('datetime').datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')
     w(REC, json.dumps(R, ensure_ascii=False, separators=(',', ':')))

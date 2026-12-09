@@ -1,1 +1,63 @@
-{"rows":[{"week":"2026-11-20","xa":{"equity":-50,"bond":-50,"commodity":-50,"fx":43},"stress":{"v":7.8,"asof":"2026-11-20"},"fed":{"v":69.2,"asof":"2026-11-20"},"backfill":true},{"week":"2026-11-27","xa":{"equity":-67,"bond":-50,"commodity":-50,"fx":29},"stress":{"v":7.5,"asof":"2026-11-27"},"fed":{"v":69.2,"asof":"2026-11-27"},"backfill":true},{"week":"2026-12-04","xa":{"equity":-56,"bond":-50,"commodity":-50,"fx":29},"cycle":{"v":7,"asof":"2026-12-04"},"stress":{"v":6.4,"asof":"2026-12-04"},"fed":{"v":69.2,"asof":"2026-12-04"},"reflex":{"asof":"2026-12-06","ai":7,"quantum":7,"space":7,"humanoid":5},"backfill":true}],"note":"2026-11-20 至 12-04 为补录：跨资产得分取当日记录的收盘得分；压力均分为事后按同一方法重算。"}
+{
+ "rows": [
+  {
+   "week": "2026-11-20",
+   "xa": {
+    "equity": -50,
+    "bond": -50,
+    "commodity": -50,
+    "fx": 43
+   },
+   "stress": {
+    "v": 7.8,
+    "asof": "2026-11-20"
+   },
+   "fed": {
+    "v": 69.2,
+    "asof": "2026-11-20"
+   },
+   "backfill": true
+  },
+  {
+   "week": "2026-11-27",
+   "xa": {
+    "equity": -67,
+    "bond": -50,
+    "commodity": -50,
+    "fx": 29
+   },
+   "stress": {
+    "v": 7.5,
+    "asof": "2026-11-27"
+   },
+   "fed": {
+    "v": 69.2,
+    "asof": "2026-11-27"
+   },
+   "backfill": true
+  },
+  {
+   "week": "2026-12-04",
+   "xa": {
+    "equity": -56,
+    "bond": -50,
+    "commodity": -50,
+    "fx": 29
+   },
+   "cycle": {
+    "v": 7,
+    "asof": "2026-12-04"
+   },
+   "stress": {
+    "v": 6.4,
+    "asof": "2026-12-04"
+   },
+   "fed": {
+    "v": 69.2,
+    "asof": "2026-12-04"
+   },
+   "backfill": true
+  }
+ ],
+ "note": "2026-11-20 至 12-04 为补录：跨资产得分取当日记录的收盘得分；压力均分为事后按同一方法重算。"
+}

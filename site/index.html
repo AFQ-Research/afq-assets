@@ -274,8 +274,6 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
       <a class="lrow" href="/stress/"><span class="lk">跨资产压力</span><span class="lv" id="l-stress">—</span><span class="lgo">压力 ›</span></a>
       <a class="lrow" href="/labor/"><span class="lk">劳动力冷热</span><span class="lv" id="l-labor">—</span><span class="lgo">劳动力 ›</span></a>
       <a class="lrow" href="/fed/"><span class="lk">鸽鹰指数</span><span class="lv" id="l-dh">—</span><span class="lgo">美联储 ›</span></a>
-      <a class="lrow" href="/reflex/"><span class="lk">反身性阶段</span><span class="lv" id="l-reflex">—</span><span class="lgo">反身性 ›</span></a>
-      <a class="lrow" href="/sectors/"><span class="lk">行业今日</span><span class="lv" id="l-sect">—</span><span class="lgo">行业 ›</span></a>
     </section>
   </section>
 
@@ -294,16 +292,10 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
       <a class="card bcard" href="/stress/"><span class="idx">04</span><div class="sec"><h2>跨资产压力热力图</h2></div>
         <p class="t">信用、波动与相关性、趋势与广度、周期与宏观四组压力读数和两年走势。</p>
         <div class="v" id="b-stress">—</div><div class="go"><span class="u">/stress/ · 每个交易日</span><b>进入 <i>→</i></b></div></a>
-      <a class="card bcard" href="/sectors/"><span class="idx">05</span><div class="sec"><h2>行业色块总览</h2></div>
-        <p class="t">AI 产业链、地产、量子计算、太空科技按环节拆开，看资金今天往哪条链上走。</p>
-        <div class="v" id="b-sectors">—</div><div class="go"><span class="u">/sectors/ · 每个交易日</span><b>进入 <i>→</i></b></div></a>
-      <a class="card bcard" href="/reflex/"><span class="idx">06</span><div class="sec"><h2>反身性矩阵</h2></div>
-        <p class="t">按 Soros 的繁荣—崩溃八阶段，看 AI、量子、太空、人形机器人各自走到了哪一步。</p>
-        <div class="v" id="b-reflex">—</div><div class="go"><span class="u">/reflex/ · 每周日</span><b>进入 <i>→</i></b></div></a>
-      <a class="card bcard" href="/week/"><span class="idx">07</span><div class="sec"><h2>本周美股日历</h2></div>
+      <a class="card bcard" href="/week/"><span class="idx">05</span><div class="sec"><h2>本周美股日历</h2></div>
         <p class="t">本周的宏观数据、财报和重大事件，美东时间，可一键存入手机日历。</p>
         <div class="v" id="b-week">—</div><div class="go"><span class="u">/week/ · 每周一</span><b>进入 <i>→</i></b></div></a>
-      <a class="card bcard" href="/record/"><span class="idx">08</span><div class="sec"><h2>读数公开记录</h2></div>
+      <a class="card bcard" href="/record/"><span class="idx">06</span><div class="sec"><h2>读数公开记录</h2></div>
         <p class="t">每周记录一行各框架当时的读数，写入后不再改动，留给读者检验。</p>
         <div class="v" id="b-record">—</div><div class="go"><span class="u">/record/ · 每周五</span><b>进入 <i>→</i></b></div></a>
     </div>
@@ -386,10 +378,6 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
     put('l-labor',[[sg(v),c],[D.index.band]]);put('b-labor',[[sg(v),c],['冷热指数 · '+D.index.band]]);}).catch(()=>{});
   J('/stress/data/latest.json').then(D=>{const v=D.summary.avg,c=v>=7?'#d27a5c':v>=4.5?'#c9a96a':'#8fb38a';
     put('l-stress',[[v.toFixed(1)+'/10',c],[D.summary.level+'，'+D.summary.high+' 项在 7 分以上']]);put('b-stress',[[v.toFixed(1)+'/10',c],['压力均分 · '+D.summary.level]]);}).catch(()=>{});
-  J('/reflex/data/latest.json').then(D=>{const t=D.themes.map(x=>x.name+' '+x.stage).join(' · ');
-    put('l-reflex',[[t,'#c9a96a']]);const hi=D.themes.filter(x=>x.stage>=7).length;put('b-reflex',[[hi+'/'+D.themes.length,'#d27a5c'],[' 个主题在第 7 阶段以后']]);}).catch(()=>{});
-  J('/sectors/data/latest.json').then(D=>{const I=D.industries.filter(x=>x.d1!=null).sort((a,b)=>b.d1-a.d1);if(!I.length)return;const f=v=>(v>0?'+':'')+v.toFixed(1)+'%',c=v=>v>0?'#8fb38a':v<0?'#d27a5c':'#8a8272';
-    put('l-sect',[[I[0].n+' '+f(I[0].d1),c(I[0].d1)],[' 最强 · '+I[I.length-1].n+' '+f(I[I.length-1].d1)+' 最弱']]);put('b-sectors',[[I[0].n+' '+f(I[0].d1),c(I[0].d1)],[' 今日最强']]);}).catch(()=>{});
   J('/record/data/latest.json').then(D=>{const n=D.rows.length,l=D.rows[D.rows.length-1];put('b-record',[[n+' 周','#c9a96a'],[' 最近一行 '+l.week]]);}).catch(()=>{});
 }
 </script>

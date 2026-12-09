@@ -94,7 +94,7 @@ html.is-pro .kicker .ed b{color:var(--pro)}
 <body>
 <header class="mast"><div class="wrap">
   <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ RESEARCH</span></a>
-  <nav><a href="/macro/">宏观</a><a href="/fed/">美联储</a><a href="/labor/">劳动力</a><a href="/stress/">压力</a><a href="/sectors/">行业</a><a href="/reflex/">反身性</a><a href="/week/">日历</a><a class="on" href="/record/">记录</a></nav>
+  <nav><a href="/macro/">宏观</a><a href="/fed/">美联储</a><a href="/labor/">劳动力</a><a href="/stress/">压力</a><a href="/week/">日历</a><a class="on" href="/record/">记录</a></nav>
   <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>
 </div></header>
 <main class="wrap">
@@ -122,7 +122,6 @@ html.is-pro .kicker .ed b{color:var(--pro)}
         <li><b>压力均分（1–10）</b>16 个跨资产压力指标的平均分位，7 以上为高压力。</li>
         <li><b>鸽鹰指数（0–100）</b>FOMC 参与者近期讲话的加权读数，60 以上偏鹰，40 以下偏鸽。</li>
         <li><b>劳动力冷热（−100 到 +100）</b>正值偏热，负值偏冷。</li>
-        <li><b>反身性阶段（1–8）</b>AI、量子、太空、人形机器人各自所处的繁荣—崩溃阶段。</li>
       </ul>
       <div class="dl"><a href="data/latest.json" download="afq-record.json">下载 JSON</a><a id="csv" href="#" download="afq-record.csv">下载 CSV</a></div>
     </aside>
@@ -155,19 +154,18 @@ html.is-pro .kicker .ed b{color:var(--pro)}
       if(prev){const ch=COLS.filter(([k])=>Math.sign(Math.round(last.xa[k]/30))!==Math.sign(Math.round(prev.xa[k]/30))).map(([,n])=>n);Hd.append(document.createTextNode(ch.length?'；较前一周 '+ch.join('、')+' 换档。':'；四类资产档位与前一周相同。'));}
       else Hd.append(document.createTextNode('。'));}
     const T=$('tab');T.replaceChildren();const th=h('thead');
-    const g=h('tr','g');[['',1,'l'],['四类资产',4,''],['周期',1,'sep'],['压力',1,'sep'],['美联储',1,'sep'],['劳动力',1,'sep'],['反身性阶段',4,'sep']].forEach(([t,n,c])=>{const e=h('th',c,t);e.colSpan=n;g.append(e);});th.append(g);
-    const r=h('tr');r.append(h('th','','周'));COLS.forEach(([,n])=>r.append(h('th','',n)));r.append(h('th','sep','钟摆'),h('th','sep','均分'),h('th','sep','鸽鹰'),h('th','sep','冷热'));TH.forEach(([,n],i)=>r.append(h('th',i?'':'sep',n)));th.append(r);T.append(th);
+    const g=h('tr','g');[['',1,'l'],['四类资产',4,''],['周期',1,'sep'],['压力',1,'sep'],['美联储',1,'sep'],['劳动力',1,'sep']].forEach(([t,n,c])=>{const e=h('th',c,t);e.colSpan=n;g.append(e);});th.append(g);
+    const r=h('tr');r.append(h('th','','周'));COLS.forEach(([,n])=>r.append(h('th','',n)));r.append(h('th','sep','钟摆'),h('th','sep','均分'),h('th','sep','鸽鹰'),h('th','sep','冷热'));th.append(r);T.append(th);
     const tb=h('tbody');
     R.forEach(x=>{const tr=h('tr',x.backfill?'bf':'');tr.append(h('td','',x.week));
       COLS.forEach(([k])=>{const v=x.xa[k];tr.append(h('td',v==null?'na':xc(k,v),v==null?'—':sg(v)));});
       const cell=(o,f,cl)=>{const td=h('td','sep'+(o?'':' na'));if(o){const b=h('span',cl?cl(o.v):'',f(o.v));td.append(b);if(o.asof&&o.asof!==x.week)td.append(h('small','',md(o.asof)));}else td.textContent='—';return td;};
       tr.append(cell(x.cycle,v=>v+'/10',v=>v>=7?'bear':v<=4?'bull':''),cell(x.stress,v=>v.toFixed(1),v=>v>=7?'bear':v<=3?'bull':''),cell(x.fed,v=>v.toFixed(1),v=>v>60?'bear':v<40?'bull':''),cell(x.labor,v=>sg(v),v=>v>=20?'bear':v<=-20?'bull':''));
-      TH.forEach(([k],i)=>{const v=x.reflex?x.reflex[k]:null;tr.append(h('td',(i?'':'sep')+(v==null?' na':v>=7?' bear':v>=5?'':' bull'),v==null?'—':String(v)));});
       tb.append(tr);});
     T.append(tb);
     $('bfnote').textContent=D.note||'';
-    const head=['week','equity','bond','commodity','fx','cycle','stress','fed_index','labor_index','reflex_ai','reflex_quantum','reflex_space','reflex_humanoid','backfill'];
-    const lines=[head.join(',')].concat(D.rows.map(x=>[x.week,x.xa.equity,x.xa.bond,x.xa.commodity,x.xa.fx,x.cycle?x.cycle.v:'',x.stress?x.stress.v:'',x.fed?x.fed.v:'',x.labor?x.labor.v:'',...TH.map(([k])=>x.reflex&&x.reflex[k]!=null?x.reflex[k]:''),x.backfill?1:0].join(',')));
+    const head=['week','equity','bond','commodity','fx','cycle','stress','fed_index','labor_index','backfill'];
+    const lines=[head.join(',')].concat(D.rows.map(x=>[x.week,x.xa.equity,x.xa.bond,x.xa.commodity,x.xa.fx,x.cycle?x.cycle.v:'',x.stress?x.stress.v:'',x.fed?x.fed.v:'',x.labor?x.labor.v:'',x.backfill?1:0].join(',')));
     try{$('csv').href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));}catch(e){}
   };
   if(window.AFQ_DATA)render(window.AFQ_DATA);
