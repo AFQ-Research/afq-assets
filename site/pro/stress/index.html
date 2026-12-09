@@ -290,11 +290,12 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
 /*END EDITION*/
 </style>
 <!--L1:<style>
-/* 全景版：只给平均分、走势与四组读数，三栏一屏 */
+/* 全景版（2026-12-09 分层表）：只给平均分和四组读数；16 个指标、走势和解读在专业版 */
 .cols{grid-template-columns:1fr!important}
-.stack{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);column-gap:32px;align-items:stretch}
+.stack{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:32px;align-items:stretch}
 .stack>.card{margin:0}
-@media(max-width:1100px){.stack{grid-template-columns:1fr 1fr}.stack>#trend{grid-column:1/-1;order:3}}
+#groups .mg{gap:18px}#groups .mgv{font-size:30px}
+@media(max-width:1100px){.stack{grid-template-columns:1fr}}
 @media(max-width:680px){.stack{grid-template-columns:1fr}}
 </style>-->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500&family=Bodoni+Moda:ital,wght@1,900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -333,14 +334,18 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
             <div class="lvlx" id="lvl">—</div>
           </div>
         </div>
+<!--L2-->
         <div class="kv3"><span>较 5 个交易日前</span><span>较 20 个交易日前</span><span>7 分以上</span><b class="num" id="c5">—</b><b class="num" id="c20">—</b><b class="num" id="hi">—</b></div>
         <p class="sread" id="read"></p>
+<!--/L2-->
       </section>
-      <section class="card c1 grow" id="trend"><span class="idx"><!--L2-->03<!--/L2--><!--L1:02--></span>
+<!--L2-->
+      <section class="card c1 grow" id="trend"><span class="idx">03</span>
         <div class="sec"><h2>两年走势<small>每日平均分，虚线 7 分为高压力</small></h2></div>
         <div class="hc" id="hc"></div>
       </section>
-      <section class="card c3" id="groups"><span class="idx"><!--L2-->04<!--/L2--><!--L1:03--></span>
+<!--/L2-->
+      <section class="card c3" id="groups"><span class="idx"><!--L2-->04<!--/L2--><!--L1:02--></span>
         <div class="sec"><h2>分组压力<small>组内指标平均分，1–10</small></h2></div>
         <div id="grp"></div>
       </section>
@@ -411,8 +416,8 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
     const Hd=$('headline');Hd.replaceChildren();
     const add=(t,c)=>Hd.append(c?h('span',c,t):document.createTextNode(t));
     add('跨资产压力 ');add(S.avg.toFixed(1)+'/10 '+S.level,cls(S.avg));
-    const top=D.rows.slice(0,3).map(r=>SHORT[r.id]||r.name).join('、');
-    add('：'+S.high+' 项在 7 分以上，最紧的是'+top);
+    if(D.rows&&D.rows.length){const top=D.rows.slice(0,3).map(r=>SHORT[r.id]||r.name).join('、');add('：'+S.high+' 项在 7 分以上，最紧的是'+top);}
+    else{const G2=D.groups.slice().sort((a,b)=>b.avg-a.avg);add('：四组中'+G2[0].name+'压力最高（'+G2[0].avg.toFixed(1)+'），'+G2[G2.length-1].name+'最低（'+G2[G2.length-1].avg.toFixed(1)+'）');}
     $('asof').textContent=D.asof;
 
     const R=$('rows');if(R){R.replaceChildren();
@@ -429,14 +434,14 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
     $('heat').append(tip);}
 
     const a=$('avg');a.textContent=S.avg.toFixed(1);a.style.color=col(S.avg);
-    const l=$('lvl');l.replaceChildren(h('span','',S.level+'压力'),h('br'),h('small','','两年第 '+S.pct+' 百分位'));l.style.color=col(S.avg);l.querySelector('small').style.cssText='font-size:12px;color:var(--mut);font-weight:400';
-    $('c5').textContent=sg(S.chg5);$('c20').textContent=sg(S.chg20);$('hi').textContent=S.high+' / '+S.n;
+    const l=$('lvl');l.replaceChildren(h('span','',S.level+'压力'),h('br'),h('small','',S.pct!=null?'两年第 '+S.pct+' 百分位':'1 分最平静，10 分压力最大'));l.style.color=col(S.avg);l.querySelector('small').style.cssText='font-size:12px;color:var(--mut);font-weight:400';
+    if($('c5')){$('c5').textContent=sg(S.chg5);$('c20').textContent=sg(S.chg20);$('hi').textContent=S.high+' / '+S.n;}
     dial($('gauge'),S.avg,true);
-    $('read').textContent=D.read||'';
+    if($('read'))$('read').textContent=D.read||'';
     const G=$('grp');G.replaceChildren();
     const MG=h('div','mg');D.groups.forEach(g=>{const c=h('div');dial(c,g.avg,false);const b=h('b','num mgv',g.avg.toFixed(1));b.style.color=col(g.avg);c.append(b,h('span','',g.name+'（'+g.n+'）'));MG.append(c);});G.append(MG);
     
-    requestAnimationFrame(()=>chart($('hc')));
+    if($('hc'))requestAnimationFrame(()=>chart($('hc')));
   };
   let data=window.AFQ_DATA;
   const go=d=>{data=d;render(d);};

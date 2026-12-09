@@ -377,7 +377,7 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
   J('/labor/data/latest.json').then(D=>{const v=D.index.value,c=v>=50?'#d27a5c':v>=20?'#c9a96a':v>-20?'#8a8272':v>-50?'#7f9cb5':'#7f9cb5';
     put('l-labor',[[sg(v),c],[D.index.band]]);put('b-labor',[[sg(v),c],['冷热指数 · '+D.index.band]]);}).catch(()=>{});
   J('/stress/data/latest.json').then(D=>{const v=D.summary.avg,c=v>=7?'#d27a5c':v>=4.5?'#c9a96a':'#8fb38a';
-    put('l-stress',[[v.toFixed(1)+'/10',c],[D.summary.level+'，'+D.summary.high+' 项在 7 分以上']]);put('b-stress',[[v.toFixed(1)+'/10',c],['压力均分 · '+D.summary.level]]);}).catch(()=>{});
+    put('l-stress',[[v.toFixed(1)+'/10',c],[D.summary.level+'压力 · 四组读数']]);put('b-stress',[[v.toFixed(1)+'/10',c],['压力均分 · '+D.summary.level]]);}).catch(()=>{});
   J('/record/data/latest.json').then(D=>{const n=D.rows.length,l=D.rows[D.rows.length-1];put('b-record',[[n+' 周','#c9a96a'],[' 最近一行 '+l.week]]);}).catch(()=>{});
 }
 </script>

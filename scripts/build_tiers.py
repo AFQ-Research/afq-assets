@@ -26,10 +26,14 @@ def pick(d, keys):
     return {k: d[k] for k in keys if k in d}
 
 def lite_fed(d):
-    # 全景版：鸽鹰指数当前读数、市场定价的利率路径、官员光谱、讲话要点与原文、决议、褐皮书；指数历史和每次讲话的评分只在专业版。
     # 期货隐含的各月利率曲线不放（只给概率和累计幅度这类衍生读数）。
-    o = pick(d, ['updated', 'built', 'asof_market', 'asof_speech', 'policy', 'index', 'fomc', 'tally26', 'tally27', 'effr', 'path', 'read', 'headline', 'watch', 'meet', 'beige'])
-    o['speech'] = [r[:4] + [None] + r[5:] for r in d['speech'][-6:]]
+    # 2026-12-09 分层表：全景版 = 利率路径、官员光谱、讲话与褐皮书原文链接（加上指数当前读数和决议事实）；
+    # 鸽鹰指数的拆解（每人评分数字、区间、人数）、历史、解读、讲话要点、纪要摘要和褐皮书摘要都在专业版。
+    o = pick(d, ['updated', 'built', 'asof_market', 'asof_speech', 'policy', 'fomc', 'tally26', 'tally27', 'effr', 'path', 'headline', 'watch'])
+    o['index'] = pick(d['index'], ['value', 'stance', 'date'])
+    o['speech'] = [r[:4] + [None, r[5], '', r[7] if len(r) > 7 else None] for r in d['speech'][-6:]]
+    o['meet'] = [{k: v for k, v in m.items() if k != 'gist'} for m in d['meet']]
+    o['beige'] = dict(pick(d['beige'], ['date', 'url']), rows=[])
     o['noscore'] = True
     o['cal'] = d['cal'][:6]
     o['people'] = [pick(p, ['name', 'role', 'v26', 'v27', 'score', 'date', 'stale']) for p in d['people']]
@@ -41,7 +45,11 @@ def lite_labor(d):
     return o
 
 def lite_macro(d):
-    o = pick(d, ['asof', 'built', 'quad', 'next'])
+    o = pick(d, ['asof', 'built', 'next'])
+    # 2026-12-09 分层表：全景版只给事实与现状——周度得分（与 X 周图同口径）、钟摆读数、所处象限；
+    # 得分依据、钟摆特征与转向条件、象限的分项信号和解读、历史走势都在专业版
+    q = d.get('quad') or {}
+    if q: o['quad'] = pick(q, ['month', 'code', 'quadrant', 'cells'])
     # 全景版只给周度得分（每周最后一个交易日收盘，与 X 周图同口径）；评述去掉提到日度得分的半句，避免和周度得分打架
     def st(k, v):
         if v >= 30: return ('风险偏低' if k == 'equity' else '偏多'), 1
@@ -51,15 +59,14 @@ def lite_macro(d):
     for p in d['panel']:
         wk = p.get('weekly') or [[d['asof'], p['score']]]
         v = wk[-1][1]; sn, tn = st(p['key'], v)
-        txt = re.sub(r'[，,；;]\s*(?:得分|综合得分)[^，。；]*', '', p.get('text', ''))
-        o['panel'].append(dict(key=p['key'], name=p['name'], score=v, stance=sn, tone=tn, hist=[[x[0][5:], x[1]] for x in wk], text=txt))
+        o['panel'].append(dict(key=p['key'], name=p['name'], score=v, stance=sn, tone=tn, hist=[[x[0][5:], x[1]] for x in wk[-2:]]))
     o['wasof'] = (d['panel'][0].get('weekly') or [[d['asof']]])[-1][0]
-    o['cycle'] = {k: v for k, v in d['cycle'].items() if k != 'turn'}
+    o['cycle'] = pick(d['cycle'], ['reading', 'label', 'posture', 'asof'])
     more = []  # 其他看板的当前读数，取自各自已发布的数据
     try:
         s = rd(os.path.join(SITE, 'stress', 'data', 'latest.json'))['summary']; v = s['avg']
         c = '#ff5a4e' if v >= 8.5 else '#ff8a5c' if v >= 6.5 else '#e8b45a' if v >= 4.5 else '#7ec8f0' if v >= 2.5 else '#3ddc97'
-        more.append(dict(label='跨资产压力', value='%.1f/10' % v, sub='%s，%d 项在 7 分以上' % (s['level'], s['high']), href='/stress/', color=c))
+        more.append(dict(label='跨资产压力', value='%.1f/10' % v, sub='%s压力' % s['level'], href='/stress/', color=c))
     except Exception as e: print('  (no stress summary: %s)' % e)
     try:
         f = rd(os.path.join(PRO, 'fed', 'data', 'latest.json'))['index']; v = f['value']
@@ -74,9 +81,9 @@ def lite_macro(d):
     return o
 
 def lite_stress(d):
-    # 全景版：平均分、档位、四组读数、两年走势和解读；16 个指标的读数与得分只在专业版（只留前三名的名字给标题用）
-    o = pick(d, ['built', 'asof', 'summary', 'groups', 'hist', 'read', 'next'])
-    o['rows'] = [pick(r, ['id', 'name']) for r in d['rows'][:3]]
+    # 2026-12-09 分层表：全景版只给平均分、档位和四组读数；16 个指标、走势、5/20 日变化、分位和解读都在专业版
+    o = pick(d, ['built', 'asof', 'groups'])
+    o['summary'] = pick(d['summary'], ['avg', 'level', 'n'])
     return o
 
 def full_labor(d):

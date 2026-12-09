@@ -187,6 +187,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 @media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}#index{grid-column:1/-1}.cols3{grid-template-columns:1fr 1fr}#speeches{grid-column:1/-1}}
 @media(max-width:680px){.cols,.cols3{grid-template-columns:1fr}.ihead{grid-template-columns:1fr}.gauge{max-width:250px}.kv3{grid-template-columns:repeat(3,auto);gap:2px 12px}}
 </style>
+<!--L1:<style>
+/* 全景版（2026-12-09 分层表）：利率路径、官员光谱、讲话与褐皮书原文链接；鸽鹰指数的拆解、历史、每人评分和要点在专业版 */
+.ppl .sc{display:none}.ppl li{grid-template-columns:minmax(0,1fr) 120px!important}
+#iread:empty,.feed p:empty,.mt>p:empty{display:none}
+.feed li{display:flex!important;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0}.feed .chip{display:none!important}.feed p{margin:0!important;white-space:nowrap}
+</style>-->
 </head>
 <body>
 <header class="mast"><div class="wrap">
@@ -245,7 +251,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 
   <div class="cols3">
     <section class="card c2" id="speeches"><span class="idx">04</span>
-      <div class="sec"><h2>最近的讲话<small><!--L2-->评分 0–100<!--/L2--><!--L1:要点与原文--></small></h2></div>
+      <div class="sec"><h2>最近的讲话<small><!--L2-->评分 0–100<!--/L2--><!--L1:讲话者与原文--></small></h2></div>
       <ul class="feed" id="feed"></ul>
     </section>
     <section class="card c3" id="meetings"><span class="idx">05</span>
@@ -256,7 +262,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 <!--/L2-->
     </section>
     <section class="card c5" id="beige"><span class="idx">06</span>
-      <div class="sec"><h2>褐皮书要点<small id="bdate"></small></h2></div>
+      <div class="sec"><h2><!--L2-->褐皮书要点<!--/L2--><!--L1:褐皮书--><small id="bdate"></small></h2></div>
       <ul class="bb" id="bb"></ul>
     </section>
   </div>
@@ -374,7 +380,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     const iv=$('iv');iv.textContent=I.value.toFixed(1);iv.style.color=col(I.value);
     const ib=$('ib');ib.textContent=I.stance;ib.style.color=col(I.value);
     const C=$('ichg');C.replaceChildren();const ch=(l,v)=>{const s=h('span','',l);s.append(h('b','num',v));C.append(s);};
-    if(I.chg30!=null)ch('较 30 天前',sg(I.chg30));ch('评分区间',I.lo.toFixed(0)+'–'+I.hi.toFixed(0));ch('计入',I.n+' 人');
+    if(I.chg30!=null)ch('较 30 天前',sg(I.chg30));if(I.lo!=null)ch('评分区间',I.lo.toFixed(0)+'–'+I.hi.toFixed(0));if(I.n!=null)ch('计入',I.n+' 人');
     $('iread').textContent=D.read||'';
 
     const cy=D.cycles||[],c=cy[cy.length-1],pc=cy[cy.length-2];const Y=$('cyc');Y.replaceChildren();
@@ -407,12 +413,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     D.speech.slice().reverse().slice(0,6).forEach(r=>{const li=h('li');const v=r[4];
       const c=h('span','chip'+(v==null?' na':''),v==null?'无表态':String(v));if(v!=null)c.style.background=col(v);if(D.noscore)c.hidden=true;
       const w=h('span','who',short(r[1]));w.append(h('small','',md(r[0])+' · '+r[2]+(r[3]?' · 票委':'')+' · '+r[5]));
-      const p=h('p','',r[6]);if(r[7]){const a=h('a','','来源 ↗');a.href=r[7];a.target='_blank';a.rel='noopener';p.append(a);}
+      const p=h('p','',r[6]||'');if(r[7]){const a=h('a','',D.noscore?'原文 ↗':'来源 ↗');a.href=r[7];a.target='_blank';a.rel='noopener';p.append(a);}
       li.append(c,w,p);F.append(li);});
 
     const M=$('meet');M.replaceChildren();
     D.meet.forEach(r=>{const d=h('div','mt');const h3=h('h3');const [lab,cc]=DEC(r.decision);const tg=h('span','tagd',r.decision);tg.style.color=cc;tg.style.borderColor=cc;
-      h3.append(tg,document.createTextNode(r.date.slice(0,4)+' 年 '+md(r.date)));d.append(h3,h('div','m','目标区间 '+r.range+' · 表决 '+r.vote+' · 反对：'+r.dissent),h('p','',r.gist));
+      h3.append(tg,document.createTextNode(r.date.slice(0,4)+' 年 '+md(r.date)));d.append(h3,h('div','m','目标区间 '+r.range+' · 表决 '+r.vote+' · 反对：'+r.dissent),h('p','',r.gist||''));
       const lk=h('div','lk');[[r.url,'声明原文 ↗'],[r.minutes,'会议纪要 ↗']].forEach(([u,t])=>{if(/^https:/.test(u||'')){const a=h('a','',t);a.href=u;a.target='_blank';a.rel='noopener';lk.append(a);}});d.append(lk);M.append(d);});
 
     $('bdate').textContent=D.beige.date?D.beige.date.slice(0,4)+' 年 '+md(D.beige.date)+' 发布':'';

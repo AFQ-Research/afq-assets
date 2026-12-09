@@ -339,15 +339,17 @@ html.is-pro .kicker .ed b{color:var(--pro)}
       <div class="pscale" id="pscale"></div>
       <div class="pends"><span>1 恐惧 · 进攻</span><span>10 贪婪 · 防守</span></div>
       <div class="pread"><b id="cy-r">—</b><span id="cy-p">—</span></div>
-      <p class="ptext" id="cy-f"></p>
 <!--L2-->
+      <p class="ptext" id="cy-f"></p>
       <p class="cond"><em>转向</em><span id="cy-t"></span></p>
 <!--/L2-->
     </section>
     <section class="card c3" id="quad"><span class="idx">03</span>
         <div class="sec"><h2>AFQ 宏观象限<small id="qsig">增长与通胀的方向</small></h2></div>
         <div class="qgrid" id="qgrid"></div>
+<!--L2-->
         <p class="ptext" id="qnote"></p>
+<!--/L2-->
     </section>
     </div>
 
@@ -415,19 +417,19 @@ html.is-pro .kicker .ed b{color:var(--pro)}
       sv('line',{x1:0,x2:W,y1:y(0),y2:y(0),stroke:'rgba(236,230,216,.14)','stroke-dasharray':'2 3'},s);
       sv('polyline',{points:v.map((q,i)=>x(i)+','+y(q)).join(' '),fill:'none',stroke:col(p.tone),'stroke-width':1.8,'vector-effect':'non-scaling-stroke'},s);
       r.append(sp);
-      const t=h('p','atext');t.append(h('span','st '+cls(p.tone),p.stance),document.createTextNode(p.text));r.append(t);
+      const t=h('p','atext');t.append(h('span','st '+cls(p.tone),p.stance),document.createTextNode(p.text||''));r.append(t);
       R.append(r);
     });
 
     const S=$('pscale');S.replaceChildren();
     for(let k=1;k<=10;k++){const on=k===D.cycle.reading;const c=h('span','num'+(on?' on':''),String(k));const bg=k<=3?'143,179,138':k>=8?'210,122,92':k>=6?'201,169,106':'138,130,114';c.style.background=on?'rgb('+bg+')':'rgba('+bg+',.16)';S.append(c);}
     {const R=$('cy-r');R.replaceChildren(document.createTextNode(D.cycle.reading),h('small','','/10'));}$('cy-p').textContent=D.cycle.posture+' · '+D.cycle.label;
-    $('cy-f').textContent=D.cycle.feature;$('cy-t').textContent=D.cycle.turn;
+    if($('cy-f'))$('cy-f').textContent=D.cycle.feature||'';if($('cy-t'))$('cy-t').textContent=D.cycle.turn||'';
 
     const Q=D.quad;if(Q){const G=$('qgrid');G.replaceChildren();
       Q.cells.forEach(c=>{const e=h('div','qc'+(c[0]===Q.code?' on':''));e.title=c[1]+'，顺风：'+c[2];e.append(h('b','',c[1]),document.createTextNode('顺风：'+c[2]));G.append(e);});
-      $('qsig').textContent=Q.month+' · 增长 '+Q.g_up+'/3 上行，通胀 '+Q.i_up+'/3 上行';
-      $('qnote').textContent=Q.note;}
+      $('qsig').textContent=Q.g_up!=null?Q.month+' · 增长 '+Q.g_up+'/3 上行，通胀 '+Q.i_up+'/3 上行':Q.month+' · '+Q.quadrant;
+      if($('qnote'))$('qnote').textContent=Q.note||'';}
     if(D.fed&&D.fed.path&&$('fed-chart')&&document.getElementById('fed-chart')){
     $('fd-range').textContent=D.fed.range;$('fd-read').textContent=D.fed.read||'';$('fd-stance').textContent=D.fed.stance;
     const last=D.fed.path[D.fed.path.length-1];$('fd-cum').textContent='+'+Math.round(last[2])+'bp';
