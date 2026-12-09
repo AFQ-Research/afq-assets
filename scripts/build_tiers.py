@@ -88,8 +88,8 @@ def lite_stress(d):
     return o
 
 def full_labor(d):
-    # 劳动力：全景版就是完整版（2026-12-09 分层表）
-    return d
+    # 劳动力：全景版是完整版，只有换档条件留在专业版（2026-12-09 Grant）
+    return {k: v for k, v in d.items() if k != 'turns'}
 
 LITE = {'stress': lite_stress, 'fed': lite_fed, 'labor': full_labor, 'macro': lite_macro}  # macro 最后：它的“其他读数”引用其余看板
 FULL_HTML = {'labor'}  # 这些看板的全景版页面 = 完整版页面（只去掉版本注释）
@@ -110,6 +110,7 @@ PRO_ITEMS = [  # key, 栏目名, 一句话（仓库里已有的才列；新栏�
     ('macro', 'AFQ 跨资产看板', '四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据'),
     ('stress', 'AFQ 跨资产压力热力图', '信用、波动、趋势、周期四组 16 项指标在两年里的分位'),
     ('fed', '美联储观察 · 专业版', '鸽鹰指数一年走势、每次讲话的评分、本轮会议周期统计、期货隐含利率曲线'),
+    ('labor', '劳动力市场观察 · 专业版', '全景版全部内容，加上四个分项的换档条件'),
 ]
 TITLE = {'macro': 'AFQ 跨资产看板', 'fed': '美联储观察', 'labor': '劳动力市场观察', 'stress': 'AFQ 跨资产压力热力图', 'week': '本周美股日历'}
 
@@ -411,6 +412,7 @@ def main():
     for k, fn in LITE.items():
         src = open(os.path.join(PRO, k, 'index.html')).read()
         if k in FULL_HTML:  # 全景版 = 完整版：保留 L2 段，去掉只在精简版的 L1 段
+            src = re.sub(r'<!--P-->.*?<!--/P-->\n?', '', src, flags=re.S)  # <!--P--> 段只在专业版
             src = re.sub(r'<!--L1:.*?-->\n?', '', src, flags=re.S).replace('<!--L2-->', '').replace('<!--/L2-->', '')
         else:
             src = lite_html(src)

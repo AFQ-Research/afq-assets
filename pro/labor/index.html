@@ -230,12 +230,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     </section>
   </div>
 
-<!--L2-->
+<!--P-->
   <section class="card c5 turns" id="turns"><span class="idx">05</span>
     <div class="sec"><h2>换档条件<small>出现什么，分项会明显转冷或转热</small></h2></div>
     <div class="tgrid" id="tgrid"></div>
   </section>
-<!--/L2-->
+<!--/P-->
 
   <div class="subs"><div><b>每周六晚（美东），一期周报讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>
 
@@ -396,9 +396,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     const N=$('next');N.replaceChildren(h('li','hd','接下来的看点'));
     D.next.forEach(x=>{const li=h('li');li.append(h('b','num',x[0]),h('span','',x[1]));N.append(li);});
 
-    const G=$('tgrid');G.replaceChildren();
+    const G=$('tgrid');if(G)G.replaceChildren();
     requestAnimationFrame(()=>{hchart($('hchart'),D);nfpc($('nfpc'),D.nfp);urc($('urc'),D.ur);});
-    D.turns.forEach(q=>{const p=D.pillars.find(z=>z.key===q.key);const d=h('div');d.append(h('h3','',q.name+'（'+sg(p.score)+'）'));
+    if(G)D.turns.forEach(q=>{const p=D.pillars.find(z=>z.key===q.key);const d=h('div');d.append(h('h3','',q.name+'（'+sg(p.score)+'）'));
       const a=h('p');a.append(h('span','c','转冷：'),document.createTextNode(q.cold));const c=h('p');c.append(h('span','h','转热：'),document.createTextNode(q.hot));d.append(a,c);G.append(d);});
   };
   let data=window.AFQ_DATA;
