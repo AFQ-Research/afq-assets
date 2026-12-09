@@ -45,7 +45,7 @@ def lite_labor(d):
     return o
 
 def lite_macro(d):
-    o = pick(d, ['asof', 'built', 'next'])
+    o = pick(d, ['asof', 'built'])  # “接下来的看点”与日历页重复，不放（2026-12-09）
     # 2026-12-09 分层表：全景版只给事实与现状——周度得分（与 X 周图同口径）、钟摆读数、所处象限；
     # 得分依据、钟摆特征与转向条件、象限的分项信号和解读、历史走势都在专业版
     q = d.get('quad') or {}

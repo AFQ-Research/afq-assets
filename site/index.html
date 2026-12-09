@@ -366,7 +366,6 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
     put('l-cycle',[[D.cycle.reading+'/10','#c9a96a'],[D.cycle.posture]]);
     $('asof').textContent='数据截至 '+D.asof;
     put('b-macro',[[neg+' 类','#d27a5c'],['偏空或风险偏高 · 钟摆 '+D.cycle.reading+'/10']]);
-    if(D.next&&D.next.length)put('b-week',[[D.next[0][0],'#8fb38a'],[D.next[0][1]]]);
   }).catch(()=>{});
   J('/fed/data/latest.json').then(D=>{const v=D.index.value,c=v>60?'#d27a5c':v<40?'#7f9cb5':'#b8b0a0';
     put('l-dh',[[v.toFixed(1),c],[D.index.stance+'，较 30 天前 '+(D.index.chg30>0?'+':D.index.chg30<0?'−':'')+Math.abs(D.index.chg30||0).toFixed(1)]]);
