@@ -311,42 +311,52 @@ html.is-pro .kicker .ed b{color:var(--pro)}
 .pmodal .soon{border-radius:2px!important;background:transparent!important;border:1px solid var(--gold);font:400 11px/1 var(--f-mono)!important;letter-spacing:2px;height:32px!important}
 /*END EDITION*/
 </style>
+<style>
+.skpis{grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr))!important}
+.skpis .sbar{position:relative;height:6px;margin:8px 0 2px;background:linear-gradient(90deg,rgba(143,179,138,.22),rgba(201,169,106,.22) 50%,rgba(210,122,92,.28));border-radius:1px}
+.skpis .sbar i{position:absolute;top:-4px;width:3px;height:14px;background:var(--ink);transform:translateX(-50%)}
+.skpis .sbar span{position:absolute;top:-2px;width:1px;height:10px;background:rgba(236,230,216,.35);left:66.7%}
+.skpis .v small{font:400 13px/1 var(--f-mono);color:var(--ink-3);margin-left:4px}
+@media(max-width:1100px){.skpis{grid-template-columns:1fr 1fr!important}.skpis .kpi:first-child{grid-column:1/-1;border-bottom:1px solid var(--gold-faint)}}
+</style>
 </head>
 <body>
 <header class="mast"><div class="wrap">
   <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ RESEARCH</span></a>
-  <nav><a class="on" href="/macro/">宏观</a><a href="/fed/">美联储</a><a href="/labor/">劳动力</a><a href="/stress/">压力</a><a href="/week/">日历</a><a href="/record/">记录</a></nav>
+  <nav><a class="on" href="/macro/">跨资产</a><a href="/fed/">美联储</a><a href="/labor/">劳动力</a><a href="/week/">日历</a><a href="/record/">记录</a></nav>
   <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>
 </div></header>
 
 <main class="wrap">
   <section class="lead">
     <p class="kicker"><span class="ed">AFQ 投研看板 · <b>全景版</b></span>AFQ Research · Cross-Asset Monitor</p>
-    <h1>AFQ <em>宏观看板</em></h1>
+    <h1>AFQ <em>跨资产看板</em></h1>
     <p class="thesis" id="headline">—</p>
-    <p class="deck">四类资产信号、周期钟摆和宏观象限放在一起看，判断它们是否互相印证。每周更新，不是实时行情；这是框架信号，不是投资建议。</p>
+    <p class="deck">四类资产信号、跨资产压力、周期钟摆和宏观象限放在一起看，判断它们是否互相印证。每周更新，不是实时行情；这是框架信号，不是投资建议。</p>
     <div class="stamp">Data as of<b id="asof">—</b>US close · weekly</div>
   </section>
 
   <div class="khead"><span class="idx">01</span><h2>四类资产信号</h2><small>得分 −100 到 +100，≥ +30 偏多，≤ −30 偏空；股票一类衡量风险水平，债券方向针对美债价格</small></div>
   <section class="kpis" id="kpis" aria-label="四类资产得分"></section>
+  <div class="khead" id="stress"><span class="idx">02</span><h2>跨资产压力</h2><small id="s-sub">16 个指标分四组，各自和过去两年比；1 分最平静，10 分压力最大，7 分以上为高压力</small></div>
+  <section class="kpis skpis" id="skpis" aria-label="跨资产压力"></section>
 
   <div class="cols">
 
     <div class="stack">
-    <section class="card c2" id="cycle"><span class="idx">02</span>
+    <section class="card c2" id="cycle"><span class="idx">03</span>
       <div class="sec"><h2>AFQ 周期钟摆<small>贪婪与恐惧之间</small></h2></div>
       <div class="pscale" id="pscale"></div>
       <div class="pends"><span>1 恐惧 · 进攻</span><span>10 贪婪 · 防守</span></div>
       <div class="pread"><b id="cy-r">—</b><span id="cy-p">—</span></div>
     </section>
-    <section class="card c3" id="quad"><span class="idx">03</span>
+    <section class="card c3" id="quad"><span class="idx">04</span>
         <div class="sec"><h2>AFQ 宏观象限<small id="qsig">增长与通胀的方向</small></h2></div>
         <div class="qgrid" id="qgrid"></div>
     </section>
     </div>
 
-    <section class="card c4" id="more"><span class="idx">04</span>
+    <section class="card c4" id="more"><span class="idx">05</span>
       <div class="sec"><h2>其他读数<small>各看板的当前读数</small></h2></div>
       <div id="mrows"></div>
       <ul class="nextl" id="next"></ul>
@@ -361,6 +371,7 @@ html.is-pro .kicker .ed b{color:var(--pro)}
     <p>AFQ 跨资产看板：框架借鉴了 Stanley Druckenmiller 在多次公开访谈中强调的原则：流动性和央行优先，跨资产相互印证，不用估值择时。综合得分 = 该类全部指标信号（利多 +1、中性 0、利空 −1）的平均值 ×100。</p>
     <p>AFQ 周期钟摆：框架借鉴了 Howard Marks 在备忘录和《Mastering the Market Cycle》中提出的周期钟摆思想：判断市场此刻在贪婪与恐惧之间的位置，而不是预测下一步。读数是按清单打分后的判断，周期样本太少，没有统计检验。</p>
     <p>AFQ 宏观象限：框架借鉴了 Ray Dalio 以经济增长和通胀两个维度划分宏观环境的思路。用最近 3 个月均值对比 12 个月均值近似方向，月度数据，比行情滞后一到两个月；是环境分类，不是收益预测。</p>
+    <p>跨资产压力：信用、波动与相关性、趋势与广度、周期与宏观四组共 16 个指标，每个指标按自己过去两年的分位换算成 1–10 分，组内取平均，总分为 16 个指标的平均。只用公开市场数据计算，页面只发布分数。
     <p>具体指标、阈值和回测由 AFQ Research 独立完成，与上述人士及其机构无关。股票一类的回测显示，得分对之后的波动和回撤有区分度、对涨跌方向没有。本页内容是框架信号与观察，不构成投资建议。</p>
   </details>
 
@@ -385,7 +396,7 @@ html.is-pro .kicker .ed b{color:var(--pro)}
     const P=D.panel,neg=P.filter(p=>p.score<=-30).length,pos=P.filter(p=>p.score>=30).length,neu=P.length-neg-pos;
     const H=$('headline');H.replaceChildren();
     const add=(t,c)=>H.append(c?h('span',c,t):document.createTextNode(t));
-    add('四类资产 ');add(neg+' 类偏空或风险偏高','r');add('、'+neu+' 类中性'+(pos?'、'+pos+' 类偏多':'')+'，周期钟摆 ');add(D.cycle.reading+'/10 '+D.cycle.posture,'a');if(D.quad){add('，宏观象限 ');add(D.quad.quadrant,'c');}
+    add('四类资产 ');add(neg+' 类偏空或风险偏高','r');add('、'+neu+' 类中性'+(pos?'、'+pos+' 类偏多':'')+'，周期钟摆 ');add(D.cycle.reading+'/10 '+D.cycle.posture,'a');if(D.quad){add('，宏观象限 ');add(D.quad.quadrant,'c');}if(LITE&&D.stress){add('，跨资产压力 ');add(D.stress.avg.toFixed(1)+' '+D.stress.level,D.stress.avg>=7?'r':'a');}
     $('asof').textContent=LITE&&D.wasof?D.wasof:D.asof;if(LITE&&D.wasof){const S=document.querySelector('.stamp');S.firstChild.textContent='Week ending';S.lastChild.textContent='US close · 每周得分';}
 
     const K=$('kpis');K.replaceChildren();
@@ -432,6 +443,13 @@ html.is-pro .kicker .ed b{color:var(--pro)}
       b.addEventListener('pointerleave',()=>{tip.hidden=true;});
     });
     }
+    const SK=$('skpis');if(SK&&D.stress){SK.replaceChildren();const S=D.stress;
+      const sc=v=>v>=7?'bear':v<=3.5?'bull':'flat';
+      const cell=(lbl,v,st,big)=>{const k=h('div','kpi');k.append(h('span','lbl',lbl));const b=h('span','v '+sc(v),v.toFixed(1));b.append(h('small','','/10'));k.append(b);if(st)k.append(h('span','st '+sc(v),st));
+        const t=h('div','sbar');const i=h('i');i.style.left=((v-1)/9*100)+'%';t.append(h('span'),i);k.append(t);return k;};
+      SK.append(cell('STRESS · 平均分',S.avg,S.level+'压力'));
+      S.groups.forEach(g=>SK.append(cell(g.name+'（'+g.n+' 项）',g.avg)));
+      if(S.asof){const sb=$('s-sub');sb.textContent=sb.textContent+'；数据截至 '+S.asof;}}
     const MR=$('mrows');MR.replaceChildren();(D.more||[]).forEach(x=>{const a=h('a','mrow');a.href=x.href;a.append(h('span','ml',x.label));const b=h('b','',x.value);b.className=tone(x.color);a.append(b,h('span','ms',x.sub||''),h('span','mg','查看 ›'));MR.append(a);});
     const N=$('next');N.replaceChildren(h('li','hd','接下来的看点'));
     D.next.forEach(x=>{const li=h('li');li.append(h('b','num',x[0]),h('span','',x[1]));N.append(li);});

@@ -66,7 +66,8 @@ def lite_macro(d):
     try:
         s = rd(os.path.join(SITE, 'stress', 'data', 'latest.json'))['summary']; v = s['avg']
         c = '#ff5a4e' if v >= 8.5 else '#ff8a5c' if v >= 6.5 else '#e8b45a' if v >= 4.5 else '#7ec8f0' if v >= 2.5 else '#3ddc97'
-        more.append(dict(label='跨资产压力', value='%.1f/10' % v, sub='%s压力' % s['level'], href='/stress/', color=c))
+        x = rd(os.path.join(SITE, 'stress', 'data', 'latest.json'))
+        o['stress'] = dict(avg=v, level=s['level'], asof=x['asof'], groups=x['groups'])  # 2026-12-09：压力并入跨资产看板
     except Exception as e: print('  (no stress summary: %s)' % e)
     try:
         f = rd(os.path.join(PRO, 'fed', 'data', 'latest.json'))['index']; v = f['value']
@@ -103,13 +104,14 @@ def w(path, text):
 # 全景版：site/<看板>/（订阅者可看）；专业版：site/pro/<看板>/（门禁只放行专业版用户）。
 # 菜单：全景版的看板平铺；“专业版 ▾”下拉列出专业版栏目。非专业版用户点下拉里的项目，弹出说明窗，不跳转。
 SHOW_PRO = False  # 2026-12-09 Grant：专业版暂不公开——菜单、首页、说明窗都不出现专业版；/pro/ 门禁照旧，只有专业版口令能看
-FREE = [('macro', '宏观'), ('fed', '美联储'), ('labor', '劳动力'), ('stress', '压力'), ('week', '日历'), ('record', '记录')]
+FREE = [('macro', '跨资产'), ('fed', '美联储'), ('labor', '劳动力'), ('week', '日历'), ('record', '记录')]
+REDIRECT = {'stress': '/macro/#stress'}  # 2026-12-09：压力并入跨资产看板；/stress/ 只留数据（给跨资产页、记录页、首页用），页面转过去
 PRO_ITEMS = [  # key, 栏目名, 一句话（仓库里已有的才列；新栏目逐项加在这里）
     ('macro', 'AFQ 跨资产看板', '四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据'),
     ('stress', 'AFQ 跨资产压力热力图', '信用、波动、趋势、周期四组 16 项指标在两年里的分位'),
     ('fed', '美联储观察 · 专业版', '鸽鹰指数一年走势、每次讲话的评分、本轮会议周期统计、期货隐含利率曲线'),
 ]
-TITLE = {'macro': '本周读数', 'fed': '美联储观察', 'labor': '劳动力市场观察', 'stress': 'AFQ 跨资产压力热力图', 'week': '本周美股日历'}
+TITLE = {'macro': 'AFQ 跨资产看板', 'fed': '美联储观察', 'labor': '劳动力市场观察', 'stress': 'AFQ 跨资产压力热力图', 'week': '本周美股日历'}
 
 def nav(active, pro):
     a = ['<a%s href="/%s/">%s</a>' % (' class="on"' if (k == active and not pro) else '', k, n) for k, n in FREE]
@@ -412,6 +414,11 @@ def main():
             src = re.sub(r'<!--L1:.*?-->\n?', '', src, flags=re.S).replace('<!--L2-->', '').replace('<!--/L2-->', '')
         else:
             src = lite_html(src)
+        if k in REDIRECT:
+            u = REDIRECT[k]
+            src = ('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                   '<meta http-equiv="refresh" content="0; url=%s"><link rel="canonical" href="%s"><title>AFQ 跨资产看板</title></head>'
+                   '<body><p><a href="%s">跨资产压力已并入 AFQ 跨资产看板 →</a></p><script>location.replace("%s"+location.search+"%s")</script></body></html>\n') % (u, u, u, u.split('#')[0], '#' + u.split('#')[1] if '#' in u else '')
         w(os.path.join(SITE, k, 'index.html'), src)
         data = json.dumps(fn(rd(os.path.join(PRO, k, 'data', 'latest.json'))), ensure_ascii=False, separators=(',', ':'))
         ch = w(os.path.join(SITE, k, 'data', 'latest.json'), data)
@@ -419,7 +426,7 @@ def main():
     editions()
     record()
     try:
-        subprocess.run(['git', '-C', ROOT, 'add', 'pro', os.path.join('site', 'pro')] + [os.path.join('site', k) for k, _ in FREE], check=False, capture_output=True)
+        subprocess.run(['git', '-C', ROOT, 'add', 'pro', os.path.join('site', 'pro')] + [os.path.join('site', k) for k, _ in FREE] + [os.path.join('site', k) for k in REDIRECT], check=False, capture_output=True)
     except Exception:
         pass
 

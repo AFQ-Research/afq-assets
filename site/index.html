@@ -269,9 +269,9 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
     </div>
     <section class="card c1 live"><span class="idx">LIVE</span>
       <div class="sec"><h2>今日读数<small id="asof">—</small></h2></div>
-      <a class="lrow" href="/macro/#panel"><span class="lk">AFQ 跨资产看板</span><span class="lv" id="l-panel">—</span><span class="lgo">宏观 ›</span></a>
-      <a class="lrow" href="/macro/#cycle"><span class="lk">周期钟摆</span><span class="lv" id="l-cycle">—</span><span class="lgo">宏观 ›</span></a>
-      <a class="lrow" href="/stress/"><span class="lk">跨资产压力</span><span class="lv" id="l-stress">—</span><span class="lgo">压力 ›</span></a>
+      <a class="lrow" href="/macro/#panel"><span class="lk">AFQ 跨资产看板</span><span class="lv" id="l-panel">—</span><span class="lgo">跨资产 ›</span></a>
+      <a class="lrow" href="/macro/#cycle"><span class="lk">周期钟摆</span><span class="lv" id="l-cycle">—</span><span class="lgo">跨资产 ›</span></a>
+      <a class="lrow" href="/macro/#stress"><span class="lk">跨资产压力</span><span class="lv" id="l-stress">—</span><span class="lgo">跨资产 ›</span></a>
       <a class="lrow" href="/labor/"><span class="lk">劳动力冷热</span><span class="lv" id="l-labor">—</span><span class="lgo">劳动力 ›</span></a>
       <a class="lrow" href="/fed/"><span class="lk">鸽鹰指数</span><span class="lv" id="l-dh">—</span><span class="lgo">美联储 ›</span></a>
     </section>
@@ -280,8 +280,8 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
   <section class="sect" id="boards">
     <div class="sh"><i>01</i><h2>AFQ 投研看板</h2><small>公开数据整合加 AFQ 读数：市场现在什么状态 · 周报订阅者免费</small></div>
     <div class="grid4">
-      <a class="card bcard" href="/macro/"><span class="idx">01</span><div class="sec"><h2>宏观看板</h2></div>
-        <p class="t">AFQ 跨资产看板的周度得分、周期钟摆和宏观象限放在一起看，判断它们是否互相印证。</p>
+      <a class="card bcard" href="/macro/"><span class="idx">01</span><div class="sec"><h2>AFQ 跨资产看板</h2></div>
+        <p class="t">四类资产的周度得分、跨资产压力、周期钟摆和宏观象限放在一起看，判断它们是否互相印证。</p>
         <div class="v" id="b-macro">—</div><div class="go"><span class="u">/macro/ · 每周 · 每日</span><b>进入 <i>→</i></b></div></a>
       <a class="card bcard" href="/fed/"><span class="idx">02</span><div class="sec"><h2>美联储观察</h2></div>
         <p class="t">AFQ 鸽鹰指数、官员光谱、市场定价的利率路径，以及讲话、决议和褐皮书的原文。</p>
@@ -289,13 +289,10 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
       <a class="card bcard" href="/labor/"><span class="idx">03</span><div class="sec"><h2>劳动力市场观察</h2></div>
         <p class="t">AFQ 劳动力冷热指数：11 个政府公开指标分四组，附调查数据和换档条件。</p>
         <div class="v" id="b-labor">—</div><div class="go"><span class="u">/labor/ · 有新数据即更新</span><b>进入 <i>→</i></b></div></a>
-      <a class="card bcard" href="/stress/"><span class="idx">04</span><div class="sec"><h2>跨资产压力热力图</h2></div>
-        <p class="t">信用、波动与相关性、趋势与广度、周期与宏观四组压力读数和两年走势。</p>
-        <div class="v" id="b-stress">—</div><div class="go"><span class="u">/stress/ · 每个交易日</span><b>进入 <i>→</i></b></div></a>
-      <a class="card bcard" href="/week/"><span class="idx">05</span><div class="sec"><h2>本周美股日历</h2></div>
+      <a class="card bcard" href="/week/"><span class="idx">04</span><div class="sec"><h2>本周美股日历</h2></div>
         <p class="t">本周的宏观数据、财报和重大事件，美东时间，可一键存入手机日历。</p>
         <div class="v" id="b-week">—</div><div class="go"><span class="u">/week/ · 每周一</span><b>进入 <i>→</i></b></div></a>
-      <a class="card bcard" href="/record/"><span class="idx">06</span><div class="sec"><h2>读数公开记录</h2></div>
+      <a class="card bcard" href="/record/"><span class="idx">05</span><div class="sec"><h2>读数公开记录</h2></div>
         <p class="t">每周记录一行各框架当时的读数，写入后不再改动，留给读者检验。</p>
         <div class="v" id="b-record">—</div><div class="go"><span class="u">/record/ · 每周五</span><b>进入 <i>→</i></b></div></a>
     </div>
@@ -377,7 +374,7 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
   J('/labor/data/latest.json').then(D=>{const v=D.index.value,c=v>=50?'#d27a5c':v>=20?'#c9a96a':v>-20?'#8a8272':v>-50?'#7f9cb5':'#7f9cb5';
     put('l-labor',[[sg(v),c],[D.index.band]]);put('b-labor',[[sg(v),c],['冷热指数 · '+D.index.band]]);}).catch(()=>{});
   J('/stress/data/latest.json').then(D=>{const v=D.summary.avg,c=v>=7?'#d27a5c':v>=4.5?'#c9a96a':'#8fb38a';
-    put('l-stress',[[v.toFixed(1)+'/10',c],[D.summary.level+'压力 · 四组读数']]);put('b-stress',[[v.toFixed(1)+'/10',c],['压力均分 · '+D.summary.level]]);}).catch(()=>{});
+    put('l-stress',[[v.toFixed(1)+'/10',c],[D.summary.level+'压力 · 四组读数']]);}).catch(()=>{});
   J('/record/data/latest.json').then(D=>{const n=D.rows.length,l=D.rows[D.rows.length-1];put('b-record',[[n+' 周','#c9a96a'],[' 最近一行 '+l.week]]);}).catch(()=>{});
 }
 </script>

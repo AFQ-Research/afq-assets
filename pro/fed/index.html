@@ -191,6 +191,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 /* 全景版（2026-12-09 分层表）：利率路径、官员光谱、讲话与褐皮书原文链接；鸽鹰指数的拆解、历史、每人评分和要点在专业版 */
 .ppl .sc{display:none}.ppl li{grid-template-columns:minmax(0,1fr) 120px!important}
 #iread:empty,.feed p:empty,.mt>p:empty{display:none}
+.fomcl{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 14px}
+.fomcl li{border:1px solid var(--gold-faint);padding:6px 8px;font:400 11px/1.5 var(--f-mono);color:var(--ink-2)}
+.fomcl li b{display:block;font:600 13px/1.4 var(--f-mono);color:var(--ink)}
+.fomcl li.up b{color:#d27a5c}.fomcl li.dn b{color:#7f9cb5}
+@media(max-width:680px){.fomcl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .feed li{display:flex!important;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0}.feed .chip{display:none!important}.feed p{margin:0!important;white-space:nowrap}
 </style>-->
 </head>
@@ -226,6 +231,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       <p class="cyc" id="cyc"></p>
       <p class="foot-note">折线为鸽鹰指数，阴影为参与者当前评分的 20%–80% 区间；圆点是每次讲话的评分（实心为当年票委），灰点为没有利率表态的讲话；竖线为议息会议及其决定。</p>
 <!--/L2--><!--L1:
+      <p class="sl">近一年议息决定（目标区间上限）</p>
+      <ol class="fomcl" id="fomcl"></ol>
       <ul class="nextl" id="next"></ul>
       <p class="foot-note">指数由 FOMC 参与者近 120 天每次谈利率的公开讲话打分合成：0 最鸽，100 最鹰，票委权重 1，非票委 0.6。</p>
 -->
@@ -409,6 +416,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
       const sc=h('span','sc num',p.score==null?'—':String(p.score));sc.style.color=col(p.score);
       if(p.gist)li.title=p.name+(p.date?' · '+p.date:'')+'\n'+p.gist;else li.style.cursor='default';li.append(n,tr,sc);U.append(li);});
 
+    const FL=$('fomcl');if(FL){FL.replaceChildren();(D.fomc||[]).filter(x=>x[1]).slice(-8).forEach(x=>{const up=/加息/.test(x[1]),dn=/降息/.test(x[1]);const li=h('li',up?'up':dn?'dn':'');li.append(h('b','',x[1]),document.createTextNode(x[0].slice(0,4)+' 年 '+md(x[0])+' · '+(x[2]!=null?x[2].toFixed(2)+'%':'')));FL.append(li);});}
     const F=$('feed');F.replaceChildren();
     D.speech.slice().reverse().slice(0,6).forEach(r=>{const li=h('li');const v=r[4];
       const c=h('span','chip'+(v==null?' na':''),v==null?'无表态':String(v));if(v!=null)c.style.background=col(v);if(D.noscore)c.hidden=true;
