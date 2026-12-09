@@ -190,38 +190,72 @@ html.g1 .pmodal .soon{border-radius:2px;background:transparent;border:1px solid 
  .kpi:nth-child(-n+2){border-top:0}.kpi:nth-child(even){padding-left:16px!important;border-left:1px solid var(--gold-faint)}
  .kpi .v{font-size:30px}.ascore{font-size:22px}.pread b{font-size:64px}
  body{font-size:13px}.foot-note,footer .fr{font-size:10px}}
-/* 全景版（main.lite）：一屏看完。四类资产并入顶部指标条，下面三栏：钟摆、象限、其他读数 */
-.lite .lead{padding:18px 0 14px;gap:4px 40px}
-.lite .lead h1{font-size:30px}
-.lite .thesis{font-size:17px;line-height:1.5}
-.lite .deck{font-size:12px}
-.lite .kpis{padding:14px 0}
-.lite .kpi .lbl{display:block}
-.lite .kpi .v{display:inline-block;font-size:34px;margin:2px 12px 0 0;vertical-align:baseline}
-.lite .kpi .d{display:inline-block;margin:0}
-.lite .kpi .st{vertical-align:6px}
-.lite .kt{font-size:12.5px;line-height:1.65;color:var(--ink-2);margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.lite .cols{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
-.lite .stack{display:contents}
-.lite .cols .card{padding:16px 28px 14px!important;margin:0!important;border-top:0!important;border-left:1px solid var(--gold-faint)}
-.lite .cols #cycle{padding-left:0!important;border-left:0}
-.lite .cols #more{padding-right:0!important}
-.lite .card .idx{margin-bottom:4px}
-.lite .sec{margin-bottom:10px;padding-bottom:6px}
-.lite .sec h2{font-size:18px}
-.lite .pread{flex-direction:row;align-items:flex-end;gap:14px;margin-top:8px}
-.lite .pread b{font-size:64px}
-.lite .pread span{padding-bottom:6px}
-.lite .ptext{margin-top:6px;font-size:12.5px;line-height:1.65}
-.lite .qc{padding:6px 10px}
-.lite .mrow{padding:8px 0}.lite .mrow b{font-size:24px}
-.lite #mrows{justify-content:flex-start}
-.lite .nextl{padding-top:6px;margin-top:10px}.lite .nextl li{padding:1px 0}
-.lite .subs{padding:12px 0}.lite details{padding:8px 0}.lite footer{padding:12px 0 36px}
-@media(max-width:1100px){.lite .cols{grid-template-columns:1fr 1fr}.lite .cols #more{grid-column:1/-1;padding-left:0!important;border-left:0;border-top:1px solid var(--gold-faint)!important}}
-@media(max-width:680px){.lite .cols{grid-template-columns:1fr}.lite .cols .card{padding:16px 0!important;border-left:0;border-top:1px solid var(--gold-faint)!important}.lite .cols #cycle{border-top:0!important}
- .lite .kpis{grid-template-columns:1fr}.lite .kpi{padding:12px 0!important;border-left:0!important;border-top:1px solid var(--gold-faint)}.lite .kpi:first-child{border-top:0}}
-@media(max-width:480px){.lite .lead h1{font-size:26px}.lite .kpis{grid-template-columns:1fr 1fr}.lite .kpi{padding:12px 0!important}.lite .kpi:nth-child(-n+2){border-top:0}.lite .kpi:nth-child(even){padding-left:14px!important;border-left:1px solid var(--gold-faint)!important}.lite .kpi:nth-child(odd){padding-right:14px!important}.lite .kpi .v{font-size:28px;margin-right:8px}.lite .kt{font-size:12px;-webkit-line-clamp:5}}
+/* 一屏看完（两版共用）：四类资产在顶部指标条，下面三栏：钟摆、象限、转向条件（专业版）/其他读数（全景版） */
+.lead{padding:18px 0 14px;gap:4px 40px}
+.lead h1{font-size:30px}
+.thesis{font-size:17px;line-height:1.5}
+.deck{font-size:12px}
+.kpis{padding:14px 0}
+.kpi .lbl{display:block}
+.kpi .v{display:inline-block;font-size:34px;margin:2px 12px 0 0;vertical-align:baseline}
+.kpi .d{display:inline-block;margin:0}
+.kpi .st{vertical-align:6px}
+.kt{font-size:12.5px;line-height:1.65;color:var(--ink-2);margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cols{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.stack{display:contents}
+.cols .card{padding:16px 28px 14px!important;margin:0!important;border-top:0!important;border-left:1px solid var(--gold-faint)}
+.cols #cycle{padding-left:0!important;border-left:0}
+.cols #more{padding-right:0!important}
+.card .idx{margin-bottom:4px}
+.sec{margin-bottom:10px;padding-bottom:6px}
+.sec h2{font-size:18px}
+.pread{flex-direction:row;align-items:flex-end;gap:14px;margin-top:8px}
+.pread b{font-size:64px}
+.pread span{padding-bottom:6px}
+.ptext{margin-top:6px;font-size:12.5px;line-height:1.65}
+.qc{padding:6px 10px}
+.mrow{padding:8px 0}.mrow b{font-size:24px}
+#mrows{justify-content:flex-start}
+.nextl{padding-top:6px;margin-top:10px}.nextl li{padding:1px 0}
+.subs{padding:12px 0}details{padding:8px 0}footer{padding:12px 0 36px}
+@media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}.cols #more{grid-column:1/-1;padding-left:0!important;border-left:0;border-top:1px solid var(--gold-faint)!important}}
+@media(max-width:680px){.cols{grid-template-columns:1fr}.cols .card{padding:16px 0!important;border-left:0;border-top:1px solid var(--gold-faint)!important}.cols #cycle{border-top:0!important}
+ .kpis{grid-template-columns:1fr}.kpi{padding:12px 0!important;border-left:0!important;border-top:1px solid var(--gold-faint)}.kpi:first-child{border-top:0}}
+@media(max-width:480px){.lead h1{font-size:26px}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:12px 0!important}.kpi:nth-child(-n+2){border-top:0}.kpi:nth-child(even){padding-left:14px!important;border-left:1px solid var(--gold-faint)!important}.kpi:nth-child(odd){padding-right:14px!important}.kpi .v{font-size:28px;margin-right:8px}.kt{font-size:12px;-webkit-line-clamp:5}}
+/* 尺寸再收一档（2026-12-09 Grant：标题字号太大、版面空） */
+.mast{padding-top:16px}.mast .wrap{min-height:44px}
+.lead{padding:14px 0 10px!important;gap:2px 40px!important}
+.lead h1{font-size:24px!important;letter-spacing:.5px}
+.thesis{font-size:15px!important;line-height:1.55!important}
+.deck{font-size:12px!important}
+.stamp b{font-size:13px}
+.khead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:10px 0 0;border-top:1px solid var(--gold-line)}
+.khead .idx{font:400 11px/1 var(--f-mono);letter-spacing:2px;color:var(--gold)}
+.khead h2{font:700 16px/1.4 var(--f-title);color:var(--ink)}
+.khead small{font:400 10.5px/1.6 var(--f-mono);letter-spacing:.5px;color:var(--ink-2)}
+.kpis{border-top:0;padding:8px 0 12px!important}
+.kpi .v{font-size:28px!important}
+.kpi .st{vertical-align:4px!important}
+.kt{font-size:12px!important;line-height:1.6!important}
+.cols .card{padding:12px 24px 10px!important}
+.sec{margin-bottom:8px!important;padding-bottom:5px!important}
+.sec h2{font-size:16px!important}
+.sec h2 small{font-size:10.5px;margin-top:2px}
+.pscale span{height:20px}
+.pread b{font-size:52px!important}
+.pread span{font-size:14px}
+.ptext,.cond{font-size:12px!important;line-height:1.6!important}
+.cond{margin-top:8px}
+.qc{padding:5px 9px!important}.qc b{font-size:13px}
+#turns .tgrid{display:block}
+#turns .tgrid div{padding:7px 0!important;border-left:0!important;border-top:1px solid var(--grid);font-size:12px;line-height:1.6}
+#turns .tgrid div:first-child{border-top:0;padding-top:0!important}
+#turns .tgrid h3{font-size:13.5px;margin-bottom:2px}
+.cols #turns{padding-right:0!important}
+.mrow b{font-size:22px!important}
+@media(max-width:1100px){.cols #turns{grid-column:1/-1;padding-left:0!important;border-left:0;border-top:1px solid var(--gold-faint)!important}}
+@media(max-width:680px){.cols #turns{padding:14px 0!important}}
+@media(max-width:480px){.lead h1{font-size:22px!important}.kpi .v{font-size:24px!important}.khead small{display:block;width:100%}}
 </style>
 </head>
 <body>
@@ -231,7 +265,7 @@ html.g1 .pmodal .soon{border-radius:2px;background:transparent;border:1px solid 
   <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>
 </div></header>
 
-<!--L2--><main class="wrap"><!--/L2--><!--L1:<main class="wrap lite">-->
+<main class="wrap">
   <section class="lead">
     <p class="kicker">AFQ Research · Cross-Asset Monitor</p>
     <h1><!--L2-->AFQ <em>跨资产看板</em><!--/L2--><!--L1:AFQ <em>宏观看板</em>--></h1>
@@ -240,16 +274,10 @@ html.g1 .pmodal .soon{border-radius:2px;background:transparent;border:1px solid 
     <div class="stamp">Data as of<b id="asof">—</b>US close · weekly</div>
   </section>
 
+  <div class="khead"><span class="idx">01</span><h2>四类资产信号</h2><small>得分 −100 到 +100，≥ +30 偏多，≤ −30 偏空；股票一类衡量风险水平，债券方向针对美债价格</small></div>
   <section class="kpis" id="kpis" aria-label="四类资产得分"></section>
 
   <div class="cols">
-<!--L2-->
-    <section class="card c1" id="panel"><span class="idx">01</span>
-      <div class="sec"><h2>AFQ 跨资产看板<small>得分 −100 到 +100，≥ +30 偏多，≤ −30 偏空</small></h2></div>
-      <div id="rows"></div>
-      <p class="foot-note">右侧小折线是最近 6 个交易日的得分。股票一类衡量风险水平，不判断涨跌方向；债券方向针对美债价格。</p>
-    </section>
-<!--/L2-->
 
     <div class="stack">
     <section class="card c2" id="cycle"><span class="idx">02</span>
@@ -270,14 +298,12 @@ html.g1 .pmodal .soon{border-radius:2px;background:transparent;border:1px solid 
     </div>
 
 <!--L2-->
-    <section class="card c4" id="fed"><span class="idx">04</span>
-      <div class="sec"><h2>美联储利率路径<small>各次会议加息概率，%</small></h2><a href="/fed/" style="text-decoration:none;white-space:nowrap">美联储观察 ›</a></div>
-      <div class="kv"><span>目标区间</span><span>立场</span><span>累计定价</span><b class="num" id="fd-range">—</b><b id="fd-stance">—</b><b class="num" id="fd-cum">—</b></div>
-      <div class="fed" id="fed-chart" style="position:relative"></div>
-      <p class="fread" id="fd-read"></p>
-      <ul class="nextl" id="next"></ul>
+    <section class="card c4" id="turns"><span class="idx">04</span>
+      <div class="sec"><h2>转向条件<small>出现什么，信号会换档</small></h2></div>
+      <div class="tgrid" id="tgrid"></div>
     </section>
-<!--/L2--><!--L1:
+<!--/L2-->
+<!--L1:
     <section class="card c4" id="more"><span class="idx">04</span>
       <div class="sec"><h2>其他读数<small>各看板的当前读数</small></h2></div>
       <div id="mrows"></div>
@@ -286,12 +312,6 @@ html.g1 .pmodal .soon{border-radius:2px;background:transparent;border:1px solid 
 -->
   </div>
 
-<!--L2-->
-  <section class="card c5 turns" id="turns"><span class="idx">05</span>
-    <div class="sec"><h2>转向条件<small>出现什么，信号会换档</small></h2></div>
-    <div class="tgrid" id="tgrid"></div>
-  </section>
-<!--/L2-->
 
   <div class="subs"><div><b>每周六晚（美东），一期周报讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>
 
@@ -316,8 +336,7 @@ html.g1 .pmodal .soon{border-radius:2px;background:transparent;border:1px solid 
   const col=t=>t>0?'#8fb38a':t<0?'#d27a5c':'#8a8272';
   const tone=c=>{const m=/^#(..)(..)(..)/.exec(c||'');if(!m)return 'flat';const r=parseInt(m[1],16),g=parseInt(m[2],16);return r-g>40?'bear':g-r>40?'bull':'flat';};
   const EN={equity:'Equities',bonds:'Treasuries',bond:'Treasuries',commod:'Commodities',commodity:'Commodities',commodities:'Commodities',usd:'US Dollar',dollar:'US Dollar',fx:'US Dollar'};
-  const LITE=document.querySelector('main.lite')!=null;
-  if(LITE)document.querySelectorAll('.card .idx').forEach((e,i)=>e.textContent=String(i+1).padStart(2,'0'));
+  const LITE=!!document.getElementById('more');
   const $=id=>document.getElementById(id)||document.createElement('div');
   const bar=(score,tone)=>{const t=h('div','abar');const w=Math.abs(score)/2;const i=h('i');i.style.width=Math.max(w,1)+'%';i.style.left=(score>=0?50:50-w)+'%';i.style.background=col(tone);t.append(i);[35,65].forEach(x=>{const m=h('span','th');m.style.left=x+'%';t.append(m);});t.append(h('span','mid'));t.setAttribute('role','img');t.setAttribute('aria-label','得分 '+sg(score)+'，范围 −100 到 +100');return t;};
 
@@ -325,12 +344,12 @@ html.g1 .pmodal .soon{border-radius:2px;background:transparent;border:1px solid 
     const P=D.panel,neg=P.filter(p=>p.score<=-30).length,pos=P.filter(p=>p.score>=30).length,neu=P.length-neg-pos,nf=D.fed.path[0];
     const H=$('headline');H.replaceChildren();
     const add=(t,c)=>H.append(c?h('span',c,t):document.createTextNode(t));
-    add('四类资产 ');add(neg+' 类偏空或风险偏高','r');add('、'+neu+' 类中性'+(pos?'、'+pos+' 类偏多':'')+'，周期钟摆 ');add(D.cycle.reading+'/10 '+D.cycle.posture,'a');add('，'+(+nf[0].slice(5,7))+' 月议息加息概率 ');add(nf[1]+'%','c');
+    add('四类资产 ');add(neg+' 类偏空或风险偏高','r');add('、'+neu+' 类中性'+(pos?'、'+pos+' 类偏多':'')+'，周期钟摆 ');add(D.cycle.reading+'/10 '+D.cycle.posture,'a');if(LITE){add('，'+(+nf[0].slice(5,7))+' 月议息加息概率 ');add(nf[1]+'%','c');}else if(D.quad){add('，宏观象限 ');add(D.quad.quadrant,'c');}
     $('asof').textContent=D.asof;
 
     const K=$('kpis');K.replaceChildren();
     P.forEach(p=>{const k=h('div','kpi');k.append(h('span','lbl',(EN[p.key]||p.key)+' · '+p.name));k.append(h('span','v '+cls(p.tone),sg(p.score)));
-      const st=h('span','st '+cls(p.tone),p.stance);k.append(st);if(LITE&&p.text)k.append(h('p','kt',p.text));
+      const st=h('span','st '+cls(p.tone),p.stance);k.append(st);if(p.text)k.append(h('p','kt',p.text));
       const v0=p.hist&&p.hist.length?p.hist[0][1]:null,dd=v0==null?null:p.score-v0;
       const d=h('p','d');d.append(document.createTextNode((p.hist?p.hist.length-1:0)+'D '));const c=h('span',dd>0?'bull':dd<0?'bear':'flat',dd==null?'—':dd===0?'— 0':(dd>0?'▲ ':'▼ ')+Math.abs(dd));d.append(c);k.append(d);K.append(k);});
     const R=$('rows');R.replaceChildren();
@@ -375,7 +394,7 @@ html.g1 .pmodal .soon{border-radius:2px;background:transparent;border:1px solid 
     D.next.forEach(x=>{const li=h('li');li.append(h('b','num',x[0]),h('span','',x[1]));N.append(li);});
 
     const T=$('tgrid');T.replaceChildren();
-    P.forEach(p=>{if(!p.turn)return;const d=h('div');d.append(h('h3','',p.name+'（'+p.stance+'）'),h('p','',p.turn),h('p','n',p.note));T.append(d);});
+    P.forEach(p=>{if(!p.turn)return;const d=h('div');d.append(h('h3','',p.name+'（'+p.stance+'）'),h('p','',p.turn));T.append(d);});
   };
   let data=window.AFQ_DATA;
   const go=d=>{data=d;render(d);};
