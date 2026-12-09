@@ -25,6 +25,30 @@ function inGrace(env) {
   return g && new Date().toISOString().slice(0, 10) <= g;
 }
 
+// 两个版本：0 = 未订阅，1 = 周报订阅者（全景版），2 = 专业版（PREMIUM_KEY_HASHES，留空 = 还没有人是专业版）
+async function tierOf(key, env) {
+  const prem = String(env.PREMIUM_KEY_HASHES || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  if (key && key.length <= 64 && prem.length && prem.includes(await sha256(key))) return 2;
+  return (await isValid(key, env)) ? 1 : 0;
+}
+
+// /pro/ 下是专业版；/stress/ 只有专业版。非专业版用户：页面转到对应的全景版并弹出说明窗，数据返回 403。
+async function serve(req, url, tier, env, cache) {
+  const p = url.pathname, isData = p.endsWith('.json');
+  const proOnly = p.startsWith('/pro/') || /^\/stress(\/|$)/.test(p);
+  if (proOnly && tier < 2) {
+    if (isData) return new Response('{"error":"pro only"}', { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+    const k = (p.replace(/^\/pro/, '').match(/^\/([a-z]+)/) || [])[1] || 'macro';
+    const back = ['macro', 'fed', 'labor'].includes(k) ? '/' + k + '/' : '/';
+    return new Response(null, { status: 302, headers: { Location: back + '#pro-' + k, 'Cache-Control': 'no-store' } });
+  }
+  const target = /^\/stress(\/|$)/.test(p) ? '/pro' + p : p;
+  const res = target === p ? await env.ASSETS.fetch(req) : await env.ASSETS.fetch(new Request(new URL(target + url.search, url.origin).toString(), req));
+  const r = withHeaders(res, { 'Cache-Control': cache, 'X-Robots-Tag': 'noindex' });
+  if (!isData) r.headers.append('Set-Cookie', `afq_tier=${tier}; Max-Age=${MAX_AGE}; Path=/; Secure; SameSite=Lax`);
+  return r;
+}
+
 async function isValid(key, env) {
   if (key === 'grace' && inGrace(env)) return true;
   if (!key || key.length > 64) return false;
@@ -62,7 +86,7 @@ small{display:block;margin-top:18px;color:var(--mut);font-size:12.5px}
 <div class="box">
 <span class="tag">● 周报订阅者专属</span>
 <h1>谷哥看美股 · 订阅者看板</h1>
-<p>这里的宏观看板、美联储观察、跨资产压力热力图、劳动力市场观察和本周美股日历，是《谷哥看美股》周报订阅者的专属内容。</p>
+<p>这里是 AFQ 投研看板 · 全景版：宏观看板、美联储观察、劳动力市场观察和本周美股日历，是《谷哥看美股》周报订阅者的专属内容。</p>
 <p>已经订阅：请从<b style="color:var(--ink)">最近一期周报</b>里的看板链接进入，之后 30 天内在这台设备上可以直接打开。</p>
 <div class="btns"><a class="b b1" href="https://afqresearch.com/#join">免费订阅周报 →</a><a class="b b2" href="https://newsletter.afqresearch.com/archive">往期周报 ↗</a></div>
 <small>换了手机或浏览器、清过 cookie，都需要再从周报链接进入一次。 · AFQ Research · afqresearch.com</small>
@@ -80,7 +104,7 @@ export default {
     }
     if (host === 'afqresearch.com') {
       // 旧链接里的看板路径转到子域名
-      if (/^\/(dashboard|macro|fed|stress|labor|week)(\/|$)/.test(url.pathname)) {
+      if (/^\/(dashboard|macro|fed|stress|labor|week|pro)(\/|$)/.test(url.pathname)) {
         url.hostname = 'dashboard.afqresearch.com';
         return Response.redirect(url.toString(), 301);
       }
@@ -96,11 +120,10 @@ export default {
     if (k !== null) {
       url.searchParams.delete('k');
       const dest = url.pathname + (url.search || '') + url.hash;
-      if (await isValid(k, env)) {
+      if ((await tierOf(k, env)) > 0) {
         // 非浏览器导航（定时任务的 WebFetch 等）：不跳转，直接返回内容
         if (req.headers.get('Sec-Fetch-Mode') !== 'navigate') {
-          const res = await env.ASSETS.fetch(new Request(url.toString(), req));
-          return withHeaders(res, { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' });
+          return serve(new Request(url.toString(), req), url, await tierOf(k, env), env, 'private, no-store');
         }
         return new Response(null, {
           status: 302,
@@ -115,17 +138,14 @@ export default {
 
     // 1b) 过渡期：从 Substack 邮件/网页点进来（无口令），放行并记住
     if (k === null && url.searchParams.get('utm_source') === 'substack' && inGrace(env) && !(await isValid(readCookie(req), env))) {
-      const res = await env.ASSETS.fetch(req);
-      const r = withHeaders(res, { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' });
+      const r = await serve(req, url, 1, env, 'private, no-store');
       r.headers.append('Set-Cookie', `${COOKIE}=grace; Max-Age=${MAX_AGE}; Path=/; Secure; HttpOnly; SameSite=Lax`);
       return r;
     }
 
     // 2) 已有有效 cookie：正常返回
-    if (await isValid(readCookie(req), env)) {
-      const res = await env.ASSETS.fetch(req);
-      return withHeaders(res, { 'Cache-Control': 'private, no-cache', 'X-Robots-Tag': 'noindex' });
-    }
+    const tier = await tierOf(readCookie(req), env);
+    if (tier > 0) return serve(req, url, tier, env, 'private, no-cache');
 
     // 3) 其余：说明页
     const isData = url.pathname.endsWith('.json');

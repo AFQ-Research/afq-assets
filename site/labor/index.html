@@ -164,18 +164,54 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 @media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}#index{grid-column:1/-1}}
 @media(max-width:680px){.cols{grid-template-columns:1fr}}
 @media(max-width:680px){.ihead{grid-template-columns:1fr}.gauge{max-width:240px}}
+/*EDITION*/
+html{--pro:#e8b45a}
+.mast .wrap{position:relative}
+.mast nav{align-items:center}
+.prodd{position:relative}
+.pbtn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid rgba(232,180,90,.55);border-radius:999px;color:var(--pro);font:inherit;font-size:13px;padding:1px 10px;cursor:pointer;line-height:20px}
+.pbtn i{width:0;height:0;border:4px solid transparent;border-top-color:currentColor;margin-top:4px}
+.prodd.on .pbtn,.pbtn:hover{background:rgba(232,180,90,.12)}
+.pmenu{display:none;position:absolute;right:0;top:calc(100% + 10px);width:340px;padding:8px;background:#0e1729;border:1px solid rgba(232,180,90,.35);border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:50}
+.prodd.open .pmenu{display:block}
+@media(hover:hover){.prodd:hover .pmenu{display:block}.prodd:hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}}
+.pmenu .ph{padding:6px 10px 8px;border-bottom:1px solid var(--rule);margin-bottom:4px;font-size:13px;color:var(--pro);font-weight:700}
+.pmenu .ph small{display:block;font-size:11.5px;color:var(--dim);font-weight:400}
+.pmenu .pi{display:block;padding:8px 10px;border-radius:4px;text-decoration:none}
+.pmenu .pi:hover{background:rgba(232,180,90,.08)}
+.pmenu .pi b{display:block;font-size:13.5px;color:var(--ink);font-weight:500}
+.pmenu .pi span{display:block;font-size:12px;color:var(--mut);line-height:1.5}
+.pmenu .pf{padding:8px 10px 4px;border-top:1px solid var(--rule);margin-top:4px;font-size:11.5px;color:var(--dim)}
+html.t2 .pmenu .pf{display:none}
+.kicker .ed{color:var(--mut);margin-right:8px}.kicker .ed b{font-weight:500;color:var(--cyan)}
+html.is-pro .kicker .ed b{color:var(--pro)}
+.pmodal{position:fixed;inset:0;background:rgba(5,9,18,.72);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.pmodal.open{display:flex}
+.pmodal .box{max-width:460px;width:100%;background:#0e1729;border:1px solid rgba(232,180,90,.45);border-radius:8px;padding:24px 24px 20px;position:relative}
+.pmodal .tag{font-size:11.5px;color:var(--pro);border:1px solid rgba(232,180,90,.5);border-radius:999px;padding:1px 9px}
+.pmodal h3{font-size:19px;color:var(--ink);margin:12px 0 4px}
+.pmodal .what{font-size:13.5px;color:var(--ink2);line-height:1.7;margin-bottom:10px}
+.pmodal .why{font-size:13px;color:var(--mut);line-height:1.7;border-top:1px solid var(--rule);padding-top:10px}
+.pmodal .row{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.pmodal .soon{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:rgba(232,180,90,.16);color:var(--pro);font-size:13.5px}
+.pmodal .x{position:absolute;right:12px;top:8px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+@media(max-width:680px){.mast .wrap{flex-wrap:wrap;row-gap:4px}.mast .logo span{display:none}
+ .mast nav{display:flex!important;order:3;width:100%;margin-left:0;gap:16px;font-size:13px;padding:2px 0 8px;overflow-x:auto;scrollbar-width:none}
+ .mast nav::-webkit-scrollbar{display:none}.mast nav>a,.pbtn{white-space:nowrap;flex:none}.pmenu .pi{white-space:normal}
+ .pmenu{position:fixed;left:12px;right:12px;top:92px;width:auto}}
+/*END EDITION*/
 </style>
 </head>
 <body>
 <header class="mast"><div class="wrap">
   <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ Research · 用大师的眼光看宏观</span></a>
-  <nav><a href="/macro/">宏观</a><a href="/fed/">美联储</a><a href="/stress/">压力</a><a class="on" href="/labor/">劳动力</a><a href="/week/">本周日历</a></nav>
+  <nav><a href="/macro/">宏观</a><a href="/fed/">美联储</a><a class="on" href="/labor/">劳动力</a><a href="/week/">本周日历</a><div class="prodd"><button type="button" class="pbtn" aria-expanded="false">专业版<i></i></button><div class="pmenu"><p class="ph">AFQ 投研看板 · 专业版<small>该怎么理解、该警惕什么</small></p><a class="pi" href="/pro/macro/" data-k="macro"><b>AFQ 跨资产看板</b><span>四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据</span></a><a class="pi" href="/pro/stress/" data-k="stress"><b>AFQ 跨资产压力热力图</b><span>信用、波动、趋势、周期四组 16 项指标在两年里的分位</span></a><a class="pi" href="/pro/fed/" data-k="fed"><b>美联储观察 · 专业版</b><span>每次讲话的鸽鹰评分与要点、决议与纪要、褐皮书、期货隐含利率曲线</span></a><a class="pi" href="/pro/labor/" data-k="labor"><b>劳动力市场观察 · 专业版</b><span>12 个分项读数与得分、调查与替代数据、换档条件</span></a><p class="pf">专业版即将开放</p></div></div></nav>
   <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>
 </div></header>
 
 <main class="wrap">
   <section class="lead">
-    <p class="kicker">劳动力市场观察</p>
+    <p class="kicker"><span class="ed">AFQ 投研看板 · <b>全景版</b></span>劳动力市场观察</p>
     <h1 class="serif" id="headline">—</h1>
     <p class="deck">就业、申领、供需流动和工资四个维度合成一个读数：正值偏热，负值偏冷。有新数据公布就更新；这是框架信号，不是投资建议。</p>
     <div class="stamp">数据更新<b class="num" id="upd">—</b><span id="asof-d" style="display:block;font-size:11px;line-height:1.5"></span></div>
@@ -390,5 +426,18 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
   let tm;window.addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>data&&render(data),150);});
 }
 </script>
+<script>/*EDITION*/
+(()=>{const t2=/(?:^|; )afq_tier=2/.test(document.cookie);if(t2)document.documentElement.classList.add('t2');
+const P={"macro": ["AFQ 跨资产看板", "四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据"], "stress": ["AFQ 跨资产压力热力图", "信用、波动、趋势、周期四组 16 项指标在两年里的分位"], "fed": ["美联储观察 · 专业版", "每次讲话的鸽鹰评分与要点、决议与纪要、褐皮书、期货隐含利率曲线"], "labor": ["劳动力市场观察 · 专业版", "12 个分项读数与得分、调查与替代数据、换档条件"]};
+const dd=document.querySelector('.prodd'),b=dd&&dd.querySelector('.pbtn');
+if(b){b.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',()=>dd.classList.remove('open'));}
+const m=document.createElement('div');m.className='pmodal';m.innerHTML='<div class="box" role="dialog" aria-modal="true"><button class="x" aria-label="关闭">×</button><span class="tag">AFQ 投研看板 · 专业版</span><h3></h3><p class="what"></p><p class="why">全景版回答“市场现在什么状态”；专业版回答“该怎么理解、该警惕什么”：大师框架的逐项拆解、风险看板，以及之后陆续加入的栏目。</p><div class="row"><span class="soon">专业版即将开放</span><a href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener" style="font-size:13px;color:var(--mut)">往期周报 ↗</a></div></div>';
+document.body.appendChild(m);
+const open=k=>{const x=P[k]||P.macro;m.querySelector('h3').textContent=x[0];m.querySelector('.what').textContent=x[1];m.classList.add('open');};
+m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('x'))m.classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('open')});
+document.querySelectorAll('a[href^="/pro/"]').forEach(a=>a.addEventListener('click',e=>{if(t2)return;e.preventDefault();if(dd)dd.classList.remove('open');open(a.dataset.k||a.getAttribute('href').split('/')[2]);}));
+const h=location.hash.match(/^#pro-(\w+)/);if(h&&!t2)open(h[1]);})();
+/*END EDITION*/</script>
 </body>
 </html>
