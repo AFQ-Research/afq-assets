@@ -291,7 +291,7 @@ html.g1 .pmodal .soon{border-radius:2px;background:transparent;border:1px solid 
     <div class="stamp">Data as of<b id="asof">—</b>US close · weekly</div>
   </section>
 
-  <div class="khead"><span class="idx">01</span><h2>四类资产信号</h2><small>得分 −100 到 +100，≥ +30 偏多，≤ −30 偏空；股票一类衡量风险水平，债券方向针对美债价格</small></div>
+  <div class="khead"><span class="idx">01</span><h2>四类资产信号</h2><small id="k-sub">得分 −100 到 +100，≥ +30 偏多，≤ −30 偏空；股票一类衡量风险水平，债券方向针对美债价格</small></div>
   <section class="kpis" id="kpis" aria-label="四类资产得分"></section>
 <!--L1:
   <div class="khead" id="stress"><span class="idx">02</span><h2>跨资产压力</h2><small id="s-sub">16 个指标分四组，各自和过去两年比；1 分最平静，10 分压力最大，7 分以上为高压力</small></div>
@@ -302,7 +302,7 @@ html.g1 .pmodal .soon{border-radius:2px;background:transparent;border:1px solid 
 
     <div class="stack">
     <section class="card c2" id="cycle"><span class="idx"><!--L2-->02<!--/L2--><!--L1:03--></span>
-      <div class="sec"><h2>AFQ 周期钟摆<small>贪婪与恐惧之间</small></h2></div>
+      <div class="sec"><h2>AFQ 周期钟摆<small id="cy-sub">贪婪与恐惧之间</small></h2></div>
       <div class="pscale" id="pscale"></div>
       <div class="pends"><span>1 恐惧 · 进攻</span><span>10 贪婪 · 防守</span></div>
       <div class="pread"><b id="cy-r">—</b><span id="cy-p">—</span></div>
@@ -370,7 +370,12 @@ html.g1 .pmodal .soon{border-radius:2px;background:transparent;border:1px solid 
     const H=$('headline');H.replaceChildren();
     const add=(t,c)=>H.append(c?h('span',c,t):document.createTextNode(t));
     add('四类资产 ');add(neg+' 类偏空或风险偏高','r');add('、'+neu+' 类中性'+(pos?'、'+pos+' 类偏多':'')+'，周期钟摆 ');add(D.cycle.reading+'/10 '+D.cycle.posture,'a');if(D.quad){add('，宏观象限 ');add(D.quad.quadrant,'c');}if(LITE&&D.stress){add('，跨资产压力 ');add(D.stress.avg.toFixed(1)+' '+D.stress.level,D.stress.avg>=7?'r':'a');}
-    $('asof').textContent=LITE&&D.wasof?D.wasof:D.asof;if(LITE&&D.wasof){const S=document.querySelector('.stamp');S.firstChild.textContent='Week ending';S.lastChild.textContent='US close · 每周得分';}
+    // 右上角日期 = 页面上最新一项数据的日期；各栏自己的数据日期写在栏标题旁（2026-12-10 Grant）
+    {const ds=[D.asof,D.wasof,D.stress&&D.stress.asof,D.cycle&&D.cycle.asof].filter(Boolean).sort();$('asof').textContent=ds[ds.length-1]||'—';
+     if(LITE){const S=document.querySelector('.stamp');S.firstChild.textContent='数据更新';S.lastChild.textContent='US close · 各栏日期见标题';}
+     const md2=x=>(+x.slice(5,7))+'/'+(+x.slice(8,10));
+     if(LITE&&D.wasof)$('k-sub').textContent='周度得分，截至 '+md2(D.wasof)+' 当周；'+$('k-sub').textContent;
+     if(D.cycle&&D.cycle.asof)$('cy-sub').textContent='贪婪与恐惧之间 · '+md2(D.cycle.asof);}
 
     const K=$('kpis');K.replaceChildren();
     P.forEach(p=>{const k=h('div','kpi');k.append(h('span','lbl',(EN[p.key]||p.key)+' · '+p.name));k.append(h('span','v '+cls(p.tone),sg(p.score)));
@@ -422,7 +427,7 @@ html.g1 .pmodal .soon{border-radius:2px;background:transparent;border:1px solid 
         const t=h('div','sbar');const i=h('i');i.style.left=((v-1)/9*100)+'%';t.append(h('span'),i);k.append(t);return k;};
       SK.append(cell('STRESS · 平均分',S.avg,S.level+'压力'));
       S.groups.forEach(g=>SK.append(cell(g.name+'（'+g.n+' 项）',g.avg)));
-      if(S.asof){const sb=$('s-sub');sb.textContent=sb.textContent+'；数据截至 '+S.asof;}}
+      if(S.asof){const sb=$('s-sub');sb.textContent='截至 '+(+S.asof.slice(5,7))+'/'+(+S.asof.slice(8,10))+' 收盘；'+sb.textContent;}}
     const MR=$('mrows');MR.replaceChildren();(D.more||[]).forEach(x=>{const a=h('a','mrow');a.href=x.href;a.append(h('span','ml',x.label));const b=h('b','',x.value);b.className=tone(x.color);a.append(b,h('span','ms',x.sub||''),h('span','mg','查看 ›'));MR.append(a);});
     const N=$('next');N.replaceChildren(h('li','hd','接下来的看点'));
     (D.next||[]).forEach(x=>{const li=h('li');li.append(h('b','num',x[0]),h('span','',x[1]));N.append(li);});
