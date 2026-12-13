@@ -9,13 +9,13 @@ Usage: python3 scripts/build_liquidity.py <in_dir> [--no-tiers]
 
 数据全部来自美联储（H.4.1、纽约联储）和财政部的公开数据。
 
-AFQ 流动性松紧指数：五个分项各按三个锚点线性映射到 −100（紧）… 0 … +100（松），超出截断，指数取平均。
-锚点是框架判断，不是统计估计：
-  准备金            2.80 万亿 = −100，3.00 万亿 = 0，3.30 万亿 = +100
-  隔夜逆回购余额     0 = −100，1000 亿 = 0，4000 亿 = +100
-  SOFR − IORB（5 日均） +10bp = −100，0 = 0，−10bp = +100
-  常备回购用量（20 日均） 300 亿 = −100，50 亿 = 0，0 = +100
-  财政部账户 4 周变化   +1000 亿（抽走准备金）= −100，0 = 0，−1000 亿 = +100
+AFQ 流动性松紧指数（2026-12-13 定稿）：三个分项各按三个锚点线性映射到 −100（紧）… 0 … +100（松），超出截断，加权平均。
+  准备金 + 隔夜逆回购    2.80 万亿 = −100，3.10 万亿 = 0，3.50 万亿 = +100      权重 40%
+  SOFR − IORB（5 日均）  +10bp = −100，0 = 0，−10bp = +100                      权重 40%
+  常备回购用量（20 日均） 300 亿 = −100，50 亿 = 0，0 = +100                    权重 20%
+权重来自 2018-05 至 2026-11 的周度回测（445 周）：检验各分项对“未来 20 个交易日 SOFR 触及目标区间上限”的区分能力（AUC）。
+准备金+逆回购 0.87、SOFR−IORB 0.89；常备回购在 2021 年设立后 0.81（之前的回购操作是救火，方向相反）；
+财政部账户 4 周变化只有 0.57，不计入指数，只作读数。2023 年以后样本外：等权四项 0.80，40/40/20 为 0.84。
 档位：≥ +50 宽松，+20 到 +50 偏松，−20 到 +20 中性，−50 到 −20 偏紧，≤ −50 紧张。
 """
 import json, os, sys, datetime as dt
@@ -39,12 +39,10 @@ def level(v):
     return '宽松' if v >= 50 else '偏松' if v >= 20 else '中性' if v > -20 else '偏紧' if v > -50 else '紧张'
 
 
-COMPS = [  # key, name, unit text, anchors (lo, mid, hi)
-    ('res', '准备金', 'bn', (2800, 3000, 3300)),
-    ('rrp', '隔夜逆回购余额', 'bn', (0, 100, 400)),
-    ('spr', 'SOFR − IORB（5 日均）', 'bp', (10, 0, -10)),
-    ('srf', '常备回购用量（20 日均）', 'bn', (30, 5, 0)),
-    ('tga', '财政部账户 4 周变化', 'bn', (100, 0, -100)),
+COMPS = [  # key, name, unit, anchors (lo, mid, hi), weight
+    ('base', '准备金 + 逆回购', 'bn', (2800, 3100, 3500), 0.4),
+    ('spr', 'SOFR − IORB（5 日均）', 'bp', (10, 0, -10), 0.4),
+    ('srf', '常备回购用量（20 日均）', 'bn', (30, 5, 0), 0.2),
 ]
 
 
@@ -69,6 +67,7 @@ def main():
         sf = [r['srf_bn'] or 0 for r in rd if r.get('srf_bn') is not None][-20:]
         t4 = L[wi - 4]['tga_bn'] if wi >= 4 and L[wi - 4].get('tga_bn') is not None else None
         return {
+            'base': round(w['reserves_bn'] + (w['rrp_bn'] or 0), 1),
             'res': w['reserves_bn'],
             'rrp': w['rrp_bn'],
             'spr': round(sum(sp) / len(sp), 1) if len(sp) == 5 else None,
@@ -77,25 +76,28 @@ def main():
         }
 
     def score(raw):  # 原始值单位：准备金、逆回购、常备回购、TGA 为十亿美元，利差为 bp；锚点同单位
-        return [lin(raw[k], *anc) for k, n, u, anc in COMPS]
+        return [lin(raw[k], *anc) for k, n, u, anc, wt in COMPS]
+
+    def agg(sc):
+        ok = [(s, c[4]) for s, c in zip(sc, COMPS) if s is not None]
+        return round(sum(s * w for s, w in ok) / sum(w for _, w in ok)) if len(ok) == len(COMPS) else None
 
     # 本周
     wi = len(L) - 1
     last_day = max(r['date'] for r in R if r.get('srf_bn') is not None)
     raw = comp_at(wi, last_day)
     sc = score(raw)
-    ok = [s for s in sc if s is not None]
-    if len(ok) < 4:
-        sys.exit('STOP: 可算的分项不足 4 个：%s' % raw)
-    idx = round(sum(ok) / len(ok))
+    idx = agg(sc)
+    if idx is None:
+        sys.exit('STOP: 有分项算不出来：%s' % raw)
 
     # 周度历史（专业版）：每周五当周的指数
     hist = []
     for i in range(4, len(L)):
         rr = comp_at(i, L[i]['week'])
-        s = [x for x in score(rr) if x is not None]
-        if len(s) >= 4:
-            hist.append([L[i]['week'], round(sum(s) / len(s))])
+        v = agg(score(rr))
+        if v is not None:
+            hist.append([L[i]['week'], v])
 
     w, w4 = L[wi], L[wi - 4] if wi >= 4 else None
     sp_last = [r for r in R if r.get('sofr_iorb_bp') is not None][-1]
@@ -106,10 +108,10 @@ def main():
     sg = lambda v, d=0: ('+' if v > 0 else '−' if v < 0 else '±') + ('%.*f' % (d, abs(v)))
 
     tiles = [
-        dict(k='res', label='银行准备金', value='%.2f' % (w['reserves_bn'] / 1000), unit='万亿美元',
-             sub='较 4 周前 %s 亿' % sg((w['reserves_bn'] - w4['reserves_bn']) * 10) if w4 else '', date=w['week']),
-        dict(k='rrp', label='隔夜逆回购余额', value='%.1f' % (w['rrp_bn'] * 10), unit='亿美元',
-             sub='高峰时（2022 年底）超过 2 万亿', date=w['week']),
+        dict(k='res', label='准备金 + 逆回购', value='%.2f' % (raw['base'] / 1000), unit='万亿美元',
+             sub='准备金 %.2f 万亿，逆回购 %.1f 亿' % (w['reserves_bn'] / 1000, w['rrp_bn'] * 10), date=w['week']),
+        dict(k='rrp', label='较 4 周前', value=sg(round((raw['base'] - (w4['reserves_bn'] + (w4['rrp_bn'] or 0))) * 10)) if w4 else '—', unit='亿美元',
+             sub='逆回购高峰（2022 年底）超过 2 万亿，现已用尽', date=w['week']),
         dict(k='tga', label='财政部账户（TGA）', value='%.0f' % (w['tga_bn'] * 10), unit='亿美元',
              sub='较 4 周前 %s 亿' % sg((w['tga_bn'] - w4['tga_bn']) * 10) if w4 else '', date=w['week']),
         dict(k='spr', label='SOFR − IORB', value=sg(sp_last['sofr_iorb_bp']), unit='bp',
@@ -119,7 +121,7 @@ def main():
         dict(k='fed', label='美联储总资产', value='%.2f' % (w['fed_assets_bn'] / 1000), unit='万亿美元',
              sub='较 4 周前 %s 亿' % sg((w['fed_assets_bn'] - w4['fed_assets_bn']) * 10) if w4 else '', date=w['week']),
     ]
-    comps = [dict(key=k, name=n, raw=raw[k], score=s) for (k, n, u, _), s in zip(COMPS, sc)]
+    comps = [dict(key=k, name=n, raw=raw[k], score=s, weight=wt) for (k, n, u, _, wt), s in zip(COMPS, sc)]
     drag = min((c for c in comps if c['score'] is not None), key=lambda c: c['score'])
     lift = max((c for c in comps if c['score'] is not None), key=lambda c: c['score'])
     prev = hist[-2][1] if len(hist) >= 2 else None
