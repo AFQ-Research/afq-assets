@@ -29,8 +29,8 @@ def latest_label(s):
 
 def home_latest(iss):
     i = iss[0]
-    return (f'<p style="margin: 56px 0 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); max-width: 480px; font-size: 13px; color: #8b8f9a">'
-            f'最新一期 · 第 {i["no"]} 期　<a class="ul" href="{E(i["url"])}" style="color: #d6d8de">{E(i["title"])}</a></p>')
+    return (f'<p style="margin: 56px 0 0; padding-top: 22px; border-top: 1px solid rgba(236,230,216,.12); max-width: 480px; font-size: 13px; color: #8a8272">'
+            f'最新一期 · 第 {i["no"]} 期　<a class="ul" href="{E(i["url"])}" style="color: #d8d1c2">{E(i["title"])}</a></p>')
 
 
 def home_columns(series):
@@ -43,7 +43,7 @@ def dash_cards(series, group):
         if s['group'] != group:
             continue
         a, pre = latest_label(s)
-        tag_style = ' style="color:var(--cyan);border-color:rgba(34,211,238,.45)"' if group == 'strategy' else ''
+        tag_style = ' style="color:var(--cyan);border-color:rgba(201,169,106,.45)"' if group == 'strategy' else ''
         out.append(f'''      <section class="card {E(s['card'])} col"><span class="idx">{E(s['idx'])}</span>
         <span class="tag"{tag_style}>{E(s['tag'])}</span>
         <h3>{E(s['headline'])}</h3>
