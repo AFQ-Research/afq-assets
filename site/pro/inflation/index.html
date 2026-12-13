@@ -14,21 +14,21 @@
 .khead .idx{font:400 11px/1 var(--f-mono);letter-spacing:2px;color:var(--gold)}
 .khead h2{font:700 16px/1.4 var(--f-title)}
 .khead small{font:400 10.5px/1.6 var(--f-mono);letter-spacing:.5px;color:var(--ink-2)}
-.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);padding-bottom:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,.9fr);padding:12px 0 12px;border-top:1px solid var(--gold-line)}
 .top>*,.row2>*{padding:0 28px;border-left:1px solid var(--gold-faint)}.top>*:first-child,.row2>*:first-child{padding-left:0;border-left:0}.top>*:last-child,.row2>*:last-child{padding-right:0}
 .big{display:flex;align-items:baseline;gap:12px;margin:2px 0 6px}
-.big b{font:900 italic 64px/1 var(--f-hero);font-variant-numeric:tabular-nums}
+.big b{font:900 italic 52px/1 var(--f-hero);font-variant-numeric:tabular-nums}
 .big span{font:700 18px/1 var(--f-title)}
 .hot{color:var(--bear)}.cool{color:#7f9cb5}.mid{color:var(--ink)}
-.scale{position:relative;height:8px;margin:14px 0 4px;background:linear-gradient(90deg,rgba(127,156,181,.55),rgba(201,169,106,.25) 50%,rgba(210,122,92,.6));border-radius:1px}
+.scale{position:relative;height:8px;margin:10px 0 4px;background:linear-gradient(90deg,rgba(127,156,181,.55),rgba(201,169,106,.25) 50%,rgba(210,122,92,.6));border-radius:1px}
 .scale i{position:absolute;top:-5px;width:3px;height:18px;background:var(--ink);transform:translateX(-50%)}
 .scale span{position:absolute;top:-2px;width:1px;height:12px;background:rgba(236,230,216,.35)}
 .sl{display:flex;justify-content:space-between;font:400 10px/1.6 var(--f-mono);color:var(--ink-3);letter-spacing:1px}
 .bands{font:400 10.5px/1.7 var(--f-mono);color:var(--ink-2);margin-top:8px}
 .what{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin-top:10px}
-.gapbox .v{font:900 italic 52px/1 var(--f-hero);font-variant-numeric:tabular-nums;color:var(--ink);margin:4px 0 2px}
+.gapbox .v{font:900 italic 46px/1 var(--f-hero);font-variant-numeric:tabular-nums;color:var(--ink);margin:4px 0 2px}
 .gapbox .v small{font:400 14px var(--f-mono);font-style:normal;color:var(--ink-3);margin-left:4px}
-.gapbar{position:relative;height:30px;margin:22px 0 18px}
+.gapbar{position:relative;height:30px;margin:14px 0 14px}
 .gapbar .ax{position:absolute;left:0;right:0;top:14px;height:1px;background:var(--grid)}
 .gapbar .tg{position:absolute;top:4px;width:1px;height:22px;background:var(--gold)}
 .gapbar .pt{position:absolute;top:9px;width:10px;height:10px;border-radius:50%;transform:translateX(-50%)}
@@ -49,12 +49,13 @@
 .grp>section{padding:0 20px;border-left:1px solid var(--gold-faint)}.grp>section:first-child{padding-left:0;border-left:0}.grp>section:last-child{padding-right:0}
 .grp h3{font:700 14px/1.4 var(--f-title);margin-bottom:2px}
 .grp h3 small{font:400 10.5px var(--f-body);color:var(--ink-3);margin-left:6px}
-.grp .t{padding:8px 0 9px;border-top:1px solid var(--grid)}
+.grp .t{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:baseline;padding:5px 0 6px;border-top:1px solid var(--grid)}
+.grp .t .s{grid-column:1/-1}
 .grp .t:first-of-type{border-top:1px solid var(--gold-faint)}
 .grp .lbl{font-size:11px;letter-spacing:.5px}
-.grp .v{font:400 24px/1.25 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.grp .v{font:400 19px/1.25 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
 .grp .v small{font-size:11.5px;color:var(--ink-3);margin-left:3px}
-.grp .s{font-size:11.5px;color:var(--ink-2)}
+.grp .s{font-size:11px;color:var(--ink-2);line-height:1.5}
 .grp .s i{font:normal 10.5px var(--f-mono);color:var(--ink-3);margin-left:4px}
 .comps{margin-top:14px}
 .comps .c{padding:6px 0;border-top:1px solid var(--grid)}
@@ -66,7 +67,7 @@
 .comps .p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:11px;color:var(--ink-2);line-height:1.6}
 .comps .p span:last-child{font-family:var(--f-mono);color:var(--ink-3)}
 .row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);padding-bottom:14px}
-.hc{height:200px;position:relative}
+.hc{height:200px;position:relative;margin-top:12px}
 .hc svg{display:block;width:100%;height:100%}
 .lg{font:400 10.5px/1.6 var(--f-mono);color:var(--ink-3);margin-top:4px}.lg b{display:inline-block;width:14px;height:2px;vertical-align:3px;margin:0 5px 0 12px}.lg b:first-child{margin-left:0}
 .nx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:14px}
@@ -86,7 +87,7 @@
 .nx .sv div span:last-child{font-family:var(--f-mono);color:var(--ink)}
 .nx .note{font-size:11px;line-height:1.7;color:var(--ink-3);margin-top:6px}
 .nx .src{font:400 10.5px/1.6 var(--f-mono);color:var(--ink-3);margin-top:8px}
-.gaprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:28px;align-items:end;padding-bottom:12px}
+.gaprow-x{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:28px;align-items:end;padding-bottom:12px}
 .gapbox .v{margin:2px 0 0!important}
 .dir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);padding-bottom:14px}
 .dir>*{padding:0 28px;border-left:1px solid var(--gold-faint)}.dir>*:first-child{padding-left:0;border-left:0}.dir>*:last-child{padding-right:0}
@@ -94,7 +95,7 @@
 .turns p{font-size:12.5px;line-height:1.7;margin-top:6px}.turns p b{color:var(--gold);margin-right:6px}
 .sread{font-size:13px;line-height:1.75;color:var(--ink-2);margin-top:8px}
 @media(max-width:1100px){.nx{grid-template-columns:1fr 1fr}.nx>section:nth-child(3){padding-left:0;border-left:0}.nx>section:nth-child(n+3){margin-top:14px;padding-top:12px;border-top:1px solid var(--gold-faint)}.nx>section:nth-child(2){padding-right:0}.dir{grid-template-columns:1fr}.dir>*{padding:0!important;border-left:0!important}.dir>*+*{margin-top:12px}.top{grid-template-columns:1fr 1fr}.top>*:first-child{grid-column:1/-1;padding-right:0;margin-bottom:12px}.top>*:nth-child(2){padding-left:0;border-left:0}.grp{grid-template-columns:1fr 1fr}.grp>section:nth-child(3){padding-left:0;border-left:0}.grp>section:nth-child(n+3){margin-top:12px}.grp>section:nth-child(2){padding-right:0}.row2{grid-template-columns:1fr}.row2>*{padding:0!important;border-left:0!important}.row2>*+*{margin-top:14px;padding-top:12px!important;border-top:1px solid var(--gold-faint)}}
-@media(max-width:680px){.nx{grid-template-columns:1fr}.nx>section{padding:0!important;border-left:0!important}.nx>section+section{margin-top:14px;padding-top:12px!important;border-top:1px solid var(--gold-faint)}.gaprow{grid-template-columns:1fr;gap:4px}.top,.grp{grid-template-columns:1fr}.top>*,.grp>section{padding:0!important;border-left:0!important}.top>*+*,.grp>section+section{margin-top:14px;padding-top:12px!important;border-top:1px solid var(--gold-faint)}.big b{font-size:52px}}
+@media(max-width:680px){.nx{grid-template-columns:1fr}.nx>section{padding:0!important;border-left:0!important}.nx>section+section{margin-top:14px;padding-top:12px!important;border-top:1px solid var(--gold-faint)}.gaprow-x{grid-template-columns:1fr;gap:4px}.top,.grp{grid-template-columns:1fr}.top>*,.grp>section{padding:0!important;border-left:0!important}.top>*+*,.grp>section+section{margin-top:14px;padding-top:12px!important;border-top:1px solid var(--gold-faint)}.big b{font-size:52px}}
 /*EDITION*/
 html{--pro:#e8b45a}
 .mast .wrap{position:relative}
@@ -162,39 +163,38 @@ html.is-pro .kicker .ed b{color:var(--pro)}
     <p class="kicker"><span class="ed">AFQ 投研看板 · <b>专业版</b></span>AFQ Research · Inflation Monitor</p>
     <h1>AFQ <em>通胀观察</em></h1>
     <p class="thesis" id="headline">—</p>
-    <p class="deck">下一次通胀数据大概是多少、有多大把握；通胀离 2% 还有多远；接下来几个月往哪走。数据来自 BLS、BEA 和各地联储的公开发布，这是框架信号，不是投资建议。</p>
+    <p class="deck">通胀离 2% 还有多远、往哪走。数据来自 BLS、BEA 和各地联储的公开发布，这是框架信号，不是投资建议。</p>
     <div class="stamp">数据更新<b id="asof">—</b>各项日期见读数下方</div>
   </section>
 
-  <div class="khead"><span class="idx">01</span><h2>下一次数据</h2><small>克利夫兰联储实时预测（每个工作日更新）；误差是 2013 年以来公布前最后一版与公布值的差</small></div>
-  <div class="nx" id="nx"></div>
-
-  <div class="khead"><span class="idx">02</span><h2>温度读数</h2><small>离 2% 有多远，以及实际、粘性、预期、成本四个角度</small></div>
-  <div class="gaprow">
-    <div class="gapbox"><p class="lbl">核心 PCE 同比 · 美联储盯的那个数</p><p class="v" id="gv">—</p></div>
-    <div class="gapmid"><div class="gapbar" id="gapbar"></div><p class="s" id="gs"></p></div>
-  </div>
-  <div class="grp" id="grp"></div>
-
-  <div class="khead"><span class="idx">03</span><h2>AFQ 通胀方向指数</h2><small>−100 降温 · 0 平稳 · +100 升温；看的是未来 3–6 个月核心通胀的方向，不是下一次数据</small></div>
-  <div class="dir">
+  <div class="top">
     <section>
+      <p class="lbl">AFQ 通胀方向指数 · 未来 3–6 个月</p>
       <div class="big"><b id="iv">—</b><span id="il">—</span></div>
       <div class="scale"><span style="left:25%"></span><span style="left:40%"></span><span style="left:60%"></span><span style="left:75%"></span><i id="ipt"></i></div>
-      <div class="sl"><span>−100 降温</span><span>0</span><span>+100 升温</span></div>
-      <p class="bands">≤ −50 降温 · −50 到 −20 偏降温 · −20 到 +20 平稳 · +20 到 +50 偏升温 · ≥ +50 升温</p>
+      <div class="sl"><span>−100 降温</span><span>0 平稳</span><span>+100 升温</span></div>
+    </section>
+    <section class="gapbox">
+      <p class="lbl">核心 PCE 同比 · 美联储盯的那个数</p>
+      <p class="v" id="gv">—</p>
+      <div class="gapbar" id="gapbar"></div>
+      <p class="s" id="gs"></p>
     </section>
     <section>
-      <p class="what">由三类领先信号合成：最近几个月的涨价速度（动能）、上游成本（PPI 和油价）、市场和家庭的通胀预期。回测里，指数在 +50 以上时，6 个月后核心 PCE 同比更高的约占八成；在 −50 以下时约占一成半。</p>
-<!--L2-->
-      <div class="comps" id="comps"></div>
-<!--/L2-->
+      <p class="lbl">接下来的发布</p>
+      <ul class="cal" id="cal"></ul>
     </section>
   </div>
+
+  <div class="khead"><span class="idx">01</span><h2>温度读数</h2><small>实际、粘性、预期、成本四个角度</small></div>
+  <div class="grp" id="grp"></div>
 <!--L2-->
-  <div class="khead"><span class="idx">04</span><h2>方向指数走势与转向条件</h2><small>每月读数，2021 年起；月度数据按当月能看到的最新一期计算</small></div>
+  <div class="khead"><span class="idx">02</span><h2>下一次数据</h2><small>克利夫兰联储实时预测（每个工作日更新）；误差是 2013 年以来公布前最后一版与公布值的差</small></div>
+  <div class="nx" id="nx"></div>
+
+  <div class="khead"><span class="idx">03</span><h2>方向指数：分项、走势与转向条件</h2><small>每月读数，2021 年起；月度数据按当月能看到的最新一期计算</small></div>
   <div class="row2">
-    <section><div class="hc" id="hc"></div><p class="lg"><b style="background:#c9a96a"></b>通胀方向指数（左轴）<b style="background:#d27a5c"></b>核心 PCE 同比（右轴，%）</p><p class="sread" id="read"></p></section>
+    <section><div class="comps" id="comps"></div><div class="hc" id="hc"></div><p class="lg"><b style="background:#c9a96a"></b>通胀方向指数（左轴）<b style="background:#d27a5c"></b>核心 PCE 同比（右轴，%）</p><p class="sread" id="read"></p></section>
     <section class="turns" id="turns"></section>
   </div>
 <!--/L2-->
@@ -202,7 +202,7 @@ html.is-pro .kicker .ed b{color:var(--pro)}
   <div class="subs"><div><b>每周六晚（美东），一期周报讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>
   <details>
     <summary>METHOD · 方法说明与声明</summary>
-    <p>“下一次数据”用克利夫兰联储的实时预测。2013 年以来，它对整体 CPI 环比的误差约 ±0.15 个百分点（简单平均约 ±0.29），对核心 CPI 约 ±0.16、与过去 12 个月平均相当；CPI 和 PPI 公布后，它对核心 PCE 的误差缩小到约 ±0.08，十次约八次在 ±0.1 以内。地区联储调查的价格分项作为偏离预警，只在大幅变动时提示。</p>
+    <!--L2--><p>“下一次数据”用克利夫兰联储的实时预测。2013 年以来，它对整体 CPI 环比的误差约 ±0.15 个百分点（简单平均约 ±0.29），对核心 CPI 约 ±0.16、与过去 12 个月平均相当；CPI 和 PPI 公布后，它对核心 PCE 的误差缩小到约 ±0.08，十次约八次在 ±0.1 以内。地区联储调查的价格分项作为偏离预警，只在大幅变动时提示。</p><!--/L2-->
     <p>AFQ 通胀方向指数回答另一个问题：接下来几个月，核心通胀更可能往上走还是往下走。它由三个分项合成：动能（权重 40%，核心 PCE 和核心 CPI 的 3 个月年化减去同比）、上游成本（30%，PPI 最终需求 3 个月年化相对核心 PCE 同比的差距，以及 WTI 原油同比）、通胀预期（30%，克利夫兰联储 1 年期通胀预期相对核心 PCE 同比的差距，以及 10 年期盈亏平衡通胀率的 6 个月变化）。每项按锚点线性映射到 −100 到 +100，超出截断，再加权平均。</p>
     <p>权重来自 2000 年 1 月至 2026 年 6 月的月度回测：看各项能否区分“6 个月后核心 PCE 同比更高”的时期。动能、上游和预期都有区分力；住房、超级核心服务、粘性价格 CPI 和工资增速的水平值没有（高位之后反而更常回落），所以只作温度读数，不计入指数。指数 ≥ +50 的月份里，6 个月后核心 PCE 同比上升的约占八成；≤ −50 的月份约占一成半。2025 年 10 月 CPI 因政府停摆未公布，计算时用前后两个月的几何平均补齐。</p>
     <p>数据：美国劳工统计局（CPI、PPI）、经济分析局（PCE）、克利夫兰联储（实时预测、1 年期通胀预期）、亚特兰大联储（粘性价格 CPI、工资增长追踪）、纽约联储（消费者预期调查）、美国财政部与美联储（盈亏平衡通胀率、5 年后 5 年通胀预期）、能源信息署（WTI 原油），经圣路易斯联储 FRED 汇总。读数是框架观察，不构成投资建议。</p>
@@ -229,16 +229,17 @@ html.is-pro .kicker .ed b{color:var(--pro)}
       (c.parts||[]).forEach(p=>{const r=h('div','p');r.append(h('span','',p.label),h('span','',(p.value==null?'—':(p.value>0?'+':'')+p.value)+(p.unit==='%'?'%':'')+' · '+md(p.date)));d.append(r);});C.append(d);});}
     // 下一次数据
     const md2=d=>d?(+d.slice(5,7))+'/'+(+d.slice(8,10)):'日期未公布';
-    const NX=$('nx');NX.replaceChildren();(D.next||[]).slice(0,3).forEach(x=>{const s=h('section');const hd=h('div','hd');hd.append(h('b','',x.name),h('span','',md2(x.date)+(x.time?' '+x.time:'')+' · '+x.src));s.append(hd);
+    const NX=$('nx');if(NX){NX.replaceChildren();(D.next||[]).slice(0,3).forEach(x=>{const s=h('section');const hd=h('div','hd');hd.append(h('b','',x.name),h('span','',md2(x.date)+(x.time?' '+x.time:'')+' · '+x.src));s.append(hd);
       s.append(h('span','st'+(x.state==='基本确定'?' ok':''),x.state==='基本确定'?'CPI 已公布 · 基本确定':'实时预测'));
       s.append(h('p','k','核心 · 环比'));const v=h('p','v',f2(x.core));v.append(h('small','','%'));s.append(v);
       s.append(h('p','e','历史误差 ±'+x.err_core[0].toFixed(2)+' · 十次约 '+Math.round(x.err_core[1]/10)+' 次在 ±0.1 以内'));
       const sb=h('p','sub');sb.append(document.createTextNode('核心同比 '),h('em','',f2(x.core_y)+'%'),document.createTextNode(' · 整体环比 '),h('em','',f2(x.head)+'%'),document.createTextNode('（±'+x.err_head[0].toFixed(2)+'） · 整体同比 '),h('em','',f2(x.head_y)+'%'));s.append(sb);NX.append(s);});
-    const sv=D.survey;if(sv){const s=h('section','sv');const hd=h('div','hd');hd.append(h('b','','核心 CPI 偏离预警'),h('span','',(+sv.month.slice(5))+' 月调查'));s.append(hd);
+    const sv=D.survey;if(sv&&NX){const s=h('section','sv');const hd=h('div','hd');hd.append(h('b','','核心 CPI 偏离预警'),h('span','',(+sv.month.slice(5))+' 月调查'));s.append(hd);
       s.append(h('span','st'+(/预警/.test(sv.signal)?' warn':''),(sv.signal+' · 组合 '+(sv.mix>0?'+':sv.mix<0?'−':'')+Math.abs(sv.mix))));
       (sv.rows||[]).forEach(r=>{const d=h('div');d.append(h('span','',r.name),h('span','',r.value+'（'+(r.dz>0?'+':r.dz<0?'−':'')+Math.abs(r.dz)+'σ）'));s.append(d);});
       s.append(h('p','note','三项地区联储调查的价格分项，比前 3 个月均值高出多少个标准差，加权合成（服务业权重加倍）。组合超过 ±'+sv.th+' 时亮灯：回测里这类月份核心 CPI 多数偏离实时预测同一方向，但作用集中在 2021–22 年那样的冲击期，平稳期几乎没有。'+(sv.used?' 这期调查对应的 CPI 已公布；下一期调查在月中到月底陆续发布。':'')));
-      NX.append(s);}
+      NX.append(s);}}
+    const CL=$('cal');if(CL){CL.replaceChildren();(D.cal||[]).forEach(c=>{const li=h('li');li.append(h('b','',md2(c.date)));const s=h('span','',c.event);s.append(h('i','',c.time+' · '+c.src));li.append(s);CL.append(li);});}
     // 离 2% 多远
     const g=D.groups&&D.groups[0]&&D.groups[0].tiles[0];
     if(g){$('gv').replaceChildren(document.createTextNode(g.value),h('small','','%'));
@@ -269,7 +270,7 @@ html.is-pro .kicker .ed b{color:var(--pro)}
 </script>
 <script>/*EDITION*/
 (()=>{const t2=/(?:^|; )afq_tier=2/.test(document.cookie);if(t2)document.documentElement.classList.add('t2');
-const P={"macro": ["AFQ 跨资产看板", "四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据"], "stress": ["AFQ 跨资产压力热力图", "信用、波动、趋势、周期四组 16 项指标在两年里的分位"], "fed": ["美联储观察 · 专业版", "鸽鹰指数一年走势、每次讲话的评分、本轮会议周期统计、期货隐含利率曲线"], "liquidity": ["AFQ 流动性观察 · 专业版", "三个分项得分、转向条件，以及美联储与财政部各条的点评"], "inflation": ["AFQ 通胀观察 · 专业版", "方向指数的三个分项与子项、月度走势、转向条件"], "labor": ["劳动力市场观察 · 专业版", "全景版全部内容，加上四个分项的换档条件"]};
+const P={"macro": ["AFQ 跨资产看板", "四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据"], "stress": ["AFQ 跨资产压力热力图", "信用、波动、趋势、周期四组 16 项指标在两年里的分位"], "fed": ["美联储观察 · 专业版", "鸽鹰指数一年走势、每次讲话的评分、本轮会议周期统计、期货隐含利率曲线"], "liquidity": ["AFQ 流动性观察 · 专业版", "三个分项得分、转向条件，以及美联储与财政部各条的点评"], "inflation": ["AFQ 通胀观察 · 专业版", "下一次 CPI、PCE 的实时预测与历史误差、调查偏离预警，方向指数的分项、走势与转向条件"], "labor": ["劳动力市场观察 · 专业版", "全景版全部内容，加上四个分项的换档条件"]};
 const dd=document.querySelector('.prodd'),b=dd&&dd.querySelector('.pbtn');
 if(b){b.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');b.setAttribute('aria-expanded',o)});document.addEventListener('click',()=>dd.classList.remove('open'));}
 const m=document.createElement('div');m.className='pmodal';m.innerHTML='<div class="box" role="dialog" aria-modal="true"><button class="x" aria-label="关闭">×</button><span class="tag">AFQ 投研看板 · 专业版</span><h3></h3><p class="what"></p><p class="why">全景版回答“市场现在什么状态”；专业版回答“该怎么理解、该警惕什么”：大师框架的逐项拆解、风险看板，以及之后陆续加入的栏目。</p><div class="row"><span class="soon">专业版即将开放</span><a href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener" style="font-size:13px;color:var(--mut)">往期周报 ↗</a></div></div>';

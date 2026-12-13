@@ -397,7 +397,8 @@ def build(in_dir):
     D = dict(
         built=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), asof=asof, asof_m=max(pk, ck),
         index=dict(value=v, level=level(v), prev=None if prev is None else round(prev), month=mo),
-        headline=headline, target=2.0, gap=round(pce_y - 2, 2),
+        headline=headline, headline_lite='通胀方向指数 %s %s：核心 PCE 同比 %.2f%%，高出 2%% 目标 %.2f 个百分点' % (
+            ('+' if v > 0 else '−' if v < 0 else '') + str(abs(v)), level(v), pce_y, pce_y - 2), target=2.0, gap=round(pce_y - 2, 2),
         comps=comps, groups=groups, next=nxt, survey=sv, nowcast=now_c, sce=sce, cal=[c for c in cal if c['date'] >= asof][:5],
         hist=hist, turns=turns, read=text.get('read', ''),
     )
