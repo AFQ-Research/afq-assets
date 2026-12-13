@@ -2,7 +2,8 @@
 
 Usage: python3 scripts/build_inflation.py <in_dir> [--no-tiers]
 <in_dir> 里放（都可选，缺的沿用上次）：
-  fred/<ID>.csv   FRED 原样 CSV（fredgraph.csv，任意起止），合并进 pro/inflation/data/series.json（同月以新值为准，处理修订）
+  fred/<ID>.csv   FRED 原样 CSV（fredgraph.csv，任意起止），合并进 pro/inflation/data/series.json（同月以新值为准，处理修订）。
+                  日度序列有两种文件：<ID>.csv 用 &fq=Monthly&fam=avg 取月均（含当月至今），<ID>_d.csv 取最近两周日度值（只用来记最新一天）
                   月度：PCEPILFE CPILFESL CPIAUCSL PCEPI CUSR0000SAH1 CUSR0000SASL2RS CORESTICKM159SFRBATL
                         EXPINF1YR FRBATLWGT3MMAUMHWGO PPIFIS
                   日度（按月取均值，另记最新一天）：T10YIE T5YIFR DCOILWTICO
@@ -121,7 +122,7 @@ def load_series():
     return {'m': {}, 'last': {}}
 
 
-def merge_csv(S, path, sid):
+def merge_csv(S, path, sid, monthly=False, last_only=False):
     rows = []
     with open(path) as f:
         r = csv.reader(f)
@@ -135,14 +136,20 @@ def merge_csv(S, path, sid):
                 pass
     if not rows:
         return 0
+    if last_only:
+        S['last'][sid] = [rows[-1][0], rows[-1][1]]
+        return len(rows)
     m = S['m'].setdefault(sid, {})
-    if sid in DAILY:
+    if sid in DAILY and not monthly:
         g = {}
         for d, v in rows:
             g.setdefault(d[:7], []).append(v)
         for k, vs in g.items():
             m[k] = round(sum(vs) / len(vs), 4)
         S['last'][sid] = [rows[-1][0], rows[-1][1]]
+    elif sid in DAILY:  # 月均文件：只更新月度值，最新一天由 _d 文件记
+        for d, v in rows:
+            m[d[:7]] = v
     else:
         for d, v in rows:
             m[d[:7]] = v
@@ -262,8 +269,11 @@ def build(in_dir):
     if os.path.isdir(fdir):
         for fn in sorted(os.listdir(fdir)):
             sid = fn.rsplit('.', 1)[0]
-            if sid in MONTHLY + DAILY:
-                if merge_csv(S, os.path.join(fdir, fn), sid):
+            if sid.endswith('_d') and sid[:-2] in DAILY:
+                if merge_csv(S, os.path.join(fdir, fn), sid[:-2], last_only=True):
+                    got.append(sid)
+            elif sid in MONTHLY + DAILY:
+                if merge_csv(S, os.path.join(fdir, fn), sid, monthly=True):
                     got.append(sid)
     miss = [x for x in MONTHLY + DAILY if x not in S['m']]
     if miss:
