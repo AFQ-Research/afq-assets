@@ -101,7 +101,14 @@ def lite_liquidity(d):
     o['fund'] = [pick(x, ['id', 'topic', 'reading', 'date', 'src', 'url']) for x in d['fund'] if x['id'] in ('rmp', 'refund', 'buyback', 'dates')]
     return o
 
-LITE = {'liquidity': lite_liquidity, 'stress': lite_stress, 'fed': lite_fed, 'labor': full_labor, 'macro': lite_macro}  # macro 最后：它的“其他读数”引用其余看板
+def lite_inflation(d):
+    # 全景版（2026-12-13 样稿）：指数读数与档位、离 2% 目标多远、十五个温度读数、实时预测和接下来的发布日；
+    # 分项得分与子项、指数走势、转向条件和解读在专业版。series.json（原始序列）不复制到线上
+    o = pick(d, ['built', 'asof', 'asof_m', 'headline', 'target', 'gap', 'groups', 'nowcast', 'sce', 'cal'])
+    o['index'] = pick(d['index'], ['value', 'level'])
+    return o
+
+LITE = {'inflation': lite_inflation, 'liquidity': lite_liquidity, 'stress': lite_stress, 'fed': lite_fed, 'labor': full_labor, 'macro': lite_macro}  # macro 最后：它的“其他读数”引用其余看板
 FULL_HTML = {'labor'}  # 这些看板的全景版页面 = 完整版页面（只去掉版本注释）
 
 def w(path, text):
@@ -114,16 +121,17 @@ def w(path, text):
 # 全景版：site/<看板>/（订阅者可看）；专业版：site/pro/<看板>/（门禁只放行专业版用户）。
 # 菜单：全景版的看板平铺；“专业版 ▾”下拉列出专业版栏目。非专业版用户点下拉里的项目，弹出说明窗，不跳转。
 SHOW_PRO = False  # 2026-12-09 Grant：专业版暂不公开——菜单、首页、说明窗都不出现专业版；/pro/ 门禁照旧，只有专业版口令能看
-FREE = [('fed', '美联储'), ('liquidity', '流动性'), ('labor', '劳动力'), ('macro', '跨资产'), ('week', '日历'), ('record', '记录')]  # 菜单顺序（2026-12-09 Grant）
+FREE = [('fed', '美联储'), ('liquidity', '流动性'), ('inflation', '通胀'), ('labor', '劳动力'), ('macro', '跨资产'), ('week', '日历'), ('record', '记录')]  # 菜单顺序（2026-12-09 Grant）
 REDIRECT = {'stress': '/macro/#stress'}  # 2026-12-09：压力并入跨资产看板；/stress/ 只留数据（给跨资产页、记录页、首页用），页面转过去
 PRO_ITEMS = [  # key, 栏目名, 一句话（仓库里已有的才列；新栏目逐项加在这里）
     ('macro', 'AFQ 跨资产看板', '四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据'),
     ('stress', 'AFQ 跨资产压力热力图', '信用、波动、趋势、周期四组 16 项指标在两年里的分位'),
     ('fed', '美联储观察 · 专业版', '鸽鹰指数一年走势、每次讲话的评分、本轮会议周期统计、期货隐含利率曲线'),
     ('liquidity', 'AFQ 流动性观察 · 专业版', '五个分项得分、指数走势、转向条件，以及美联储与财政部各条的点评'),
+    ('inflation', 'AFQ 通胀观察 · 专业版', '三个分项得分与子项、指数月度走势、转向条件'),
     ('labor', '劳动力市场观察 · 专业版', '全景版全部内容，加上四个分项的换档条件'),
 ]
-TITLE = {'macro': 'AFQ 跨资产看板', 'fed': '美联储观察', 'labor': '劳动力市场观察', 'stress': 'AFQ 跨资产压力热力图', 'week': '本周美股日历', 'liquidity': 'AFQ 流动性观察'}
+TITLE = {'macro': 'AFQ 跨资产看板', 'fed': '美联储观察', 'labor': '劳动力市场观察', 'stress': 'AFQ 跨资产压力热力图', 'week': '本周美股日历', 'liquidity': 'AFQ 流动性观察', 'inflation': 'AFQ 通胀观察'}
 
 def nav(active, pro):
     a = ['<a%s href="/%s/">%s</a>' % (' class="on"' if (k == active and not pro) else '', k, n) for k, n in FREE]

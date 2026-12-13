@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="g1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AFQ 通胀观察 · 谷哥看美股</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500&family=Bodoni+Moda:ital,wght@1,900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/g1.css">
+<style>
+.khead{display:flex;align-items:baseline;gap:12px;padding:12px 0 10px;border-top:1px solid var(--gold-line);flex-wrap:wrap}
+.khead .idx{font:400 11px/1 var(--f-mono);letter-spacing:2px;color:var(--gold)}
+.khead h2{font:700 16px/1.4 var(--f-title)}
+.khead small{font:400 10.5px/1.6 var(--f-mono);letter-spacing:.5px;color:var(--ink-2)}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);padding-bottom:14px}
+.top>*,.row2>*{padding:0 28px;border-left:1px solid var(--gold-faint)}.top>*:first-child,.row2>*:first-child{padding-left:0;border-left:0}.top>*:last-child,.row2>*:last-child{padding-right:0}
+.big{display:flex;align-items:baseline;gap:12px;margin:2px 0 6px}
+.big b{font:900 italic 64px/1 var(--f-hero);font-variant-numeric:tabular-nums}
+.big span{font:700 18px/1 var(--f-title)}
+.hot{color:var(--bear)}.cool{color:#7f9cb5}.mid{color:var(--ink)}
+.scale{position:relative;height:8px;margin:14px 0 4px;background:linear-gradient(90deg,rgba(127,156,181,.55),rgba(201,169,106,.25) 50%,rgba(210,122,92,.6));border-radius:1px}
+.scale i{position:absolute;top:-5px;width:3px;height:18px;background:var(--ink);transform:translateX(-50%)}
+.scale span{position:absolute;top:-2px;width:1px;height:12px;background:rgba(236,230,216,.35)}
+.sl{display:flex;justify-content:space-between;font:400 10px/1.6 var(--f-mono);color:var(--ink-3);letter-spacing:1px}
+.bands{font:400 10.5px/1.7 var(--f-mono);color:var(--ink-2);margin-top:8px}
+.what{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin-top:10px}
+.gapbox .v{font:900 italic 52px/1 var(--f-hero);font-variant-numeric:tabular-nums;color:var(--ink);margin:4px 0 2px}
+.gapbox .v small{font:400 14px var(--f-mono);font-style:normal;color:var(--ink-3);margin-left:4px}
+.gapbar{position:relative;height:30px;margin:22px 0 18px}
+.gapbar .ax{position:absolute;left:0;right:0;top:14px;height:1px;background:var(--grid)}
+.gapbar .tg{position:absolute;top:4px;width:1px;height:22px;background:var(--gold)}
+.gapbar .pt{position:absolute;top:9px;width:10px;height:10px;border-radius:50%;transform:translateX(-50%)}
+.gapbar em{position:absolute;top:-12px;font:normal 10px/1 var(--f-mono);color:var(--ink-3);transform:translateX(-50%);white-space:nowrap}
+.gapbox .s{font-size:12px;color:var(--ink-2);line-height:1.7}
+.nc table{width:100%;border-collapse:collapse;font:400 12px/1.5 var(--f-mono);font-variant-numeric:tabular-nums}
+.nc th{font-weight:400;color:var(--ink-3);text-align:right;padding:4px 0 4px 8px;border-bottom:1px solid var(--grid);font-size:10.5px;letter-spacing:1px}
+.nc th:first-child,.nc td:first-child{text-align:left;padding-left:0}
+.nc td{text-align:right;padding:5px 0 5px 8px;border-bottom:1px solid var(--grid);color:var(--ink)}
+.nc td:first-child{font-family:var(--f-body);color:var(--ink-2)}
+.nc .m{display:block;font:400 10.5px/1.6 var(--f-mono);color:var(--ink-3);margin-top:6px}
+.nc a,.src a{color:var(--gold);text-decoration:none}
+.cal{list-style:none;margin-top:4px}
+.cal li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--grid);font-size:12.5px}
+.cal li b{font:400 12px/1.6 var(--f-mono);color:var(--gold);font-weight:400}
+.cal li i{font:normal 10.5px var(--f-mono);color:var(--ink-3);margin-left:6px}
+.grp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:14px}
+.grp>section{padding:0 20px;border-left:1px solid var(--gold-faint)}.grp>section:first-child{padding-left:0;border-left:0}.grp>section:last-child{padding-right:0}
+.grp h3{font:700 14px/1.4 var(--f-title);margin-bottom:2px}
+.grp h3 small{font:400 10.5px var(--f-body);color:var(--ink-3);margin-left:6px}
+.grp .t{padding:8px 0 9px;border-top:1px solid var(--grid)}
+.grp .t:first-of-type{border-top:1px solid var(--gold-faint)}
+.grp .lbl{font-size:11px;letter-spacing:.5px}
+.grp .v{font:400 24px/1.25 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.grp .v small{font-size:11.5px;color:var(--ink-3);margin-left:3px}
+.grp .s{font-size:11.5px;color:var(--ink-2)}
+.grp .s i{font:normal 10.5px var(--f-mono);color:var(--ink-3);margin-left:4px}
+.comps{margin-top:14px}
+.comps .c{padding:6px 0;border-top:1px solid var(--grid)}
+.comps .h{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:12.5px;color:var(--ink)}
+.comps em{font:600 12px/1 var(--f-mono);font-style:normal;text-align:right}
+.comps .bar{position:relative;height:4px;background:var(--grid);margin:5px 0 4px}
+.comps .bar i{position:absolute;top:0;height:4px}
+.comps .bar::after{content:"";position:absolute;left:50%;top:-2px;width:1px;height:8px;background:var(--ink-3)}
+.comps .p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:11px;color:var(--ink-2);line-height:1.6}
+.comps .p span:last-child{font-family:var(--f-mono);color:var(--ink-3)}
+.row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);padding-bottom:14px}
+.hc{height:200px;position:relative}
+.hc svg{display:block;width:100%;height:100%}
+.lg{font:400 10.5px/1.6 var(--f-mono);color:var(--ink-3);margin-top:4px}.lg b{display:inline-block;width:14px;height:2px;vertical-align:3px;margin:0 5px 0 12px}.lg b:first-child{margin-left:0}
+.turns p{font-size:12.5px;line-height:1.7;margin-top:6px}.turns p b{color:var(--gold);margin-right:6px}
+.sread{font-size:13px;line-height:1.75;color:var(--ink-2);margin-top:8px}
+@media(max-width:1100px){.top{grid-template-columns:1fr 1fr}.top>*:first-child{grid-column:1/-1;padding-right:0;margin-bottom:12px}.top>*:nth-child(2){padding-left:0;border-left:0}.grp{grid-template-columns:1fr 1fr}.grp>section:nth-child(3){padding-left:0;border-left:0}.grp>section:nth-child(n+3){margin-top:12px}.grp>section:nth-child(2){padding-right:0}.row2{grid-template-columns:1fr}.row2>*{padding:0!important;border-left:0!important}.row2>*+*{margin-top:14px;padding-top:12px!important;border-top:1px solid var(--gold-faint)}}
+@media(max-width:680px){.top,.grp{grid-template-columns:1fr}.top>*,.grp>section{padding:0!important;border-left:0!important}.top>*+*,.grp>section+section{margin-top:14px;padding-top:12px!important;border-top:1px solid var(--gold-faint)}.big b{font-size:52px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <a class="logo" href="/"><b>谷哥看美股</b><span>AFQ RESEARCH</span></a>
+  <nav></nav>
+  <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>
+</div></header>
+<main class="wrap">
+  <section class="lead">
+    <p class="kicker">AFQ Research · Inflation Monitor</p>
+    <h1>AFQ <em>通胀观察</em></h1>
+    <p class="thesis" id="headline">—</p>
+    <p class="deck">通胀离 2% 还有多远、接下来往哪走。数据来自 BLS、BEA 和各地联储的公开发布，这是框架信号，不是投资建议。</p>
+    <div class="stamp">数据更新<b id="asof">—</b>各项日期见读数下方</div>
+  </section>
+
+  <div class="khead"><span class="idx">01</span><h2>AFQ 通胀压力指数</h2><small>−100 降温 · 0 平稳 · +100 升温；看的是接下来几个月的方向，不是现在有多高</small></div>
+  <div class="top">
+    <section>
+      <div class="big"><b id="iv">—</b><span id="il">—</span></div>
+      <div class="scale"><span style="left:25%"></span><span style="left:40%"></span><span style="left:60%"></span><span style="left:75%"></span><i id="ipt"></i></div>
+      <div class="sl"><span>−100 降温</span><span>0</span><span>+100 升温</span></div>
+      <p class="bands">≤ −50 降温 · −50 到 −20 偏降温 · −20 到 +20 平稳 · +20 到 +50 偏升温 · ≥ +50 升温</p>
+<!--L1:
+      <p class="what">指数由三类领先信号合成：最近几个月的涨价速度、上游成本、市场和家庭的通胀预期。</p>
+-->
+<!--L2-->
+      <div class="comps" id="comps"></div>
+<!--/L2-->
+    </section>
+    <section class="gapbox">
+      <p class="lbl">核心 PCE 同比 · 美联储盯的那个数</p>
+      <p class="v" id="gv">—</p>
+      <div class="gapbar" id="gapbar"></div>
+      <p class="s" id="gs"></p>
+      <p class="lbl" style="margin-top:16px">接下来的发布</p>
+      <ul class="cal" id="cal"></ul>
+    </section>
+    <section class="nc">
+      <p class="lbl">下一次数据 · 克利夫兰联储实时预测</p>
+      <div id="nc"></div>
+    </section>
+  </div>
+
+  <div class="khead"><span class="idx">02</span><h2>温度读数</h2><small>实际、粘性、预期、成本四个角度；粘性和工资只作读数，不进指数（见方法说明）</small></div>
+  <div class="grp" id="grp"></div>
+<!--L2-->
+  <div class="khead"><span class="idx">03</span><h2>指数走势与转向条件</h2><small>每月读数，2021 年起；月度数据按当月能看到的最新一期计算</small></div>
+  <div class="row2">
+    <section><div class="hc" id="hc"></div><p class="lg"><b style="background:#c9a96a"></b>通胀压力指数（左轴）<b style="background:#d27a5c"></b>核心 PCE 同比（右轴，%）</p><p class="sread" id="read"></p></section>
+    <section class="turns" id="turns"></section>
+  </div>
+<!--/L2-->
+
+  <div class="subs"><div><b>每周六晚（美东），一期周报讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>
+  <details>
+    <summary>METHOD · 方法说明与声明</summary>
+    <p>AFQ 通胀压力指数回答一个问题：接下来几个月，核心通胀更可能往上走还是往下走。它由三个分项合成：动能（权重 40%，核心 PCE 和核心 CPI 的 3 个月年化减去同比）、上游成本（30%，PPI 最终需求 3 个月年化相对核心 PCE 同比的差距，以及 WTI 原油同比）、通胀预期（30%，克利夫兰联储 1 年期通胀预期相对核心 PCE 同比的差距，以及 10 年期盈亏平衡通胀率的 6 个月变化）。每项按锚点线性映射到 −100 到 +100，超出截断，再加权平均。</p>
+    <p>权重来自 2000 年 1 月至 2026 年 6 月的月度回测：看各项能否区分“6 个月后核心 PCE 同比更高”的时期。动能、上游和预期都有区分力；住房、超级核心服务、粘性价格 CPI 和工资增速的水平值没有（高位之后反而更常回落），所以只作温度读数，不计入指数。指数 ≥ +50 的月份里，6 个月后核心 PCE 同比上升的约占八成；≤ −50 的月份约占一成半。2025 年 10 月 CPI 因政府停摆未公布，计算时用前后两个月的几何平均补齐。</p>
+    <p>数据：美国劳工统计局（CPI、PPI）、经济分析局（PCE）、克利夫兰联储（实时预测、1 年期通胀预期）、亚特兰大联储（粘性价格 CPI、工资增长追踪）、纽约联储（消费者预期调查）、美国财政部与美联储（盈亏平衡通胀率、5 年后 5 年通胀预期）、能源信息署（WTI 原油），经圣路易斯联储 FRED 汇总。读数是框架观察，不构成投资建议。</p>
+  </details>
+  <footer><div class="wm"><b>谷哥看美股</b><span>AFQ RESEARCH</span></div><span class="fr">框架观察，不是投资建议 · 数据：BLS、BEA、克利夫兰联储、亚特兰大联储、纽约联储 · afqresearch.com</span></footer>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  const md=d=>d?(d.length===10&&d.slice(8)!=='01'?(+d.slice(5,7))+'/'+(+d.slice(8,10)):(+d.slice(5,7))+' 月'):'';
+  const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
+  const tone=v=>v>=20?'hot':v<=-20?'cool':'mid';
+  const NS='http://www.w3.org/2000/svg';
+  const f2=x=>x==null?'—':(+x).toFixed(2);
+  const render=D=>{
+    $('asof').textContent=D.asof||'—';
+    const I=D.index;$('iv').textContent=sg(I.value);$('iv').className=tone(I.value);$('il').textContent=I.level;$('il').className=tone(I.value);
+    $('ipt').style.left=((I.value+100)/2)+'%';
+    const Hd=$('headline');Hd.replaceChildren();const m=(D.headline||'').match(/^(.*?)(：.*)$/);
+    if(m){Hd.append(h('span',I.value>=20?'r':'a',m[1]),document.createTextNode(m[2]+'。'));}else Hd.textContent=D.headline||'';
+    const C=$('comps');if(C&&D.comps){C.replaceChildren();D.comps.forEach(c=>{const d=h('div','c');const hh=h('div','h');hh.append(h('span','',c.name+'  · 权重 '+Math.round(c.weight*100)+'%'),h('em',c.score==null?'':tone(c.score),c.score==null?'—':sg(c.score)));d.append(hh);
+      const b=h('div','bar');const i=h('i');if(c.score!=null){const w=Math.abs(c.score)/2;i.style.width=w+'%';i.style.left=(c.score<0?50-w:50)+'%';i.style.background=c.score<0?'#7f9cb5':'var(--bear)';}b.append(i);d.append(b);
+      (c.parts||[]).forEach(p=>{const r=h('div','p');r.append(h('span','',p.label),h('span','',(p.value==null?'—':(p.value>0?'+':'')+p.value)+(p.unit==='%'?'%':'')+' · '+md(p.date)));d.append(r);});C.append(d);});}
+    // 离 2% 多远
+    const g=D.groups&&D.groups[0]&&D.groups[0].tiles[0];
+    if(g){$('gv').replaceChildren(document.createTextNode(g.value),h('small','','%'));
+      const B=$('gapbar');B.replaceChildren();const lo=0,hi=6,x=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));B.append(h('span','ax'));
+      const t=h('span','tg');t.style.left=x(2)+'%';B.append(t);const te=h('em','','2% 目标');te.style.left=x(2)+'%';B.append(te);
+      const p=h('span','pt');p.style.left=x(+g.value)+'%';p.style.background=+g.value>2.5?'var(--bear)':+g.value<1.5?'#7f9cb5':'var(--gold)';B.append(p);
+      [0,4,6].forEach(v=>{const e=h('em','',v+'%');e.style.left=x(v)+'%';e.style.top='26px';if(!v)e.style.transform='none';if(v==6)e.style.transform='translateX(-100%)';B.append(e);});
+      $('gs').textContent=(D.gap>=0?'高出目标 ':'低于目标 ')+Math.abs(D.gap).toFixed(2)+' 个百分点 · '+md(g.date)+' 数据。'+g.sub+'。';}
+    // 实时预测
+    const N=$('nc');N.replaceChildren();const nc=D.nowcast;
+    if(nc&&nc.rows){const tb=h('table');const tr=h('tr');['','环比','同比'].forEach(x=>tr.append(h('th','',x)));tb.append(tr);
+      nc.rows.slice().reverse().forEach(r=>{[['核心 PCE','core_pce'],['核心 CPI','core_cpi']].forEach(([n,k])=>{if(r[k]==null&&r[k+'_y']==null)return;const t=h('tr');t.append(h('td','',(+r.month.slice(5))+' 月'+n),h('td','',r[k]==null?'—':f2(r[k])+'%'),h('td','',r[k+'_y']==null?'—':f2(r[k+'_y'])+'%'));tb.append(t);});});
+      N.append(tb);const s=h('span','m',md(nc.updated)+' 更新 · ');const a=h('a','',(nc.src||'克利夫兰联储')+' ↗');a.href=nc.url;a.target='_blank';a.rel='noopener';s.append(a);N.append(s);}
+    const L=$('cal');L.replaceChildren();(D.cal||[]).forEach(c=>{const li=h('li');li.append(h('b','',md(c.date)));const s=h('span','',c.event);s.append(h('i','',c.time+' · '+c.src));li.append(s);L.append(li);});
+    // 温度读数
+    const G=$('grp');G.replaceChildren();(D.groups||[]).forEach(gr=>{const s=h('section');const t=h('h3','',gr.name);t.append(h('small','',gr.note));s.append(t);
+      gr.tiles.forEach(x=>{const d=h('div','t');d.append(h('p','lbl',x.label));const v=h('p','v',x.value==null?'—':x.value);v.append(h('small','',x.unit));d.append(v);const ss=h('p','s',x.sub||'');ss.append(h('i','',md(x.date)));d.append(ss);s.append(d);});G.append(s);});
+    if($('read'))$('read').textContent=D.read||'';
+    const TU=$('turns');if(TU&&D.turns){TU.replaceChildren();TU.append(h('p','lbl','转向条件'));D.turns.forEach(t=>{const p=h('p');p.append(h('b','',t.name),document.createTextNode(t.text));TU.append(p);});}
+    const el=$('hc');if(el&&D.hist&&D.hist.length>1){el.replaceChildren();const W=el.clientWidth||600,H=el.clientHeight||200,ml=30,mr=30,mt=8,mb=18;
+      const sv=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+      const svg=sv('svg',{viewBox:'0 0 '+W+' '+H},el);const n=D.hist.length,x=i=>ml+(W-ml-mr)*i/(n-1),y=v=>mt+(H-mt-mb)*(100-v)/200;
+      const pv=D.hist.map(p=>p[2]).filter(v=>v!=null),pmax=Math.ceil(Math.max(...pv,4)),pmin=Math.floor(Math.min(...pv,2)),y2=v=>mt+(H-mt-mb)*(pmax-v)/(pmax-pmin);
+      [-100,-50,0,50,100].forEach(v=>{sv('line',{x1:ml,x2:W-mr,y1:y(v),y2:y(v),stroke:v?'rgba(236,230,216,.08)':'rgba(236,230,216,.25)'},svg);const t=sv('text',{x:ml-6,y:y(v)+3,'text-anchor':'end','font-size':9,fill:'#6f685b','font-family':'IBM Plex Mono'},svg);t.textContent=v;});
+      for(let v=pmin;v<=pmax;v++){const t=sv('text',{x:W-mr+6,y:y2(v)+3,'font-size':9,fill:'#8a6a5c','font-family':'IBM Plex Mono'},svg);t.textContent=v+'%';}
+      sv('line',{x1:ml,x2:W-mr,y1:y2(2),y2:y2(2),stroke:'rgba(210,122,92,.35)','stroke-dasharray':'3 3'},svg);
+      sv('path',{d:D.hist.map((p,i)=>p[2]==null?'':(i?'L':'M')+x(i).toFixed(1)+','+y2(p[2]).toFixed(1)).join(''),fill:'none',stroke:'#d27a5c','stroke-width':1.2,'stroke-opacity':.85},svg);
+      sv('path',{d:D.hist.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(p[1]).toFixed(1)).join(''),fill:'none',stroke:'#c9a96a','stroke-width':1.6},svg);
+      const ticks=D.hist.map((p,i)=>[p[0],i]).filter(([k])=>k.endsWith('-01'));ticks.forEach(([k,i])=>{const t=sv('text',{x:x(i),y:H-4,'text-anchor':i?'middle':'start','font-size':9,fill:'#6f685b','font-family':'IBM Plex Mono'},svg);t.textContent=k.slice(0,4);});}
+  };
+  if(window.AFQ_DATA)render(window.AFQ_DATA);
+  else fetch('data/latest.json',{cache:'no-cache'}).then(r=>r.json()).then(render).catch(()=>{$('headline').textContent='数据暂时无法读取，请稍后刷新。';});
+})();
+</script>
+</body>
+</html>

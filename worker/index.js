@@ -39,7 +39,7 @@ async function serve(req, url, tier, env, cache) {
   if (proOnly && tier < 2) {
     if (isData) return new Response('{"error":"pro only"}', { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
     const k = (p.replace(/^\/pro/, '').match(/^\/([a-z]+)/) || [])[1] || 'macro';
-    const back = ['macro', 'fed', 'labor', 'stress'].includes(k) ? '/' + k + '/' : '/';
+    const back = ['macro', 'fed', 'labor', 'stress', 'liquidity', 'inflation'].includes(k) ? '/' + k + '/' : '/';
     return new Response(null, { status: 302, headers: { Location: back, 'Cache-Control': 'no-store' } });
   }
   const target = p;
