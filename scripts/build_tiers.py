@@ -426,6 +426,11 @@ def record():
         row['liq'] = dict(v=x['index']['value'], asof=x['asof'])
     except Exception as e:
         print('  (record: no liquidity: %s)' % e)
+    try:  # 通胀方向指数（2026-12-13 上线）
+        x = rd(os.path.join(SITE, 'inflation', 'data', 'latest.json'))
+        row['infl'] = dict(v=x['index']['value'], asof=x['asof'])
+    except Exception as e:
+        print('  (record: no inflation: %s)' % e)
     # 反身性阶段暂不公开（2026-12-09），不进公开记录
     R['rows'].append(row); R['rows'].sort(key=lambda r: r['week'])
     R['built'] = __import__('datetime').datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')

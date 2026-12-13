@@ -271,6 +271,7 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
       <div class="sec"><h2>今日读数<small id="asof">—</small></h2></div>
       <a class="lrow" href="/fed/"><span class="lk">鸽鹰指数</span><span class="lv" id="l-dh">—</span><span class="lgo">美联储 ›</span></a>
       <a class="lrow" href="/liquidity/"><span class="lk">流动性松紧</span><span class="lv" id="l-liq">—</span><span class="lgo">流动性 ›</span></a>
+      <a class="lrow" href="/inflation/"><span class="lk">通胀方向</span><span class="lv" id="l-infl">—</span><span class="lgo">通胀 ›</span></a>
       <a class="lrow" href="/labor/"><span class="lk">劳动力冷热</span><span class="lv" id="l-labor">—</span><span class="lgo">劳动力 ›</span></a>
       <a class="lrow" href="/macro/#panel"><span class="lk">AFQ 跨资产看板</span><span class="lv" id="l-panel">—</span><span class="lgo">跨资产 ›</span></a>
       <a class="lrow" href="/macro/#cycle"><span class="lk">周期钟摆</span><span class="lv" id="l-cycle">—</span><span class="lgo">跨资产 ›</span></a>
@@ -287,16 +288,19 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
       <a class="card bcard" href="/liquidity/"><span class="idx">02</span><div class="sec"><h2>AFQ 流动性观察</h2></div>
         <p class="t">AFQ 流动性松紧指数、准备金与逆回购、回购利率和常备回购用量，以及美联储买债、财政部发债的最新动作。</p>
         <div class="v" id="b-liq">—</div><div class="go"><span class="u">/liquidity/ · 每个工作日</span><b>进入 <i>→</i></b></div></a>
-      <a class="card bcard" href="/labor/"><span class="idx">03</span><div class="sec"><h2>劳动力市场观察</h2></div>
+      <a class="card bcard" href="/inflation/"><span class="idx">03</span><div class="sec"><h2>AFQ 通胀观察</h2></div>
+        <p class="t">下一次 CPI、PCE 大概是多少、有多大把握；通胀离 2% 多远；AFQ 通胀方向指数看未来几个月往哪走。</p>
+        <div class="v" id="b-infl">—</div><div class="go"><span class="u">/inflation/ · 每个工作日</span><b>进入 <i>→</i></b></div></a>
+      <a class="card bcard" href="/labor/"><span class="idx">04</span><div class="sec"><h2>劳动力市场观察</h2></div>
         <p class="t">AFQ 劳动力冷热指数：11 个政府公开指标分四组，附调查数据和换档条件。</p>
         <div class="v" id="b-labor">—</div><div class="go"><span class="u">/labor/ · 有新数据即更新</span><b>进入 <i>→</i></b></div></a>
-      <a class="card bcard" href="/macro/"><span class="idx">04</span><div class="sec"><h2>AFQ 跨资产看板</h2></div>
+      <a class="card bcard" href="/macro/"><span class="idx">05</span><div class="sec"><h2>AFQ 跨资产看板</h2></div>
         <p class="t">四类资产的周度得分、跨资产压力、周期钟摆和宏观象限放在一起看，判断它们是否互相印证。</p>
         <div class="v" id="b-macro">—</div><div class="go"><span class="u">/macro/ · 每周 · 每日</span><b>进入 <i>→</i></b></div></a>
-      <a class="card bcard" href="/week/"><span class="idx">05</span><div class="sec"><h2>本周美股日历</h2></div>
+      <a class="card bcard" href="/week/"><span class="idx">06</span><div class="sec"><h2>本周美股日历</h2></div>
         <p class="t">本周的宏观数据、财报和重大事件，美东时间，可一键存入手机日历。</p>
         <div class="v" id="b-week">—</div><div class="go"><span class="u">/week/ · 每周一</span><b>进入 <i>→</i></b></div></a>
-      <a class="card bcard" href="/record/"><span class="idx">06</span><div class="sec"><h2>读数公开记录</h2></div>
+      <a class="card bcard" href="/record/"><span class="idx">07</span><div class="sec"><h2>读数公开记录</h2></div>
         <p class="t">每周记录一行各框架当时的读数，写入后不再改动，留给读者检验。</p>
         <div class="v" id="b-record">—</div><div class="go"><span class="u">/record/ · 每周五</span><b>进入 <i>→</i></b></div></a>
     </div>
@@ -374,6 +378,8 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
   J('/fed/data/latest.json').then(D=>{const v=D.index.value,c=v>60?'#d27a5c':v<40?'#7f9cb5':'#b8b0a0';
     put('l-dh',[[v.toFixed(1),c],[D.index.stance+'，较 30 天前 '+(D.index.chg30>0?'+':D.index.chg30<0?'−':'')+Math.abs(D.index.chg30||0).toFixed(1)]]);
     put('b-fed',[[v.toFixed(1),c],['鸽鹰指数 · '+D.index.stance]]);}).catch(()=>{});
+  J('/inflation/data/latest.json').then(D=>{const v=D.index.value,c=v>=20?'#d27a5c':v<=-20?'#7f9cb5':'#c9a96a',t=(v>0?'+':v<0?'−':'')+Math.abs(v),n=(D.next||[])[0];
+    put('l-infl',[[t,c],[' '+D.index.level]]);put('b-infl',[[t,c],[' '+D.index.level+(n?' · '+n.name+' 核心预计 '+n.core.toFixed(2)+'%':'')]]);}).catch(()=>{});
   J('/liquidity/data/latest.json').then(D=>{const v=D.index.value,c=v<=-20?'#d27a5c':v>=20?'#7f9cb5':'#c9a96a',t=(v>0?'+':v<0?'−':'')+Math.abs(v);
     put('l-liq',[[t,c],[' '+D.index.level]]);put('b-liq',[[t,c],[' '+D.index.level+' · 准备金+逆回购 '+D.tiles[0].value+' 万亿']]);}).catch(()=>{});
   J('/labor/data/latest.json').then(D=>{const v=D.index.value,c=v>=50?'#d27a5c':v>=20?'#c9a96a':v>-20?'#8a8272':v>-50?'#7f9cb5':'#7f9cb5';
