@@ -99,6 +99,11 @@ def main():
         if v is not None:
             hist.append([L[i]['week'], v])
 
+    # 2026-10 之前的周度读数用回填（pro/liquidity/data/hist_back.json，FRED 重算，2021-09 起）；之后用看板实时读数
+    bp = os.path.join(os.path.dirname(OUT), 'hist_back.json')
+    if os.path.exists(bp) and hist:
+        hist = [r for r in json.load(open(bp))['rows'] if r[0] < hist[0][0]] + hist
+
     w, w4 = L[wi], L[wi - 4] if wi >= 4 else None
     sp_last = [r for r in R if r.get('sofr_iorb_bp') is not None][-1]
     srf_last = [r for r in R if r.get('srf_bn') is not None][-1]
@@ -136,7 +141,7 @@ def main():
     out = dict(
         built=dt.date.today().isoformat(), asof=max(last_day, w['week']), asof_week=w['week'], asof_day=last_day,
         iorb=iorb, index=dict(value=idx, level=level(idx), prev=prev),
-        headline=head, comps=comps, tiles=tiles, hist=hist[-52:], fund=fund, turns=turns, read=text.get('read', ''),
+        headline=head, comps=comps, tiles=tiles, hist=hist, fund=fund, turns=turns, read=text.get('read', ''),
     )
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, indent=1)

@@ -57,7 +57,12 @@
 .steps li:first-child{border-top:0;padding-top:2px}
 .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:8px;font:400 10px/1 var(--f-mono);color:var(--gold)}
 .steps li:first-child::before{top:3px}
-.hc{height:170px;position:relative}
+.hc{height:230px;position:relative}
+.hrow{padding-bottom:14px}
+.rng{display:flex;gap:6px;justify-content:flex-end;margin:-4px 0 6px}
+.rng button{background:none;border:1px solid var(--gold-faint);color:var(--ink-2);font:400 10.5px/1 var(--f-mono);letter-spacing:1px;padding:5px 9px;border-radius:2px;cursor:pointer}
+.rng button.on{border-color:var(--gold);color:var(--gold)}
+.lg{font:400 10.5px/1.6 var(--f-mono);color:var(--ink-3);margin-top:4px}
 .hc svg{display:block;width:100%;height:100%}
 .turns p{font-size:12.5px;line-height:1.7;margin-top:6px}.turns p b{color:var(--gold);margin-right:6px}
 .sread{font-size:13px;line-height:1.75;color:var(--ink-2);margin-top:8px}
@@ -104,13 +109,21 @@
       <ol class="steps" id="steps"></ol>
     </section>
   </div>
+  <div class="khead"><span class="idx">03</span><h2>指数走势</h2><small>每周五的读数；2021 年 9 月起（常备回购工具设立后，三个分项才齐全）</small></div>
 <!--L2-->
-  <div class="khead"><span class="idx">03</span><h2>指数走势与转向条件</h2><small>每周五的指数读数</small></div>
   <div class="row2">
-    <section><div class="hc" id="hc"></div><p class="sread" id="read"></p></section>
+<!--/L2-->
+<!--L1:
+  <div class="hrow">
+-->
+    <section><div class="rng" id="rng"><button data-r="52">近 1 年</button><button data-r="156">近 3 年</button><button data-r="0" class="on">全部</button></div><div class="hc" id="hc"></div><p class="lg">2026 年 10 月以前为按同一方法用美联储、纽约联储公开数据重算的回填值。</p><!--L2--><p class="sread" id="read"></p><!--/L2--></section>
+<!--L2-->
     <section class="turns" id="turns"></section>
   </div>
 <!--/L2-->
+<!--L1:
+  </div>
+-->
 
   <div class="subs"><div><b>每周六晚（美东），一期周报讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>
   <details>
@@ -145,12 +158,20 @@
     const S=$('steps');S.replaceChildren();const dt=(D.fund||[]).find(x=>x.id==='dates');if(dt)dt.reading.split(/\s*→\s*/).forEach(x=>S.append(h('li','',x)));
     if($('read'))$('read').textContent=D.read||'';
     const TU=$('turns');if(TU&&D.turns){TU.replaceChildren();TU.append(h('p','lbl','转向条件'));D.turns.forEach(t=>{const p=h('p');p.append(h('b','',t.name),document.createTextNode(t.text));TU.append(p);});}
-    const el=$('hc');if(el&&D.hist&&D.hist.length>1){el.replaceChildren();const W=el.clientWidth||600,H=el.clientHeight||170,ml=30,mr=10,mt=8,mb=18;
+    const drawH=r=>{const HS=r?D.hist.slice(-r):D.hist;const el=$('hc');if(el&&HS.length>1){el.replaceChildren();const W=el.clientWidth||900,H=el.clientHeight||230,ml=30,mr=44,mt=10,mb=18;
       const sv=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
-      const svg=sv('svg',{viewBox:'0 0 '+W+' '+H},el);const n=D.hist.length,x=i=>ml+(W-ml-mr)*i/(n-1),y=v=>mt+(H-mt-mb)*(100-v)/200;
-      [-100,-50,0,50,100].forEach(v=>{sv('line',{x1:ml,x2:W-mr,y1:y(v),y2:y(v),stroke:v?'rgba(236,230,216,.08)':'rgba(236,230,216,.25)'},svg);const t=sv('text',{x:ml-6,y:y(v)+3,'text-anchor':'end','font-size':9,fill:'#6f685b','font-family':'IBM Plex Mono'},svg);t.textContent=v;});
-      sv('path',{d:D.hist.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(p[1]).toFixed(1)).join(''),fill:'none',stroke:'#c9a96a','stroke-width':1.6},svg);
-      [0,Math.floor((n-1)/2),n-1].forEach(i=>{const t=sv('text',{x:x(i),y:H-4,'text-anchor':i?i==n-1?'end':'middle':'start','font-size':9,fill:'#6f685b','font-family':'IBM Plex Mono'},svg);t.textContent=md(D.hist[i][0]);});}
+      const svg=sv('svg',{viewBox:'0 0 '+W+' '+H},el);const n=HS.length,x=i=>ml+(W-ml-mr)*i/(n-1),y=v=>mt+(H-mt-mb)*(100-v)/200;
+      sv('rect',{x:ml,y:y(100),width:W-ml-mr,height:y(50)-y(100),fill:'rgba(127,156,181,.07)'},svg);sv('rect',{x:ml,y:y(-50),width:W-ml-mr,height:y(-100)-y(-50),fill:'rgba(210,122,92,.08)'},svg);
+      [-100,-50,-20,0,20,50,100].forEach(v=>{sv('line',{x1:ml,x2:W-mr,y1:y(v),y2:y(v),stroke:v?'rgba(236,230,216,.07)':'rgba(236,230,216,.25)','stroke-dasharray':Math.abs(v)==20?'2 3':''},svg);if(Math.abs(v)!=20){const t=sv('text',{x:ml-6,y:y(v)+3,'text-anchor':'end','font-size':9,fill:'#6f685b','font-family':'IBM Plex Mono'},svg);t.textContent=v;}});
+      [['宽松',75],['紧张',-75]].forEach(([s,v])=>{const t=sv('text',{x:W-mr+6,y:y(v)+3,'font-size':9,fill:'#6f685b'},svg);t.textContent=s;});
+      const bi=HS.findIndex(p=>p[0]>='2026-10-01');
+      const path=(a,b)=>HS.slice(a,b).map((p,i)=>(i?'L':'M')+x(a+i).toFixed(1)+','+y(p[1]).toFixed(1)).join('');
+      if(bi>0){sv('path',{d:path(0,bi+1),fill:'none',stroke:'#c9a96a','stroke-width':1.3,'stroke-opacity':.55},svg);sv('path',{d:path(bi,n),fill:'none',stroke:'#c9a96a','stroke-width':1.8},svg);}
+      else sv('path',{d:path(0,n),fill:'none',stroke:'#c9a96a','stroke-width':1.6},svg);
+      const L=HS[n-1];sv('circle',{cx:x(n-1),cy:y(L[1]),r:3,fill:L[1]<=-20?'#d27a5c':L[1]>=20?'#7f9cb5':'#ece6d8'},svg);
+      const lt=sv('text',{x:x(n-1)+6,y:y(L[1])+3,'font-size':10,fill:'#ece6d8','font-family':'IBM Plex Mono'},svg);lt.textContent=sg(L[1]);
+      let py='';const mk=p=>r&&r<=60?p[0].slice(0,7):p[0].slice(0,4);HS.forEach((p,i)=>{const yr=mk(p);if(yr!==py){py=yr;if(i>3&&(!(r&&r<=60)||+yr.slice(5)%3===1)){sv('line',{x1:x(i),x2:x(i),y1:H-mb,y2:H-mb+4,stroke:'#6f685b'},svg);const t=sv('text',{x:x(i)+3,y:H-4,'font-size':9,fill:'#6f685b','font-family':'IBM Plex Mono'},svg);t.textContent=r&&r<=60?(+yr.slice(5))+'月':yr;}}});}};
+    drawH(0);const RG=$('rng');if(RG)RG.querySelectorAll('button').forEach(b=>b.onclick=()=>{RG.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawH(+b.dataset.r);});
   };
   if(window.AFQ_DATA)render(window.AFQ_DATA);
   else fetch('data/latest.json',{cache:'no-cache'}).then(r=>r.json()).then(render).catch(()=>{$('headline').textContent='数据暂时无法读取，请稍后刷新。';});

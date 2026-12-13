@@ -94,7 +94,7 @@ def full_labor(d):
 def lite_liquidity(d):
     # 全景版（2026-12-13）：指数读数与档位、六个关键读数、美联储与财政部的事实和接下来的节点；
     # 分项得分、指数走势、转向条件、解读，以及各条的标签和点评都在专业版。货币基金一条（Crane 数据）不放
-    o = pick(d, ['built', 'asof', 'asof_week', 'asof_day', 'iorb', 'tiles'])
+    o = pick(d, ['built', 'asof', 'asof_week', 'asof_day', 'iorb', 'tiles', 'hist'])  # 指数走势 2026-12-13 起放进全景版
     o['index'] = pick(d['index'], ['value', 'level'])
     o['headline'] = re.sub(r'：.*$', '', d['headline']) + '：' + '，'.join(
         '%s %s %s' % (t['label'], t['value'], t['unit']) for t in d['tiles'] if t['k'] in ('res', 'rrp'))
@@ -127,7 +127,7 @@ PRO_ITEMS = [  # key, 栏目名, 一句话（仓库里已有的才列；新栏�
     ('macro', 'AFQ 跨资产看板', '四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据'),
     ('stress', 'AFQ 跨资产压力热力图', '信用、波动、趋势、周期四组 16 项指标在两年里的分位'),
     ('fed', '美联储观察 · 专业版', '鸽鹰指数一年走势、每次讲话的评分、本轮会议周期统计、期货隐含利率曲线'),
-    ('liquidity', 'AFQ 流动性观察 · 专业版', '五个分项得分、指数走势、转向条件，以及美联储与财政部各条的点评'),
+    ('liquidity', 'AFQ 流动性观察 · 专业版', '三个分项得分、转向条件，以及美联储与财政部各条的点评'),
     ('inflation', 'AFQ 通胀观察 · 专业版', '方向指数的三个分项与子项、月度走势、转向条件'),
     ('labor', '劳动力市场观察 · 专业版', '全景版全部内容，加上四个分项的换档条件'),
 ]
