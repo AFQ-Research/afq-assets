@@ -413,6 +413,11 @@ def record():
             v, a = get(rd(os.path.join(SITE, *path, 'data', 'latest.json'))); row[key] = dict(v=v, asof=a)
         except Exception as e:
             print('  (record: no %s: %s)' % (key, e))
+    try:
+        x = rd(os.path.join(SITE, 'liquidity', 'data', 'latest.json'))
+        row['liq'] = dict(v=x['index']['value'], asof=x['asof'])
+    except Exception as e:
+        print('  (record: no liquidity: %s)' % e)
     # 反身性阶段暂不公开（2026-12-09），不进公开记录
     R['rows'].append(row); R['rows'].sort(key=lambda r: r['week'])
     R['built'] = __import__('datetime').datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')
