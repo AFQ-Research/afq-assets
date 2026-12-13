@@ -13,7 +13,7 @@ Usage: python3 scripts/build_inflation.py <in_dir> [--no-tiers]
   text.json       {"read":"…"}：解读（只在专业版显示）
 所有数据来自政府和联储的公开发布（BLS、BEA、克利夫兰联储、亚特兰大联储、纽约联储、美国财政部 / 美联储、能源信息署经 FRED）。
 
-AFQ 通胀压力指数（2026-12-13 样稿）：回答“未来几个月核心通胀更可能往上走还是往下走”，−100 降温 … +100 升温。
+AFQ 通胀方向指数（2026-12-13 样稿；原名“通胀压力指数”）：回答“未来几个月核心通胀更可能往上走还是往下走”，−100 降温 … +100 升温。
 三个分项，各子项按锚点线性映射（0 = 中性，超出截断）：
   动能 40%：核心 PCE、核心 CPI 的 3 个月年化减同比（±0.8 个百分点 = ±100），两项平均
   上游 30%：PPI 最终需求 3 个月年化减核心 PCE 同比（±4 个百分点）权重 2/3；WTI 原油同比（−40% / +50%）权重 1/3
@@ -31,9 +31,17 @@ DIR = os.path.join(ROOT, 'pro', 'inflation', 'data')
 SER = os.path.join(DIR, 'series.json')
 OUT = os.path.join(DIR, 'latest.json')
 MONTHLY = ['PCEPILFE', 'CPILFESL', 'CPIAUCSL', 'PCEPI', 'CUSR0000SAH1', 'CUSR0000SASL2RS', 'CORESTICKM159SFRBATL',
-           'EXPINF1YR', 'FRBATLWGT3MMAUMHWGO', 'PPIFIS']
+           'EXPINF1YR', 'FRBATLWGT3MMAUMHWGO', 'PPIFIS',
+           'TSSOSSELLSAMFRBDAL', 'PFGSAMFRBDAL', 'PPCDISA066MSFRBNY']  # 后三个：地区联储调查价格分项（预警用）
 DAILY = ['T10YIE', 'T5YIFR', 'DCOILWTICO']
 W = {'mom': .4, 'up': .3, 'exp': .3}
+# 克利夫兰联储实时预测的历史误差（2013-08 至 2026-11，公布前最后一版对公布值，环比 RMSE 与误差 ≤ 0.1 的占比；见项目文档《通胀实时预测-误差回测》）
+ERR = {'cpi': (0.15, 66), 'core_cpi': (0.16, 68), 'pce_pre': (0.12, 68), 'core_pce_pre': (0.12, 68), 'pce_post': (0.07, 85), 'core_pce_post': (0.08, 82)}
+# 调查预警：本月读数减前 3 个月均值，按 2010–2015 的均值和标准差标准化；组合 = (2×达拉斯服务业销售价格 + 达拉斯制造业成品价格 + 纽约联储支付价格) / 4
+SURV = [('TSSOSSELLSAMFRBDAL', '达拉斯联储服务业：销售价格', 5.9819, 3.6183, 2),
+        ('PFGSAMFRBDAL', '达拉斯联储制造业：成品价格', 2.0667, 8.0767, 1),
+        ('PPCDISA066MSFRBNY', '纽约联储制造业：支付价格', 24.4389, 12.4169, 1)]
+SURV_B, SURV_TH = 0.09, 0.6  # 组合每 1 个单位对应核心 CPI 环比偏离实时预测约 0.09 个百分点；|组合| ≥ 0.6 亮灯
 
 
 def mshift(m, k):
@@ -55,6 +63,55 @@ def avg(xs, ws=None):
 
 def level(v):
     return '升温' if v >= 50 else '偏升温' if v >= 20 else '平稳' if v > -20 else '偏降温' if v > -50 else '降温'
+
+
+MNAME = lambda k: '%d 月' % int(k[5:7])
+
+
+def next_prints(now_c, cal, S):
+    """下一次数据：每个还没公布的月份、每个指标一行，附实时预测与历史误差。"""
+    out = []
+    if not now_c:
+        return out
+    cpi_known = set(S['m'].get('CPILFESL', {}))
+    pce_known = set(S['m'].get('PCEPILFE', {}))
+    for r in sorted(now_c['rows'], key=lambda x: x['month']):
+        mo = r['month']
+        if mo not in cpi_known and r.get('core_cpi') is not None:
+            ev = next((c for c in cal if c['event'].startswith(MNAME(mo)) and 'CPI' in c['event']), None)
+            out.append(dict(key='cpi', month=mo, name='%s CPI' % MNAME(mo), date=ev and ev['date'], time=ev and ev['time'], src='BLS',
+                            core=r['core_cpi'], core_y=r.get('core_cpi_y'), head=r.get('cpi'), head_y=r.get('cpi_y'),
+                            err_core=ERR['core_cpi'], err_head=ERR['cpi'], state='预测'))
+        if mo not in pce_known and r.get('core_pce') is not None:
+            post = mo in cpi_known
+            ev = next((c for c in cal if c['event'].startswith(MNAME(mo)) and 'PCE' in c['event']), None)
+            out.append(dict(key='pce', month=mo, name='%s PCE' % MNAME(mo), date=ev and ev['date'], time=ev and ev['time'], src='BEA',
+                            core=r['core_pce'], core_y=r.get('core_pce_y'), head=r.get('pce'), head_y=r.get('pce_y'),
+                            err_core=ERR['core_pce_post' if post else 'core_pce_pre'], err_head=ERR['pce_post' if post else 'pce_pre'],
+                            state='基本确定' if post else '预测'))
+    out.sort(key=lambda x: x['date'] or '9999')
+    return out
+
+
+def survey(S):
+    rows, zs, ws = [], [], []
+    for sid, name, mu, sd, w in SURV:
+        m = S['m'].get(sid, {})
+        if not m:
+            continue
+        k = max(m)
+        prev = [m.get(mshift(k, -i)) for i in (1, 2, 3)]
+        dz = None if None in prev else ((m[k] - sum(prev) / 3) / sd)
+        rows.append(dict(name=name, month=k, value=m[k], prev=prev[0], dz=None if dz is None else round(dz, 2)))
+        if dz is not None:
+            zs.append(dz); ws.append(w)
+    if len(zs) < len(SURV):
+        return dict(rows=rows, mix=None, signal='数据不全')
+    mix = sum(z * w for z, w in zip(zs, ws)) / sum(ws)
+    sig = '偏热预警' if mix >= SURV_TH else '偏冷预警' if mix <= -SURV_TH else '未触发'
+    k = max(r['month'] for r in rows)
+    return dict(rows=rows, mix=round(mix, 2), signal=sig, implied=round(SURV_B * mix, 2), month=k, th=SURV_TH,
+                used=k in S['m'].get('CPILFESL', {}))  # True：这期调查对应的 CPI 已经公布，下一期调查出来前只作参考
 
 
 # ---------------- 序列 ----------------
@@ -283,8 +340,15 @@ def build(in_dir):
     ]
 
     pce_y = cur['pce_y']
-    headline = 'AFQ 通胀压力指数 %s %s：核心 PCE 同比 %.2f%%，高出 2%% 目标 %.2f 个百分点' % (
-        ('+' if v > 0 else '−' if v < 0 else '') + str(abs(v)), level(v), pce_y, pce_y - 2)
+    nxt = next_prints(now_c, cal, S)
+    sv = survey(S)
+    n0 = nxt[0] if nxt else None
+    if n0:
+        headline = '下一次数据：%s 公布 %s，核心环比预计 %.2f%%%s；通胀方向指数 %s %s' % (
+            '%d/%d' % (int(n0['date'][5:7]), int(n0['date'][8:10])) if n0['date'] else '', n0['name'], n0['core'],
+            '（基本确定）' if n0['state'] == '基本确定' else '', ('+' if v > 0 else '−' if v < 0 else '') + str(abs(v)), level(v))
+    else:
+        headline = '通胀方向指数 %s %s：核心 PCE 同比 %.2f%%' % (('+' if v > 0 else '−' if v < 0 else '') + str(abs(v)), level(v), pce_y)
 
     # 转向条件（专业版）
     turns = []
@@ -324,11 +388,11 @@ def build(in_dir):
         built=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), asof=asof, asof_m=max(pk, ck),
         index=dict(value=v, level=level(v), prev=None if prev is None else round(prev), month=mo),
         headline=headline, target=2.0, gap=round(pce_y - 2, 2),
-        comps=comps, groups=groups, nowcast=now_c, sce=sce, cal=[c for c in cal if c['date'] >= asof][:5],
+        comps=comps, groups=groups, next=nxt, survey=sv, nowcast=now_c, sce=sce, cal=[c for c in cal if c['date'] >= asof][:5],
         hist=hist, turns=turns, read=text.get('read', ''),
     )
     json.dump(D, open(OUT, 'w'), ensure_ascii=False, indent=1)
-    print('inflation %s: 指数 %s %s（上月 %s）| 动能 %s 上游 %s 预期 %s | 核心PCE %s %.2f%% 核心CPI %s %.2f%% | 新序列 %d' % (
+    print('inflation %s: 方向指数 %s %s（上月 %s）| 动能 %s 上游 %s 预期 %s | 核心PCE %s %.2f%% 核心CPI %s %.2f%% | 新序列 %d' % (
         asof, v, level(v), D['index']['prev'], comps[0]['score'], comps[1]['score'], comps[2]['score'], pk, pce_y, ck, cur['cpi_y'], len(got)))
     return D
 

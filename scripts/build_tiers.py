@@ -102,9 +102,9 @@ def lite_liquidity(d):
     return o
 
 def lite_inflation(d):
-    # 全景版（2026-12-13 样稿）：指数读数与档位、离 2% 目标多远、十五个温度读数、实时预测和接下来的发布日；
-    # 分项得分与子项、指数走势、转向条件和解读在专业版。series.json（原始序列）不复制到线上
-    o = pick(d, ['built', 'asof', 'asof_m', 'headline', 'target', 'gap', 'groups', 'nowcast', 'sce', 'cal'])
+    # 全景版（2026-12-13 样稿）：下一次数据（实时预测与历史误差、调查预警）、离 2% 目标多远、温度读数、方向指数读数与档位；
+    # 方向指数的分项得分与子项、走势、转向条件和解读在专业版。series.json（原始序列）不复制到线上
+    o = pick(d, ['built', 'asof', 'asof_m', 'headline', 'target', 'gap', 'groups', 'next', 'survey'])
     o['index'] = pick(d['index'], ['value', 'level'])
     return o
 
@@ -128,7 +128,7 @@ PRO_ITEMS = [  # key, 栏目名, 一句话（仓库里已有的才列；新栏�
     ('stress', 'AFQ 跨资产压力热力图', '信用、波动、趋势、周期四组 16 项指标在两年里的分位'),
     ('fed', '美联储观察 · 专业版', '鸽鹰指数一年走势、每次讲话的评分、本轮会议周期统计、期货隐含利率曲线'),
     ('liquidity', 'AFQ 流动性观察 · 专业版', '五个分项得分、指数走势、转向条件，以及美联储与财政部各条的点评'),
-    ('inflation', 'AFQ 通胀观察 · 专业版', '三个分项得分与子项、指数月度走势、转向条件'),
+    ('inflation', 'AFQ 通胀观察 · 专业版', '方向指数的三个分项与子项、月度走势、转向条件'),
     ('labor', '劳动力市场观察 · 专业版', '全景版全部内容，加上四个分项的换档条件'),
 ]
 TITLE = {'macro': 'AFQ 跨资产看板', 'fed': '美联储观察', 'labor': '劳动力市场观察', 'stress': 'AFQ 跨资产压力热力图', 'week': '本周美股日历', 'liquidity': 'AFQ 流动性观察', 'inflation': 'AFQ 通胀观察'}
