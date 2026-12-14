@@ -1,0 +1,45 @@
+用大师的眼光看宏观 · AFQ Research · 谷哥看美股	AFQ Cross-Asset Monitor · AFQ Research
+AFQ Research「用大师的眼光看宏观」：跨资产信号、周期钟摆、美联储利率路径，每周更新。	AFQ Research: cross-asset signals, cycle pendulum and macro quadrant, updated weekly.
+用大师的眼光看宏观 · 谷哥看美股	AFQ Cross-Asset Monitor · AFQ Research
+跨资产信号、周期钟摆、美联储利率路径，每周更新。	Cross-asset signals, cycle pendulum and macro quadrant, updated weekly.
+<h1>AFQ <em>跨资产看板</em></h1>	<h1>AFQ <em>Cross-Asset Monitor</em></h1>
+四类资产信号、跨资产压力、周期钟摆和宏观象限放在一起看，判断它们是否互相印证。每周更新，不是实时行情；这是框架信号，不是投资建议。	Four asset-class signals, cross-asset stress, the cycle pendulum and the macro quadrant side by side, to see whether they confirm each other. Updated weekly, not real-time; framework signals, not investment advice.
+<h2>四类资产信号</h2>	<h2>Four asset classes</h2>
+得分 −100 到 +100，≥ +30 偏多，≤ −30 偏空；股票一类衡量风险水平，债券方向针对美债价格	Scores −100 to +100; ≥ +30 bullish, ≤ −30 bearish. Equities measure risk level; bonds refer to Treasury prices
+aria-label="四类资产得分"	aria-label="Asset-class scores"
+<h2>跨资产压力</h2>	<h2>Cross-asset stress</h2>
+16 个指标分四组，各自和过去两年比；1 分最平静，10 分压力最大，7 分以上为高压力	16 indicators in four groups, each ranked against its own past two years; 1 = calmest, 10 = most stressed, 7+ = high stress
+aria-label="跨资产压力"	aria-label="Cross-asset stress"
+<h2>AFQ 周期钟摆<small id="cy-sub">贪婪与恐惧之间</small></h2>	<h2>AFQ Cycle Pendulum<small id="cy-sub">Between greed and fear</small></h2>
+<span>1 恐惧 · 进攻</span><span>10 贪婪 · 防守</span>	<span>1 Fear · Offense</span><span>10 Greed · Defense</span>
+<h2>AFQ 宏观象限<small id="qsig">增长与通胀的方向</small></h2>	<h2>AFQ Macro Quadrant<small id="qsig">Direction of growth and inflation</small></h2>
+<h2>其他读数<small>各看板的当前读数</small></h2>	<h2>Other readings<small>Current readings from other monitors</small></h2>
+AFQ 跨资产看板：框架借鉴了 Stanley Druckenmiller 在多次公开访谈中强调的原则：流动性和央行优先，跨资产相互印证，不用估值择时。综合得分 = 该类全部指标信号（利多 +1、中性 0、利空 −1）的平均值 ×100。	AFQ Cross-Asset Monitor: the framework draws on principles Stanley Druckenmiller has stressed in public interviews: liquidity and central banks first, cross-asset confirmation, no valuation timing. Composite score = average of all indicator signals in the class (bullish +1, neutral 0, bearish −1) × 100.
+AFQ 周期钟摆：框架借鉴了 Howard Marks 在备忘录和《Mastering the Market Cycle》中提出的周期钟摆思想：判断市场此刻在贪婪与恐惧之间的位置，而不是预测下一步。读数是按清单打分后的判断，周期样本太少，没有统计检验。	AFQ Cycle Pendulum: draws on the pendulum idea Howard Marks set out in his memos and Mastering the Market Cycle: judging where the market sits between greed and fear now, not predicting the next move. The reading is a checklist-based judgment; there are too few cycles for statistical testing.
+AFQ 宏观象限：框架借鉴了 Ray Dalio 以经济增长和通胀两个维度划分宏观环境的思路。用最近 3 个月均值对比 12 个月均值近似方向，月度数据，比行情滞后一到两个月；是环境分类，不是收益预测。	AFQ Macro Quadrant: draws on Ray Dalio's split of the macro environment by growth and inflation. Direction is approximated by the 3-month average versus the 12-month average of monthly data, lagging markets by one to two months; it classifies the environment and does not forecast returns.
+跨资产压力：信用、波动与相关性、趋势与广度、周期与宏观四组共 16 个指标，每个指标按自己过去两年的分位换算成 1–10 分，组内取平均，总分为 16 个指标的平均。只用公开市场数据计算，页面只发布分数。	Cross-asset stress: 16 indicators in four groups (credit, volatility & correlation, trend & breadth, cycle & macro). Each is converted to a 1–10 score from its percentile over its own past two years; groups take the average, and the total is the average of all 16. Computed from public market data; only scores are published.
+具体指标、阈值和回测由 AFQ Research 独立完成，与上述人士及其机构无关。股票一类的回测显示，得分对之后的波动和回撤有区分度、对涨跌方向没有。本页内容是框架信号与观察，不构成投资建议。	Indicators, thresholds and backtests are AFQ Research's own work and are not affiliated with the people or firms named above. Backtests for equities show the score separates later volatility and drawdowns but not direction. This page offers framework signals and observations, not investment advice.
+'得分 '	'Score '
+'，范围 −100 到 +100'	', range −100 to +100'
+'四类资产 '	'Asset classes: '
+' 类偏空或风险偏高'	' bearish or risk elevated'
+'、'+neu+' 类中性'	', '+neu+' neutral'
+'、'+pos+' 类偏多'	', '+pos+' bullish'
+'，周期钟摆 '	'; pendulum '
+'，宏观象限 '	'; quadrant '
+'，跨资产压力 '	'; stress '
+'US close · 各栏日期见标题'	'US close · dates in each heading'
+'周度得分，截至 '+md2(D.wasof)+' 当周；'	'Weekly scores, week ending '+md2(D.wasof)+'. '
+'贪婪与恐惧之间 · '	'Between greed and fear · '
+p.name+'最近 6 个交易日得分'	p.name+' score, last 6 trading days'
+e.title=c[1]+'，顺风：'+c[2]	e.title=c[1]+'; tailwind: '+c[2]
+document.createTextNode('顺风：'+c[2])	document.createTextNode('Tailwind: '+c[2])
+' · 增长 '+Q.g_up+'/3 上行，通胀 '+Q.i_up+'/3 上行'	' · growth '+Q.g_up+'/3 up, inflation '+Q.i_up+'/3 up'
+'各次议息会加息 25bp 的隐含概率'	'Implied probability of a 25bp hike by meeting'
+'：加息概率 '+r[1]+'%，较现在累计 +'	': hike probability '+r[1]+'%, cumulative +'
+'STRESS · 平均分',S.avg,S.level+'压力'	'STRESS · Average',S.avg,S.level+' stress'
+g.name+'（'+g.n+' 项）'	g.name+' ('+g.n+')'
+'截至 '+(+S.asof.slice(5,7))+'/'+(+S.asof.slice(8,10))+' 收盘；'	'As of '+(+S.asof.slice(5,7))+'/'+(+S.asof.slice(8,10))+' close. '
+'查看 ›'	'View ›'
+'接下来的看点'	'What to watch'
+h('span','lbl',(EN[p.key]||p.key)+' · '+p.name)	h('span','lbl',(EN[p.key]||p.key))

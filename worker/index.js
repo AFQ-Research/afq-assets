@@ -101,6 +101,35 @@ small{display:block;margin-top:26px;padding-top:14px;border-top:1px solid var(--
 <small>换了手机或浏览器、清过 cookie，都需要再从周报链接进入一次。<span class="wm">谷哥看美股<span>AFQ RESEARCH</span></span></small>
 </div></body></html>`;
 
+const GATE_EN = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Subscribers only · AFQ Research</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100f0d;--ink:#ece6d8;--ink-2:#9a9282;--ink-3:#6f685b;--gold:#c9a96a;--gold-line:rgba(201,169,106,.45);--gold-faint:rgba(201,169,106,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 0%,#1d1a15 0%,var(--bg) 50%) fixed;color:var(--ink-2);font:14px/1.8 "Noto Sans SC",sans-serif;padding:24px}
+body::before,body::after{content:"";position:fixed;pointer-events:none}
+body::before{inset:12px;border:1px solid var(--gold-line)}body::after{inset:17px;border:1px solid var(--gold-faint)}
+.box{max-width:520px;width:100%;text-align:center}
+.tag{display:block;font:400 11px/1.6 "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--gold);margin-bottom:18px}
+h1{font:900 30px/1.35 "Noto Serif SC",serif;color:var(--ink);margin-bottom:6px}
+h1+.rule{width:56px;height:1px;background:var(--gold);margin:16px auto 20px}
+p{margin-bottom:10px;text-align:left}
+p b{color:var(--ink);font-weight:500}
+small{display:block;margin-top:26px;padding-top:14px;border-top:1px solid var(--gold-faint);color:var(--ink-3);font-size:11px}
+.wm{display:block;margin-top:10px;font:900 14px/1 "Noto Serif SC",serif;letter-spacing:2px;color:var(--ink)}.wm span{font:400 10px/1 "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--gold);margin-left:10px}
+@media(max-width:480px){body::before{inset:0 0 auto 0;height:0;border:0;border-top:2px solid var(--gold)}body::after{display:none}h1{font-size:24px}}
+</style></head><body>
+<div class="box">
+<span class="tag">AFQ RESEARCH · SUBSCRIBERS ONLY</span>
+<h1>Subscribers only</h1><div class="rule"></div>
+<p>The AFQ Dashboard (cross-asset, liquidity, inflation and the public record) is available to subscribers.</p>
+<p>Already have access? Open the dashboard from the <b>link you were given</b>. After that it opens directly on this device for 30 days.</p>
+<small>A new phone or browser, or cleared cookies, needs the link once more.<span class="wm">AFQ Research<span>DASHBOARD</span></span></small>
+</div></body></html>`;
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -159,7 +188,7 @@ export default {
     // 3) 其余：说明页
     const isData = url.pathname.endsWith('.json');
     if (isData) return new Response('{"error":"subscribers only"}', { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
-    return new Response(GATE, {
+    return new Response(url.pathname.startsWith('/en/') || url.pathname === '/en' ? GATE_EN : GATE, {
       status: 403,
       headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
     });

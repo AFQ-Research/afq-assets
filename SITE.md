@@ -75,6 +75,12 @@
 - 生成：build_latest / build_fed / build_labor / build_stress 结束时自动调用 build_tiers；build_week 只生成到输出目录，本周日历任务把页面复制进 site/week/ 后要再跑 python3 scripts/build_tiers.py。
 - 专业版口令：wrangler.jsonc 的 PREMIUM_KEY_HASHES（目前一个，Grant 自用，周报初稿任务读压力数据也用它）。收费方式定下来后把说明窗按钮接上付费入口。
 
+## 英文版 /en/（2026-12-13）
+- 由全景版生成：scripts/build_en.py（build_tiers.main() 末尾自动调用）。页面 = 全景版 HTML 按 scripts/en/<看板>.tsv、common.tsv 整句替换（左中文、右英文），数据 = build_en.py 里的 en_<看板>() 用数字重新组句。首页是手写的 scripts/en/hub.html。
+- 第一批：/en/（首页）、/en/macro/、/en/liquidity/（不含美联储与财政部条目，那部分由定时任务用中文写）、/en/inflation/、/en/record/。不放周报按钮。
+- 检查：输出里只要有一个中文字或全角标点，这一页不覆盖、保留上一版，并打印 WARN(en)。改了中文页面文字后，在对应 tsv 里补一行。
+- 门禁同中文版（订阅者口令通用）；/en/ 下的说明页是英文（worker 的 GATE_EN）。英文用户的入口：dashboard.afqresearch.com/en/?k=<订阅者口令>。
+
 ## 墨金 G1 设计（2026-12-09 全站上线）
 - 规范见项目文档《看板设计指引-墨金G1》。宏观页（pro/macro/index.html）是完整按 G1 重写的页面，<html class="g1">。
 - 其余页面（美联储、劳动力、压力、本周日历、看板首页、afqresearch.com 订阅页）由 scripts/build_tiers.py 统一套 G1：G1_MAP 把旧配色逐个换成 G1 配色（只换颜色和图表字体），G1_SKIN 是外观层，G1_MENU 是专业版菜单与说明窗，HOME_SKIN 给订阅页。源文件仍是旧配色，生成时换掉；各定时任务不用改。

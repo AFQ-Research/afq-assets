@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" class="g1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AFQ Dashboard · AFQ Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500&family=Bodoni+Moda:ital,wght@1,900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/g1.css">
+<style>
+.mast nav a.lang{margin-left:8px;padding-left:14px;border-left:1px solid var(--gold-faint);color:var(--ink-3)}
+.hero{padding:26px 0 18px;border-bottom:1px solid var(--gold-line)}
+.hero h1{font:900 34px/1.3 var(--f-title);letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{max-width:760px;color:var(--ink-2);font-size:14px;line-height:1.75;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:6px 0 18px}
+.grid a{display:flex;flex-direction:column;gap:8px;padding:16px 22px 18px;border-left:1px solid var(--gold-faint);text-decoration:none;color:inherit}
+.grid a:first-child{border-left:0;padding-left:0}.grid a:last-child{padding-right:0}
+.grid a:hover h2{color:var(--gold)}
+.grid .idx{font:400 11px/1 var(--f-mono);letter-spacing:2px;color:var(--gold)}
+.grid h2{font:700 17px/1.4 var(--f-title);color:var(--ink)}
+.grid p{font-size:12.5px;line-height:1.7;color:var(--ink-2);flex:1}
+.grid .v{font:900 italic 34px/1 var(--f-hero);font-variant-numeric:tabular-nums;color:var(--ink)}
+.grid .v small{font:700 14px var(--f-title);font-style:normal;margin-left:8px;color:var(--ink-2)}
+.grid .u{font:400 10.5px/1.6 var(--f-mono);color:var(--ink-3);letter-spacing:1px;border-top:1px dashed var(--gold-faint);padding-top:8px}
+.hot,.tight{color:var(--bear)!important}.cool,.loose{color:#7f9cb5!important}
+.note{font-size:11.5px;color:var(--ink-3);line-height:1.7;padding:12px 0 4px;border-top:1px solid var(--gold-faint)}
+@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}.grid a:nth-child(3){padding-left:0;border-left:0}.grid a:nth-child(2){padding-right:0}.grid a:nth-child(n+3){border-top:1px solid var(--gold-faint)}}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.grid a{padding:14px 0!important;border-left:0!important;border-top:1px solid var(--gold-faint)}.grid a:first-child{border-top:0}.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <a class="logo" href="/en/"><b>AFQ Research</b><span>DASHBOARD</span></a>
+  <nav><a href="/en/macro/">Cross-Asset</a><a href="/en/liquidity/">Liquidity</a><a href="/en/inflation/">Inflation</a><a href="/en/record/">Record</a><a class="lang" href="/">&#20013;&#25991;</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">AFQ Research · Dashboard</p>
+    <h1>Macro through <em>tested frameworks</em>.</h1>
+    <p>Public data, organized by frameworks we backtest: cross-asset signals, liquidity, inflation and a public record of every weekly reading. Updated automatically on market days. Framework signals, not investment advice.</p>
+  </section>
+  <div class="grid">
+    <a href="/en/macro/"><span class="idx">01</span><h2>AFQ Cross-Asset Monitor</h2><p>Weekly scores for equities, bonds, commodities and the dollar, plus cross-asset stress, the cycle pendulum and the macro quadrant.</p><div class="v" id="v-macro">—</div><span class="u">/en/macro/ · weekly · daily</span></a>
+    <a href="/en/liquidity/"><span class="idx">02</span><h2>AFQ Liquidity Monitor</h2><p>The AFQ Liquidity Index from reserves, repo rates and standing repo usage, with key readings and its history since 2021.</p><div class="v" id="v-liq">—</div><span class="u">/en/liquidity/ · every market day</span></a>
+    <a href="/en/inflation/"><span class="idx">03</span><h2>AFQ Inflation Monitor</h2><p>How far core inflation is from 2%, sticky components and expectations, and the AFQ Inflation Direction Index for the next 3–6 months.</p><div class="v" id="v-infl">—</div><span class="u">/en/inflation/ · every market day</span></a>
+    <a href="/en/record/"><span class="idx">04</span><h2>AFQ Public Record</h2><p>One row a week with every framework's reading at the time, never edited afterwards, so readers can check the calls.</p><div class="v" id="v-rec">—</div><span class="u">/en/record/ · every Friday</span></a>
+  </div>
+  <p class="note">Indicators, thresholds and backtests are AFQ Research's own work. Data come from public market data and official statistics (Federal Reserve, BLS, BEA, US Treasury). Nothing here is investment advice.</p>
+  <footer class="g1f"><div class="wm"><b>AFQ Research</b><span>DASHBOARD</span></div><span class="fr">Framework observations, not investment advice · afqresearch.com</span></footer>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
+  const J=u=>fetch(u,{cache:'no-cache'}).then(r=>r.json());
+  const put=(id,big,small,cls)=>{const e=$(id);if(!e)return;e.textContent=big;if(cls)e.className='v '+cls;const s=document.createElement('small');s.textContent=small;e.append(s);};
+  J('/en/macro/data/latest.json').then(D=>{const n=(D.panel||[]).filter(p=>p.score<=-30).length;put('v-macro',n+' of 4','bearish or risk elevated',n>=2?'hot':'');}).catch(()=>{});
+  J('/en/liquidity/data/latest.json').then(D=>{const v=D.index.value;put('v-liq',sg(v),D.index.level,v<=-20?'tight':v>=20?'loose':'');}).catch(()=>{});
+  J('/en/inflation/data/latest.json').then(D=>{const v=D.index.value;put('v-infl',sg(v),D.index.level,v>=20?'hot':v<=-20?'cool':'');}).catch(()=>{});
+  J('/en/record/data/latest.json').then(D=>{const r=D.rows||[];put('v-rec',r.length+' wks','latest '+(r.length?r[r.length-1].week:''),'');}).catch(()=>{});
+})();
+</script>
+</body>
+</html>

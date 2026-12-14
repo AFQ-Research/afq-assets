@@ -1,0 +1,23 @@
+AFQ 流动性观察 · 谷哥看美股	AFQ Liquidity Monitor · AFQ Research
+<h1>AFQ <em>流动性观察</em></h1>	<h1>AFQ <em>Liquidity Monitor</em></h1>
+美联储给了多少准备金，财政部抽走多少，回购市场紧不紧：钱到底松不松，看这几个读数。数据来自美联储和财政部公开发布，这是框架信号，不是投资建议。	How much reserve the Fed supplies, how much the Treasury drains, and how tight the repo market is: these readings tell whether money is loose or tight. Data from Federal Reserve and Treasury releases; framework signals, not investment advice.
+<h2>AFQ 流动性松紧指数</h2>	<h2>AFQ Liquidity Index</h2>
+−100 紧张 · 0 中性 · +100 宽松；三个分项各按锚点打分后加权平均	−100 stressed · 0 neutral · +100 loose; three components scored against anchors and weighted
+<span>−100 紧张</span>	<span>−100 stressed</span>
+<span>+100 宽松</span>	<span>+100 loose</span>
+≤ −50 紧张 · −50 到 −20 偏紧 · −20 到 +20 中性 · +20 到 +50 偏松 · ≥ +50 宽松	≤ −50 stressed · −50 to −20 tight · −20 to +20 neutral · +20 to +50 easy · ≥ +50 loose
+<h2>指数走势</h2>	<h2>Index history</h2>
+每周五的读数；2021 年 9 月起（常备回购工具设立后，三个分项才齐全）	Friday readings since Sep 2021 (all three components exist only after the Standing Repo Facility launched)
+>近 1 年<	>1Y<
+>近 3 年<	>3Y<
+>全部<	>All<
+2026 年 10 月以前为按同一方法用美联储、纽约联储公开数据重算的回填值。	Readings before Oct 2026 are backfilled with the same method from Federal Reserve and New York Fed public data.
+AFQ 流动性松紧指数由三个分项合成：准备金加隔夜逆回购余额（权重 40%）、SOFR 相对超额准备金利率（IORB）的 5 日均利差（40%）、常备回购工具近 20 个交易日的平均用量（20%）。每项按三个锚点线性映射到 −100（紧）、0、+100（松），超出截断，再加权平均。	The AFQ Liquidity Index combines three components: reserves plus overnight reverse repo balances (40%), the 5-day average spread of SOFR over interest on reserve balances (IORB) (40%), and average Standing Repo Facility usage over 20 trading days (20%). Each maps linearly through three anchors to −100 (tight), 0 and +100 (loose), capped, then weighted.
+权重来自 2018 年 5 月至 2026 年 11 月的周度回测：看各分项能否提前区分“未来 20 个交易日 SOFR 触及联邦基金目标区间上限”的时期。准备金加逆回购、SOFR−IORB 的区分能力最强；常备回购 2021 年设立后才有意义；财政部账户的周度变化区分能力弱，只作读数，不计入指数。锚点参考 2019 年 9 月回购风波和 2025 年秋季的月末紧张设定，是框架判断。	Weights come from a weekly backtest (May 2018 to Nov 2026) of how well each component flags periods when SOFR reaches the top of the fed funds target range within 20 trading days. Reserves plus RRP and SOFR−IORB separate best; repo usage matters only after the facility launched in 2021; weekly changes in the Treasury General Account separate weakly and are shown as a reading only. Anchors reference the September 2019 repo spike and the autumn 2025 month-end squeezes; they are framework judgments.
+数据：美联储 H.4.1（准备金、总资产、财政部账户，周三数据记到当周周五）、纽约联储（SOFR、逆回购、常备回购、购买计划）、美国财政部（季度再融资、回购老债结果）。框架借鉴 Druckenmiller 公开表述的“流动性和央行优先”。读数是框架观察，不构成投资建议。	Data: Federal Reserve H.4.1 (reserves, total assets, TGA; Wednesday data dated to that week's Friday), New York Fed (SOFR, reverse repo, standing repo, purchase schedules), US Treasury. The framework draws on Druckenmiller's public emphasis on liquidity and central banks first. Readings are framework observations, not investment advice.
+'  · 权重 '	'  · weight '
+'转向条件'	'Turn conditions'
+[['宽松',75],['紧张',-75]]	[['Loose',75],['Stressed',-75]]
+(+yr.slice(5))+'月'	['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+yr.slice(5)-1]
+const F=$('facts');F.replaceChildren();	const F=$('facts')||document.createElement('ul');F.replaceChildren();
+const S=$('steps');S.replaceChildren();	const S=$('steps')||document.createElement('ol');S.replaceChildren();

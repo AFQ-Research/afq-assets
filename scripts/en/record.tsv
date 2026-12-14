@@ -1,0 +1,54 @@
+content:"补"	content:"backfill"
+AFQ 读数公开记录 · 谷哥看美股	AFQ Public Record · AFQ Research
+<h1>AFQ <em>读数公开记录</em></h1>	<h1>AFQ <em>Public Record</em></h1>
+每周记录一行各框架当时给出的读数，写入后不再改动。框架说对了还是说错了，都留在这里，读者可以自己检验。	One row a week with each framework's readings at the time, never edited afterwards. Right or wrong, it stays here for readers to check.
+每周五收盘后新增	added after each Friday close
+<h2>每周读数<small>	<h2>Weekly readings<small>
+周 = 该周最后一个交易日；小字是该项读数的数据日期	Week = last trading day of the week; small type is the data date of each reading
+<h2>怎么读这张表</h2>	<h2>How to read this table</h2>
+四类资产（−100 到 +100）	Asset classes (−100 to +100)
+≥ +30 偏多，≤ −30 偏空；股票一类衡量风险水平，负值为风险偏高。	≥ +30 bullish, ≤ −30 bearish. Equities measure risk level: negative means risk elevated.
+周期钟摆（1–10）	Cycle pendulum (1–10)
+数字越高，市场越贪婪、越该防守；4 以下是转向进攻的环境。	Higher means greedier and more reason to be defensive; below 4 favors offense.
+压力均分（1–10）	Stress average (1–10)
+16 个跨资产压力指标的平均分位，7 以上为高压力。	Average percentile score of 16 cross-asset stress indicators; 7+ is high stress.
+鸽鹰指数（0–100）	Dove–hawk index (0–100)
+FOMC 参与者近期讲话的加权读数，60 以上偏鹰，40 以下偏鸽。	Weighted reading of recent FOMC participants' remarks; above 60 hawkish, below 40 dovish.
+流动性松紧（−100 到 +100）	Liquidity (−100 to +100)
+准备金与逆回购、回购利率和常备回购用量合成，−20 以下偏紧，+20 以上偏松。	Reserves plus RRP, repo rates and standing repo usage; below −20 tight, above +20 easy.
+通胀方向（−100 到 +100）	Inflation direction (−100 to +100)
+未来 3–6 个月核心通胀的方向：动能、上游成本、通胀预期合成，+20 以上偏升温，−20 以下偏降温。2026-12-11 这一周起记录。	Direction of core inflation over the next 3–6 months from momentum, upstream costs and expectations; above +20 warming, below −20 cooling. Recorded from the week of 2026-12-11.
+劳动力冷热（−100 到 +100）	Labor market (−100 to +100)
+正值偏热，负值偏冷。	Positive is hot, negative is cool.
+>下载 JSON<	>Download JSON<
+>下载 CSV<	>Download CSV<
+METHOD · 记录规则与声明	METHOD · Recording rules and disclaimer
+每周五收盘后，跨资产看板生成该周的周度得分时，自动在这里新增一行，同时取各看板当时已发布的最新读数；行一旦写入就不再改写，之后方法或数据修订也不回头改旧行。标“补”的行是本页上线前补录的：跨资产得分取当日记录的收盘得分，压力均分和鸽鹰指数为按同一方法事后计算，可能与当时页面上显示的数字略有出入。	After each Friday close, when the cross-asset monitor produces its weekly scores, a row is added here with the latest published reading from each monitor. Rows are never rewritten, even after later method or data revisions. Rows marked "backfill" were added before this page launched: cross-asset scores are the closing scores recorded that day, while stress averages and the dove–hawk index were computed afterwards with the same method and may differ slightly from what the pages showed at the time.
+<p>读数是框架观察，不构成投资建议。</p>	<p>Readings are framework observations, not investment advice.</p>
+'股票'	'Equities'
+'债券'	'Bonds'
+'商品'	'Commod.'
+'美元'	'USD'
+'量子'	'Quantum'
+'太空'	'Space'
+'人形'	'Humanoid'
+'最近一周（'+md(last.week)+'）：'	'Latest week ('+md(last.week)+'): '
+' 类资产偏空或风险偏高'	' asset classes bearish or risk elevated'
+'，周期钟摆 '	'; pendulum '
+'，压力均分 '	'; stress '
+'；较前一周 '+ch.join('、')+' 换档。'	'; changed band vs prior week: '+ch.join(', ')+'.'
+'；四类资产档位与前一周相同。'	'; all bands unchanged from the prior week.'
+'四类资产'	'Asset classes'
+'周期'	'Cycle'
+'压力'	'Stress'
+'美联储'	'Fed'
+'流动性'	'Liquidity'
+'通胀'	'Inflation'
+'劳动力'	'Labor'
+'周'	'Week'
+'钟摆'	'Pendulum'
+'均分'	'Avg'
+'鸽鹰'	'Hawk'
+'松紧'	'Index'
+'方向'	'Direction'
+'冷热'	'Heat'
