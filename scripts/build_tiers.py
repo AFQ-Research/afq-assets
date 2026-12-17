@@ -463,7 +463,7 @@ def main():
     except Exception as e:
         print('WARN(en): 英文版生成出错：%s' % e)
     try:
-        subprocess.run(['git', '-C', ROOT, 'add', 'pro', os.path.join('site', 'pro')] + [os.path.join('site', k) for k, _ in FREE] + [os.path.join('site', k) for k in REDIRECT] + [os.path.join('site', 'en')], check=False, capture_output=True)
+        subprocess.run(['git', '-C', ROOT, 'add', 'pro', os.path.join('site', 'pro')] + [os.path.join('site', k) for k, _ in FREE] + [os.path.join('site', k) for k in REDIRECT] + [os.path.join('site', 'en'), os.path.join('site', 'en-site'), os.path.join('site', 'en-app')], check=False, capture_output=True)
     except Exception:
         pass
 
