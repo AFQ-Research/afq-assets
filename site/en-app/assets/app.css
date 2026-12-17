@@ -1,0 +1,90 @@
+/* AFQ Pro (signed-in) layout. Tokens and base components come from /en/assets/en.css.
+   Guideline: left 240px navigation + content area, no margin column. */
+body{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--rule);padding:28px 24px;display:flex;flex-direction:column;gap:28px;background:var(--paper)}
+.side .wordmark{font-size:17px}
+.side .wordmark+span{display:block;margin-top:6px}
+.side nav{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.side nav a{padding:9px 0 9px 12px;margin-left:-12px;text-decoration:none;color:var(--text);border-left:2px solid transparent}
+.side nav a:hover{color:var(--navy-line)}
+.side nav a.on{color:var(--ink);font-weight:700;border-left-color:var(--ink)}
+.side nav a.soon{color:var(--grey);pointer-events:none}
+.side nav a.soon small{font-size:11px;margin-left:6px}
+.side .low{margin-top:auto;display:flex;flex-direction:column;gap:8px;font-size:14px;border-top:1px solid var(--rule);padding-top:16px}
+.side .low a{color:var(--muted);text-decoration:none}
+.side .low a:hover{color:var(--ink)}
+main.app{padding:36px 48px 72px;max-width:1180px}
+.top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+.top .asof{font-size:13px;color:var(--muted);text-align:right;white-space:nowrap;line-height:1.5}
+.take{margin-top:20px;border-left:3px solid var(--red);padding:4px 0 4px 18px;max-width:72ch}
+.take h4,.blk h4{font:800 12px/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.take p{font:italic 600 21px/1.4 var(--pen);color:var(--red)}
+.pending{font-style:normal;font-family:var(--sans);font-weight:400;font-size:14px;color:var(--muted)}
+section.sec{margin-top:44px;padding-top:28px;border-top:1px solid var(--rule)}
+.sec>header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.sec>header h2{font-size:22px}
+.sec>header .note{font-size:14px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big .v{font:800 56px/1 var(--sans);letter-spacing:-.03em;color:var(--ink)}
+.big .lv{font:700 20px/1.2 var(--sans);color:var(--ink)}
+.big .meta{font-size:14px;color:var(--muted)}
+.scale{position:relative;height:8px;border-radius:1px;margin:18px 0 6px;background:linear-gradient(90deg,#d9b8ad,#ece8de 50%,#b7c4d1)}
+.scale.rev{background:linear-gradient(90deg,#b7c4d1,#ece8de 50%,#d9b8ad)}
+.scale i{position:absolute;top:-5px;width:3px;height:18px;background:var(--ink);transform:translateX(-50%)}
+.scale-l{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.cell{padding:16px 0;border-top:1px solid var(--rule)}
+.cell .l{font-size:13px;color:var(--muted)}
+.cell .n{font:700 26px/1.15 var(--sans);color:var(--ink);margin-top:4px}
+.cell .n small{font:400 14px var(--sans);color:var(--muted);margin-left:4px}
+.cell .s{font-size:14px;color:var(--text);margin-top:2px}
+.cell .d{font-size:12px;color:var(--muted);margin-top:2px}
+.tbl td.l,.tbl th.l{text-align:left}
+.tbl td .sub{display:block;font-size:13px;color:var(--muted);white-space:normal}
+.tbl td.wrap{white-space:normal}
+.chip{display:inline-block;font:700 12px/1 var(--sans);padding:4px 7px;border-radius:2px;border:1px solid currentColor;white-space:nowrap}
+.c-up{color:var(--up)}.c-down{color:var(--down)}.c-flat{color:var(--muted)}.c-ink{color:var(--ink)}
+.chart{width:100%;height:auto;display:block}
+.chart text{font:11px var(--sans);fill:#8a8a8a}
+.bar2{display:grid;grid-template-columns:minmax(160px,1.4fr) 3fr 52px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.bar2 .track{height:8px;background:var(--rule);position:relative;border-radius:1px}
+.bar2 .fill{position:absolute;top:0;bottom:0;background:var(--ink);border-radius:1px}
+.bar2 .fill.neg{background:var(--down)}
+.bar2 .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--grey)}
+.bar2 .n{text-align:right;font-weight:700;color:var(--ink)}
+.blk{padding:16px 0;border-top:1px solid var(--rule)}
+.blk p{max-width:72ch}
+.turns{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.turns .blk h4{color:var(--ink)}
+.facts .f{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--rule)}
+.facts .f h3{font-size:16px}
+.facts .f .src{font-size:13px;color:var(--muted);margin-top:6px}
+.facts .f .src a{color:var(--muted)}
+.quad{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule)}
+.quad div{padding:14px;border:1px solid var(--rule);font-size:14px}
+.quad div b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.quad div.on{background:var(--paper-2);box-shadow:inset 0 0 0 2px var(--ink)}
+.pend{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:14px 0 6px}
+.pend span{height:28px;display:grid;place-items:center;font-size:12px;color:var(--muted);background:var(--paper-2)}
+.pend span.on{background:var(--ink);color:var(--paper);font-weight:700}
+.foot-line{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.foot-line a{color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px}
+.seg button{background:none;border:0;padding:5px 10px;font:400 13px var(--sans);color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--paper)}
+@media(max-width:1000px){
+  body{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:16px 20px;border-right:0;border-bottom:1px solid var(--rule)}
+  .side nav{flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+  .side nav a{margin:0;padding:4px 0;border-left:0}
+  .side nav a.on{text-decoration:underline;text-underline-offset:4px}
+  .side .low{margin:0;flex-direction:row;border:0;padding:0}
+  main.app{padding:24px 20px 56px}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3,.grid2{grid-template-columns:1fr}
+  .facts .f{grid-template-columns:1fr;gap:6px}
+  .top{flex-direction:column}
+  .top .asof{text-align:left}
+}

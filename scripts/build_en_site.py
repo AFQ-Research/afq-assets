@@ -4,7 +4,7 @@ Runs after build_en.py (which writes the translated monitors and English data to
 so every update task refreshes the website too. Can also be run alone: python3 scripts/build_en_site.py
 
 Inputs
-- site/en/<board>/data/latest.json  English data for the public readings (only headline numbers are baked into public pages;
+- site/en-app/<board>/data/latest.json  English Pro data (build_en_pro.py) for the public readings (only headline numbers are baked into public pages;
   public pages never fetch the full data).
 - content/en/charts.json            charts published on X (newest first); images in site/en-site/charts/img/.
 - site/en/<board>/index.html       translated monitors → re-skinned in paper colors → site/en-app/<board>/ (sign-in required).
@@ -36,7 +36,11 @@ def sg(v, d=0):
 
 def load(board):
     try:
-        return json.load(open(os.path.join(EN, board, 'data', 'latest.json'), encoding='utf-8'))
+        if board == 'record':   # numbers only; the note is replaced below
+            d = json.load(open(os.path.join(SITE, 'record', 'data', 'latest.json'), encoding='utf-8'))
+            d['note'] = 'Rows for Nov 20 to Dec 4, 2026 were backfilled: asset scores are the closing scores recorded that day; stress was recomputed afterwards with the same method.'
+            return d
+        return json.load(open(os.path.join(APP, board, 'data', 'latest.json'), encoding='utf-8'))
     except Exception:
         return None
 
@@ -94,7 +98,7 @@ PROBAND = '''<section class="deep proband"><div class="wrap">
 <div><p class="kicker" style="color:#e0a090">AFQ Pro</p><h2>Every monitor, in full.</h2>
 <p>The public pages show one reading from each monitor. AFQ Pro opens the whole page: every component, the history behind each index, and the conditions that would change the reading.</p>
 <a class="btn" href="/en/pro/">What's in Pro</a></div>
-<ul><li>Cross-asset signals for equities, bonds, commodities and the dollar</li><li>Liquidity: every input and its history since 2021</li><li>Inflation: components, expectations and the release calendar</li><li>A public record of every weekly reading</li></ul>
+<ul><li>The take on every monitor, in plain English</li><li>Cross-asset signals with the reasoning behind each score</li><li>All sixteen stress indicators</li><li>Liquidity and inflation inputs, nowcasts and history</li><li>What would change each reading</li></ul>
 </div></section>
 '''
 
@@ -159,7 +163,7 @@ def readings():
                               blurb='Where inflation is heading over the next three to six months, from −100 to +100.',
                               h1='Inflation is %s.' % I['index']['level'].lower(), raw=I)
     M = load('macro')
-    if M and M.get('stress'):
+    if M and (M.get('stress') or {}).get('avg') is not None:
         s = M['stress']
         R['macro'] = dict(title='AFQ Cross-Asset Monitor', short='Cross-asset stress', v='%.1f' % s['avg'], lv=s['level'], asof=s.get('asof') or M.get('asof'),
                           blurb='Credit, volatility, trend and the cycle, scored from 1 (calm) to 10 (extreme).',
@@ -221,17 +225,27 @@ def build_dashboards(R, has):
     # ---- liquidity
     if 'liquidity' in R:
         r, L = R['liquidity'], R['liquidity']['raw']
-        tiles = [t for t in L.get('tiles', []) if t.get('k') in ('res', 'sofr', 'srf')][:2] or L.get('tiles', [])[:2]
-        th = ''.join(f'<div class="tile"><div class="l">{E(t["label"])}</div><div class="n">{E(("$" if t["unit"] in ("$T", "$B") else "") + t["value"])}'
-                     f'<small>{E(t["unit"].replace("$", "") if t["unit"] in ("$T", "$B") else t["unit"])}</small></div><div class="s">{E(t.get("sub", ""))}</div></div>' for t in tiles)
+        tiles = [t for t in L.get('tiles', []) if t.get('k') in ('res', 'srf')][:2]
+
+        def lv(t):
+            v = t.get('value')
+            if v is None:
+                return '—', ''
+            if t['unit'] == '$T':
+                return '$%.2f' % v, 'T'
+            if t['unit'] == '$B':
+                return ('$%.3f' % v if abs(v) < 0.1 else '$%.1f' % v), 'B'
+            return ('%+.0f' % v).replace('-', '−'), t['unit']
+        th = ''.join(f'<div class="tile"><div class="l">{E(t["label"])}</div><div class="n">{E(lv(t)[0])}'
+                     f'<small>{E(lv(t)[1])}</small></div><div class="s">{E(t.get("sub") or "")}</div></div>' for t in tiles)
         body = (f'<div class="wrap page"><div class="split"><div><p class="kicker">AFQ Liquidity Monitor<span class="date">{E(d_long(r["asof"]))}</span></p>'
                 f'<h1>{E(r["h1"])}</h1><p class="sub">AFQ Liquidity Index, from −100 (tightest) to +100 (loosest). Built from bank reserves and the reverse repo facility, '
                 f'repo rates against interest on reserves, and use of the Fed\'s standing repo facility.</p>'
                 f'<div class="reading"><span class="v">{E(r["v"])}</span><span class="lv">{E(r["lv"])}</span><span class="scale">Negative = tighter than normal</span></div>'
                 f'<div class="tiles">{th}</div>'
-                + locked('The full liquidity monitor', 'All six inputs, the index history since 2021, and Fed and Treasury events that move liquidity.') +
+                + locked('The full liquidity monitor', 'The take, the three parts of the index, all six readings, the history since 2021, Fed and Treasury events, and what would change the reading.') +
                 '<p class="source" style="margin-top:16px">Sources: Federal Reserve (H.4.1), Federal Reserve Bank of New York (SOFR, repo operations), US Treasury. Not investment advice.</p></div>'
-                + margin([('Next data', nxt_liq), ('In AFQ Pro', '<ul><li>Six readings with 4-week changes</li><li>Index history since 2021</li><li>Fed and Treasury calendar</li></ul>')]) +
+                + margin([('Next data', nxt_liq), ('In AFQ Pro', '<ul><li>The take, updated every market day</li><li>Three parts, six readings, history since 2021</li><li>Fed and Treasury events, with sources</li><li>What would change the reading</li></ul>')]) +
                 '</div></div>')
         page('/dashboards/liquidity/', 'Liquidity is %s · AFQ Liquidity Monitor' % r['lv'].lower(), L.get('headline', r['blurb']), 'dashboards', body, has, proband=True)
 
@@ -252,9 +266,9 @@ def build_dashboards(R, has):
                 f'from realized inflation, sticky prices, expectations and costs.</p>'
                 f'<div class="reading"><span class="v">{E(r["v"])}</span><span class="lv">{E(r["lv"])}</span><span class="scale">Positive = inflation pressure building</span></div>'
                 f'<div class="tiles">{th}</div>'
-                + locked('The full inflation monitor', 'Fourteen inputs in four groups: realized inflation, sticky prices, expectations and costs.') +
+                + locked('The full inflation monitor', 'The take, nowcasts for the next CPI and PCE, fourteen inputs in four groups, regional Fed surveys, and what would change the reading.') +
                 '<p class="source" style="margin-top:16px">Sources: BEA, BLS, Federal Reserve Banks of Cleveland and Atlanta, University of Michigan, US Treasury. Not investment advice.</p></div>'
-                + margin([('Next data', cal_html), ('In AFQ Pro', '<ul><li>All 14 inputs with 3-month and 3-year views</li><li>The four groups behind the index</li></ul>')]) +
+                + margin([('Next data', cal_html), ('In AFQ Pro', '<ul><li>The take</li><li>Next CPI and PCE nowcasts, with typical misses</li><li>Fourteen inputs and the three parts of the index</li><li>What would change the reading</li></ul>')]) +
                 '</div></div>')
         page('/dashboards/inflation/', 'Inflation is %s · AFQ Inflation Monitor' % r['lv'].lower(), I.get('headline', r['blurb']), 'dashboards', body, has, proband=True)
 
@@ -268,10 +282,10 @@ def build_dashboards(R, has):
                 f'each scored against its own two-year history.</p>'
                 f'<div class="reading"><span class="v">{E(r["v"])}</span><span class="lv">{E(r["lv"])}</span><span class="scale">out of 10</span></div>'
                 f'<div class="bars">{bars}</div>'
-                + locked('The full cross-asset monitor', 'Weekly signals for equities, bonds, commodities and the dollar, the cycle pendulum and the macro quadrant.') +
+                + locked('The full cross-asset monitor', 'The take, weekly signals and reasoning for equities, Treasuries, commodities and the dollar, the cycle pendulum, the macro quadrant, Fed pricing and all sixteen stress indicators.') +
                 '<p class="source" style="margin-top:16px">Sources: public market data, Federal Reserve, BLS, BEA. Not investment advice.</p></div>'
                 + margin([('Next data', '<p>Stress Score: every market day after the close</p><p>Asset signals: weekly, Friday close</p>'),
-                          ('In AFQ Pro', '<ul><li>Equities, bonds, commodities and the dollar, scored weekly</li><li>Cycle pendulum (1–10)</li><li>Macro quadrant</li></ul>')]) +
+                          ('In AFQ Pro', '<ul><li>Four asset classes: score, reasoning, what would change it</li><li>Cycle pendulum and macro quadrant</li><li>Fed pricing by meeting</li><li>All sixteen stress indicators</li></ul>')]) +
                 '</div></div>')
         page('/dashboards/macro/', 'Cross-asset stress is %s · AFQ Cross-Asset Monitor' % r['lv'].lower(), r['blurb'], 'dashboards', body, has, proband=True)
 
@@ -307,11 +321,11 @@ def build_pro(has):
 <p class="kicker">AFQ Pro</p><h1>Every monitor, in full.</h1>
 <p class="sub">The public pages show one reading from each monitor. AFQ Pro is the whole page: every input, the history behind each index, and the conditions that would change the reading.</p>
 <h2>What's inside</h2>
-<h3>Cross-Asset Monitor</h3><p>Weekly scores for equities, bonds, commodities and the dollar, the Stress Score with its four groups, the cycle pendulum and the macro quadrant, on one screen.</p>
-<h3>Liquidity Monitor</h3><p>The AFQ Liquidity Index with all six readings and their four-week changes, and the index history since 2021.</p>
-<h3>Inflation Monitor</h3><p>The Inflation Direction Index, fourteen inputs in four groups, the distance from 2%, and the release calendar.</p>
+<h3>Cross-Asset Monitor</h3><p>Weekly scores for equities, Treasuries, commodities and the dollar, with the reasoning behind each and what would change it; the cycle pendulum, the macro quadrant and Fed pricing by meeting.</p><h3>Stress Score</h3><p>All sixteen indicators in four groups, each with its reading, score and 5-day change, and two years of history.</p>
+<h3>Liquidity Monitor</h3><p>The AFQ Liquidity Index with its three parts, six readings, history since 2021, and the Fed and Treasury events that add or drain reserves.</p>
+<h3>Inflation Monitor</h3><p>Nowcasts for the next CPI and PCE with their typical misses, the Inflation Direction Index and its three parts, fourteen inputs, and early warnings from regional Fed surveys.</p>
 <h3>Public Record</h3><p>Every weekly reading since the record began. This one stays public.</p>
-<p>More monitors (Fed, labor market, AI funding stress) will be added to Pro first.</p>
+<p>Every monitor comes with the take and the conditions that would change the reading, written for each update. Fed and labor market monitors are next.</p>
 <h2>How access works</h2>
 <p>AFQ Pro opens to a small group first. Accounts are issued individually, with a username and password. Pricing will be announced before general sign-up opens.</p>
 <h2>Questions</h2>
@@ -534,7 +548,7 @@ def main():
     build_legal(has)
     build_login(has)
     build_charts(CH)
-    n = build_app()
+    n = len([k for k in ('macro', 'stress', 'liquidity', 'inflation') if os.path.exists(os.path.join(APP, k, 'index.html'))])
     print('en-site: public pages built (%d readings, %d charts); en-app: %d monitors' % (len(R), len(CH), n))
     return True
 

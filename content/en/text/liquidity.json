@@ -1,0 +1,53 @@
+{
+  "asof": "2026-12-16",
+  "headline": "Liquidity is back to neutral, but the cushion is thin.",
+  "take": "Funding eased from −57 to −17 in a week. Reserves near $3T are the weakest part, and the reverse repo buffer that used to absorb new bills is gone.",
+  "turns": {
+    "tighter": "SOFR above the standing repo rate for three straight sessions, or standing repo usage above $50B outside a month- or quarter-end. Reserves plus reverse repo below $2.85T.",
+    "looser": "Fed reserve-management purchases back above $30B a month, or reverse repo back above $100B. SOFR below IORB for a full month."
+  },
+  "fund": {
+    "rmp": {
+      "topic": "Fed bill purchases",
+      "reading": "Dec 14–Jan 14 schedule: about $12.4B of reinvestment plus about $10B of reserve-management purchases",
+      "tag": "Purchases resume",
+      "note": "Reserve-management purchases had been zero for four straight periods. Reinvestment only replaces maturing securities; the new $10B is what adds reserves. That is far below the roughly $40B a month of early 2026, more a year-end and tax-date buffer than a policy shift.",
+      "source": "New York Fed purchase schedule"
+    },
+    "rrp": {
+      "topic": "Overnight reverse repo",
+      "reading": "$9.9B on Dec 16, up from $0.3B the day before, still under $10B",
+      "tag": "Buffer used up",
+      "note": "The mid-month jump likely reflects tax-date flows. With the facility near empty, new Treasury bills have to be absorbed by less repo lending or by bank deposits, which presses on reserves and repo rates.",
+      "source": "FRED (RRPONTSYD)"
+    },
+    "refund": {
+      "topic": "Treasury issuance",
+      "reading": "November refunding: coupon auction sizes unchanged, guided to stay there for at least the next several quarters",
+      "tag": "Pressure at the short end",
+      "note": "New borrowing needs fall on bills. The next refunding, in early February 2027, is the test: larger coupon auctions would signal the bill market cannot take more.",
+      "source": "US Treasury quarterly refunding statement"
+    },
+    "buyback": {
+      "topic": "Treasury buybacks",
+      "reading": "Dec 2 buyback in 10–20 year bonds drew $75.8B of offers for a $6B cap, against $40–46B in October and November",
+      "tag": "Record offers",
+      "note": "Nearly all of it went to one low-coupon 2041 bond, so the low price reflects the coupon, not a fire sale. The surge in offers says dealers want illiquid long bonds off their balance sheets into year-end.",
+      "source": "US Treasury buyback results (Fiscal Data)"
+    },
+    "mmf": {
+      "topic": "Money market funds",
+      "reading": "$8.50T as of Dec 11 by weekly holdings; daily data showed a record $8.53T on Dec 3, up about $100B in November",
+      "tag": "Cash keeps building",
+      "note": "Year-end inflows are seasonal, so a record level alone is not money fleeing stocks. Most of it goes into bills and repo, which helps absorb bill supply.",
+      "source": "Crane Data, ICI"
+    },
+    "dates": {
+      "topic": "Dates that matter",
+      "reading": "Dec 31 year-end → around Jan 14 next New York Fed purchase schedule → Jan 15 estimated tax payments → Jan 27 FOMC decision",
+      "tag": "Calendar",
+      "note": "Standing repo usage was near zero on the Dec 15 tax date. The year-end test is whether SOFR moves more than 10bp above the standing repo rate and stays there.",
+      "source": "Federal Reserve, New York Fed"
+    }
+  }
+}

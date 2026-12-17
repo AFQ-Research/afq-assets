@@ -1,0 +1,47 @@
+{
+  "asof": "2026-12-14",
+  "headline": "Three of four asset classes are flashing risk, and the dollar is the hedge.",
+  "take": "The macro backdrop still favors stocks, but credit and liquidity do not. When the quadrant and the plumbing disagree, the plumbing usually wins first.",
+  "panel": {
+    "equity": {
+      "why": "The S&P 500 closed at 6,984, 5.3% below its 200-day average and the lowest close since Nov 20. Six of nine signals are negative and none is positive.",
+      "turn": "Back to neutral if four things improve: high-yield spreads under 3.50%, the S&P 500 back above its 200-day average, liquidity easing, and January hike odds below 50%."
+    },
+    "bond": {
+      "why": "The 10-year closed at 4.86%. Long bonds still catch a bid on down days for stocks, but January hike odds above 80% keep flattening the curve from the front.",
+      "turn": "The 2-year below 4.37%, core CPI or PCE under 0.2% m/m, or strong demand at the January long-bond auctions."
+    },
+    "commodity": {
+      "why": "Copper led with a 3.1% one-day drop as inventories rose. Oil steadied, and gold found no safe-haven bid on a down day for stocks. All three trade below their 50-day averages.",
+      "turn": "The dollar back below its 50-day average, 10-year real yields down more than 15bp in four weeks, and copper inventories falling again."
+    },
+    "fx": {
+      "why": "The dollar index hit a new high for the year while the euro hit a new low. The dollar rose on a day stocks fell 1.2%, confirming its role as the hedge.",
+      "turn": "Back to neutral if the dollar fails to rise on a 1%+ down day for stocks, or the euro closes back above 1.095."
+    }
+  },
+  "cycle": {
+    "feature": "What is cooling is financing, not sentiment. A large AI data-center project stopped for lack of funding, IPO pricing has been empty for three weeks and margin debt fell about 6% in November, while VIX sits near 23. Lenders usually step back before sentiment turns.",
+    "turn": "Below 4 needs high-yield spreads above 4.61% or forced sellers. Spreads back under 3.00% and CAPE back at 40 would put it at 8 or higher."
+  },
+  "quad_note": "Growth up, inflation down is normally a tailwind for stocks. Tight credit and liquidity are why equity risk still reads elevated.",
+  "fed_read": "Markets price about an 82% chance of a 25bp hike in January and 71% by March, roughly two hikes (about 50bp) by September. Near-term pricing is firm; the peak and the later meetings moved lower from the prior Friday.",
+  "watch": [
+    [
+      "Dec 23",
+      "November PCE, 8:30 ET"
+    ],
+    [
+      "Jan 13",
+      "December CPI, 8:30 ET"
+    ],
+    [
+      "Jan 15",
+      "Estimated tax payments drain reserves"
+    ],
+    [
+      "Jan 27",
+      "FOMC decision"
+    ]
+  ]
+}

@@ -457,13 +457,14 @@ def main():
         print('tiers: %-5s 精简版%s' % (k, '已更新' if ch else '无变化'))
     editions()
     record()
-    try:  # 英文版（2026-12-13）：由全景版生成；出错只报告，不影响中文版发布
-        import build_en
-        build_en.main()
+    try:  # 英文站 AFQ Pro（2026-12-16 起）：由专业版数据 + content/en/text 英文文字生成，不从中文翻译；出错只报告，不影响中文版发布
+        import build_en_pro, build_en_site
+        build_en_pro.main()
+        build_en_site.main()
     except Exception as e:
-        print('WARN(en): 英文版生成出错：%s' % e)
+        print('WARN(en): 英文站生成出错：%s' % e)
     try:
-        subprocess.run(['git', '-C', ROOT, 'add', 'pro', os.path.join('site', 'pro')] + [os.path.join('site', k) for k, _ in FREE] + [os.path.join('site', k) for k in REDIRECT] + [os.path.join('site', 'en'), os.path.join('site', 'en-site'), os.path.join('site', 'en-app')], check=False, capture_output=True)
+        subprocess.run(['git', '-C', ROOT, 'add', 'pro', os.path.join('site', 'pro')] + [os.path.join('site', k) for k, _ in FREE] + [os.path.join('site', k) for k in REDIRECT] + [os.path.join('site', 'en-site'), os.path.join('site', 'en-app')], check=False, capture_output=True)
     except Exception:
         pass
 

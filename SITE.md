@@ -14,13 +14,16 @@
 - 以后的周报、欢迎信里的看板链接写 `https://afqresearch.com/cn/dashboard/<看板>/?k=<口令>`；旧的 dashboard 子域名链接也继续可用。
 
 ## 英文站 /en/（设计指引：Claude Doc "AFQ Research website design guidelines"）
-- 生成：`python3 scripts/build_en_site.py`。build_en.py 每次结束时自动调用（build_tiers → build_en → build_en_site），所以各更新任务会顺带刷新英文站；出错只打印 WARN(en-site)，不影响中文版。
-- 公开页：首页、/en/dashboards/（四个监测页，每页只放标题读数和一两项读数，其余为锁定切片；公开页不请求完整数据）、/en/dashboards/record/（读数公开记录，全部公开）、/en/pro/、/en/about/、/en/disclaimer/、/en/terms/、/en/privacy/、/en/login/、/en/charts/。样式在 `site/en-site/assets/en.css`（tokens 与指引一致）。
-- 图表：`content/en/charts.json`（最新在前），图片放 `site/en-site/charts/img/`。有图之后首页首屏自动换成最新一张图，导航出现 Charts。字段：slug、date、kicker、title、subtitle、alt、image（/en/charts/img/…png）、image_url（og:image 用的完整网址）、source[{name,url}]、data_through、take、next_data、body{changed,compared,so_what,watch}、category（Macro/Sectors/Stocks）、pro_note。
-- Pro（登录后）：/en/app/ 首页 + 跨资产、流动性、通胀、读数记录，内容 = 英文全景版完整页面（纸色皮肤 + 左侧导航）。专业版深度内容（逐项依据、转向条件、解读）的英文化是下一阶段：需要各定时任务同时写英文文字。
-- 账号：Cloudflare 机密变量 `EN_USERS`（JSON，`python3 scripts/en_user.py <用户名>` 生成一条，加进去保存即生效；删掉一条，此人立即无法登录）和 `EN_SESSION_SECRET`。两者都不进仓库。没有设置时公开页照常，登录一律失败。
-- 本地预览：仓库根目录建 `.dev.vars`（已在 .gitignore），写 EN_USERS 和 EN_SESSION_SECRET，再 `wrangler dev`。
-- 注意：仓库是公开的时候，`site/en-app/` 和 `pro/` 在 GitHub 上谁都能看到；开始卖英文 Pro 之前要把仓库改成私有。
+- 英文站不设全景版：公开页只放专业版的切片，登录后（/en/app/）看完整的 AFQ Pro。2026-12-16 起英文内容不从中文翻译（原 build_en.py 和 scripts/en/*.tsv 已删除）。
+- **AFQ Pro 页面**（手写的英文页面，直接改这些文件）：site/en-app/index.html（总览）、macro/、stress/、liquidity/、inflation/，公共样式和脚本在 site/en-app/assets/app.css、app.js（另引用公开站的 /en/assets/en.css）。美联储、劳动力两页是下一步。
+- **AFQ Pro 数据**：scripts/build_en_pro.py 把 pro/<看板>/data/latest.json 的数字 + 英文固定词（按字段 key 取，写在脚本里）+ content/en/text/<看板>.json 的英文文字，生成 site/en-app/<看板>/data/latest.json。输出里任何含中文的字符串一律去掉；缺英文文字的地方页面显示 "Update pending"。
+- **英文文字** content/en/text/<看板>.json 由各看板的更新任务每次直接用英文写（不是翻译中文稿）：跨资产 macro、压力 stress、流动性 liquidity、通胀 inflation。字段：headline、take，以及各看板自己的 panel / cycle / quad_note / fed_read / watch / turns / fund。
+- **公开页**：scripts/build_en_site.py 生成 site/en-site/（首页、/en/dashboards/ 四个切片页、Pro 介绍、About、法律页、登录页、图表），读数取自 site/en-app 的英文数据；读数公开记录取 site/record 的数字。
+- 生成顺序：各更新任务 → build_tiers.py → build_en_pro.py → build_en_site.py，生成的 site/en-app、site/en-site 由 build_tiers 一并 git add。
+- 图表：content/en/charts.json（最新在前），图片放 site/en-site/charts/img/。有图之后首页首屏自动换成最新一张图，导航出现 Charts。
+- 账号：Cloudflare 机密变量 EN_USERS（python3 scripts/en_user.py <用户名> 生成一条）和 EN_SESSION_SECRET，都不进仓库。
+- 本地预览：仓库根目录 .dev.vars（已在 .gitignore）写这两个变量，再 wrangler dev。
+- 仓库公开时 site/en-app 在 GitHub 上谁都能看到；开始卖英文 Pro 之前要把仓库改成私有。
 
 # 以下为 2026-12-16 之前的说明（中文看板部分仍然有效；地址以上表为准）
 

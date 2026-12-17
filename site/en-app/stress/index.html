@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cross-Asset Stress · AFQ Pro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111a2c'/%3E%3Ctext x='32' y='41' font-size='24' text-anchor='middle' font-weight='800' fill='%23fbfaf7' font-family='Inter,Arial,sans-serif'%3EAFQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Newsreader:ital,opsz,wght@1,6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/en/assets/en.css">
+<link rel="stylesheet" href="/en/app/assets/app.css">
+<script src="/en/app/assets/app.js"></script>
+</head>
+<body>
+<main class="app">
+<div class="top"><div><p class="kicker">AFQ Stress Score</p><h1 id="h1">Stress</h1>
+<p class="sub">Sixteen market indicators in four groups, each scored 1 (calm) to 10 (extreme) against its own past two years. The score is their average.</p></div>
+<p class="asof" id="asof"></p></div>
+<div class="take" id="take"></div>
+<div id="body"></div>
+</main>
+<script>
+AFQ.shell('stress');
+AFQ.load().then(d => {
+  const $ = AFQ.$, S = d.summary;
+  $('h1').textContent = d.headline || `Cross-asset stress is ${S.level.toLowerCase()}.`;
+  $('asof').innerHTML = `Data as of ${AFQ.date(d.asof)}<br>US close, every market day`;
+  AFQ.take($('take'), d);
+  const lvc = l => l === 'Extreme' || l === 'High' ? 'c-down' : l === 'Low' ? 'c-up' : 'c-flat';
+  let h = `<section class="sec"><header><h2>Stress Score</h2></header><div class="grid2"><div>
+    <div class="big"><span class="v">${AFQ.n(S.avg, 1)}</span><span class="lv">${AFQ.esc(S.level)}</span><span class="meta">out of 10</span></div>
+    <div class="scale rev" id="sc"></div><div class="scale-l"><span>1 calm</span><span>5</span><span>10 extreme</span></div>
+    <div class="grid3" style="margin-top:18px">
+      <div class="cell"><div class="l">5-day change</div><div class="n">${AFQ.sg(S.chg5, 1)}</div></div>
+      <div class="cell"><div class="l">20-day change</div><div class="n">${AFQ.sg(S.chg20, 1)}</div></div>
+      <div class="cell"><div class="l">At 7 or higher</div><div class="n">${S.high}<small>of ${S.n}</small></div></div></div>
+    <p class="source">Percentile of today's score within the past two years: ${S.pct}th. Bands: below 5 low · 5–6.5 moderate · 6.5–8.5 high · above 8.5 extreme.</p></div>
+    <div><h3 style="font-size:16px;margin-bottom:6px">By group</h3>${d.groups.map(g => `<div class="bar2"><span>${AFQ.esc(g.name)}<span class="source" style="display:block">${g.n} indicators</span></span><span class="track"><span class="fill" style="left:0;width:${g.avg * 10}%"></span></span><span class="n">${AFQ.n(g.avg, 1)}</span></div>`).join('')}</div></div></section>`;
+  const order = ['credit', 'vol', 'trend', 'cycle'];
+  const gname = Object.fromEntries(d.groups.map(g => [g.key, g.name]));
+  h += `<section class="sec"><header><h2>All sixteen indicators</h2><span class="note">Highest score first within each group</span></header><div class="tblwrap"><table class="tbl"><thead><tr><th class="l">Indicator</th><th>Reading</th><th>Score</th><th>Level</th><th>5-day</th></tr></thead><tbody>${
+    order.map(k => `<tr><td class="l" colspan="5" style="font-weight:700;color:var(--ink);background:var(--paper)">${AFQ.esc(gname[k] || k)}</td></tr>` +
+      d.rows.filter(r => r.group === k).sort((a, b) => b.score - a.score).map(r => `<tr><td class="l wrap">${AFQ.txt(r.name)}</td><td>${AFQ.esc(r.reading || '—')}</td><td><b class="c-ink">${r.score}</b></td><td class="${lvc(r.level)}">${AFQ.esc(r.level || '')}</td><td>${AFQ.sg(r.chg5)}</td></tr>`).join('')).join('')
+  }</tbody></table></div></section>`;
+  h += `<section class="sec"><header><h2>Stress Score history</h2><span class="note">Daily, past two years</span><span class="seg" style="margin-left:auto" id="rng"><button data-n="65">3M</button><button data-n="252">1Y</button><button data-n="0" class="on">All</button></span></header><div id="hc"></div></section>`;
+  h += `<section class="sec"><details><summary class="source" style="cursor:pointer">Method and sources</summary><div class="prose" style="font-size:15px">
+    <p>Each indicator is ranked against its own daily history over the past two years and mapped to a 1–10 score; the Stress Score is the simple average. The score says how strained markets are relative to the recent past. It does not predict direction, and a calm two-year window makes the same score mean less absolute stress.</p>
+    <p>Sources: public market data for ETFs, indices and Cboe volatility indices. Not investment advice.</p></div></details></section>`;
+  $('body').innerHTML = h;
+  AFQ.marker($('sc'), S.avg, 1, 10);
+  const draw = n => { const pts = n ? d.hist.slice(-n) : d.hist; AFQ.line($('hc'), pts, { lo: 1, hi: 10, ticks: [1, 5, 6.5, 8.5, 10], h: 260, label: 'Stress Score history',
+    bands: [[8.5, 10, 'rgba(181,84,60,.09)'], [6.5, 8.5, 'rgba(181,84,60,.04)']], fmtY: v => v, fmtLast: v => v.toFixed(1) }); };
+  draw(0);
+  document.querySelectorAll('#rng button').forEach(b => b.onclick = () => { document.querySelectorAll('#rng button').forEach(x => x.classList.toggle('on', x === b)); draw(+b.dataset.n); });
+}).catch(() => AFQ.fail());
+</script>
+</body>
+</html>

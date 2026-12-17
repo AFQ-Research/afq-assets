@@ -1,0 +1,19 @@
+{
+  "asof": "2026-12-11",
+  "headline": "Inflation is warming, led by costs, not expectations.",
+  "take": "Upstream costs score +98 while market expectations drift lower. That mix looks more like a cost shock passing through than a wage-price spiral.",
+  "turns": [
+    {
+      "name": "What would bring it back to stable",
+      "text": "Both at once: 3-month annualized core PCE and core CPI fall back to their year-over-year rates (core CPI near 2.93%), and PPI final demand on a 3-month annualized basis drops below 6.3% (now 9.0%)."
+    },
+    {
+      "name": "What would push it to heating up",
+      "text": "A small move is enough: the 6-month change in the 10-year breakeven rising from \u22120.16 to \u22120.14 pp or higher, with everything else unchanged."
+    },
+    {
+      "name": "What is holding it down",
+      "text": "Long-run expectations are falling: the 10-year breakeven is down 0.16 pp over six months, which takes about 5 points off the index. As long as that holds, the oil and PPI shock looks one-off."
+    }
+  ]
+}
