@@ -177,10 +177,10 @@ small{display:block;margin-top:26px;padding-top:14px;border-top:1px solid var(--
 @media(max-width:480px){body::before{inset:0 0 auto 0;height:0;border:0;border-top:2px solid var(--gold)}body::after{display:none}h1{font-size:24px}}
 </style></head><body>
 <div class="box">
-<span class="tag">AFQ RESEARCH · SUBSCRIBERS ONLY</span>
+<span class="tag">谷哥看美股 · 全景版</span>
 <h1>订阅者专属</h1><div class="rule"></div>
 <p>这里是 AFQ 投研看板 · 全景版：宏观看板、美联储观察、劳动力市场观察和本周美股日历，是《谷哥看美股》周报订阅者的专属内容。</p>
 <p>已经订阅：请从<b>最近一期周报</b>里的看板链接进入，之后 30 天内在这台设备上可以直接打开。</p>
 <div class="btns"><a class="b b1" href="/cn/#join">免费订阅周报 →</a><a class="b b2" href="https://newsletter.afqresearch.com/archive">往期周报 ↗</a></div>
-<small>换了手机或浏览器、清过 cookie，都需要再从周报链接进入一次。<span class="wm">谷哥看美股<span>AFQ RESEARCH</span></span></small>
+<small>换了手机或浏览器、清过 cookie，都需要再从周报链接进入一次。<span class="wm">谷哥看美股</span></small>
 </div></body></html>`;

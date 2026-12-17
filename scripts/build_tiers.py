@@ -308,7 +308,7 @@ G1_MENU = r"""/*EDITION*/
 .pmodal .soon{border-radius:2px!important;background:transparent!important;border:1px solid var(--gold);font:400 11px/1 var(--f-mono)!important;letter-spacing:2px;height:32px!important}
 /*END EDITION*/"""
 
-G1_FOOT = '<footer class="g1f"><div class="wm"><b>谷哥看美股</b><span>AFQ RESEARCH</span></div><span class="fr">框架观察，不是投资建议 · afqresearch.com</span></footer>'
+G1_FOOT = '<footer class="g1f"><div class="wm"><b>谷哥看美股</b></div><span class="fr">框架观察，不是投资建议 · afqresearch.com</span></footer>'
 
 def g1(html):
     """非 G1 页面：换色、加字体、追加外观层（可重复运行，结果不变）。"""
@@ -318,7 +318,7 @@ def g1(html):
         html = html.replace(a, b)
     if 'family=IBM+Plex+Mono' not in html:
         html = html.replace('</head>', G1_FONTS + '\n</head>', 1)
-    html = re.sub(r'(<a class="logo"[^>]*><b>谷哥看美股</b>)<span>[^<]*</span>', r'\1<span>AFQ RESEARCH</span>', html, count=1)
+    html = re.sub(r'(<a class="logo"[^>]*><b>谷哥看美股</b>)<span>[^<]*</span>', r'\1', html, count=1)
     html = re.sub(r'<footer>.*?</footer>', G1_FOOT, html, count=1, flags=re.S)
     return html.replace('</style>', G1_SKIN + '\n</style>', 1)
 
