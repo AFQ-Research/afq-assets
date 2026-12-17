@@ -80,7 +80,7 @@
 ## 精简版与完整版（2026-12-08 起）
 - 线上的 /macro/、/fed/、/labor/ 是精简版，由 `scripts/build_tiers.py` 从完整版生成：完整版页面和数据在仓库根目录的 `pro/<看板>/`（不部署）。
 - 要改页面，改 `pro/<看板>/index.html`（唯一的手工维护源），再跑 `python3 scripts/build_tiers.py`；不要直接改 `site/<看板>/index.html`。页面里 `<!--L2-->…<!--/L2-->` 只在完整版，`<!--L1: … -->` 只在精简版。
-- build_latest.py / build_labor.py / build_fed.py 现在写 `pro/<看板>/data/latest.json`，随后自动生成 `site/<看板>/data/latest.json`（裁掉了页面上不显示的内容），并把两处文件都 git add 进暂存区。更新任务照旧提交 `site/<看板>/data/latest.json` 即可，完整版数据会随同一次提交入库。
+- build_latest.py / build_labor.py / build_fed.py 现在写 `pro/<看板>/data/latest.json`，随后自动生成 `site/<看板>/data/latest.json`（裁掉了页面上不显示的内容），并把两处文件都 git add 进暂存区。更新任务必须显式 `git add pro/<看板>/data/latest.json`（以及 content/en/text/<看板>.json）再提交：别的任务跑 build_tiers 时会从 pro/ 重新生成 site/，pro/ 没入库会让页面退回旧数据（2026-12-16 劳动力页出过一次）。
 
 ## AFQ 投研看板：全景版 / 专业版（2026-12-09 上线；2026-12-13 起专业版暂不公开，收费未实施）
 - 现状：SHOW_PRO = False（scripts/build_tiers.py）。菜单、首页、说明窗都不出现专业版；/pro/<看板>/ 照常生成和部署，只有专业版口令能看。
