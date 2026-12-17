@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy · AFQ Research</title>
+<meta name="description" content="What this site collects and why.">
+<link rel="canonical" href="https://afqresearch.com/en/privacy/">
+<meta property="og:title" content="Privacy · AFQ Research">
+<meta property="og:description" content="What this site collects and why.">
+<meta property="og:url" content="https://afqresearch.com/en/privacy/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111a2c'/%3E%3Ctext x='32' y='41' font-size='24' text-anchor='middle' font-weight='800' fill='%23fbfaf7' font-family='Inter,Arial,sans-serif'%3EAFQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Newsreader:ital,opsz,wght@1,6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/en/assets/en.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="wordmark" href="/en/">AFQ RESEARCH</a>
+<nav aria-label="Main"><a class="" href="/en/dashboards/">Dashboards</a><a class="" href="/en/pro/">Pro</a><a class="hide-sm" href="/en/about/">About</a><a class="signin" id="signin" href="/en/login/">Sign in</a></nav>
+</div></header>
+<main>
+<div class="wrap page"><div class="prose"><p class="kicker">Legal</p><h1>Privacy</h1>
+<h2>What is collected</h2><p>Public pages do not use advertising or analytics trackers. If you have an AFQ Pro account, the site stores your username and a password hash so you can sign in.</p>
+<h2>Cookies</h2><p>Signing in sets two cookies under /en: a session cookie (afq_en) that keeps you signed in for up to 30 days, and a flag (afq_in) that lets pages show your dashboards link. Signing out removes both.</p>
+<h2>Hosting</h2><p>The site runs on Cloudflare, which processes standard request data such as IP addresses to deliver and protect the site.</p>
+<h2>Your choices</h2><p>You can ask for your account to be closed and its details deleted at any time.</p><p class="source" style="margin-top:48px">Last updated December 16, 2026.</p></div></div>
+</main>
+<footer class="deep foot"><div class="wrap">
+<a class="wordmark" href="/en/">AFQ RESEARCH</a>
+<nav aria-label="Footer"><a href="/en/about/">About</a><a href="/en/disclaimer/">Disclaimer</a><a href="/en/terms/">Terms</a><a href="/en/privacy/">Privacy</a></nav>
+<p class="line">Research by Grant Jiao, CFA. Views my own, not investment advice. <a href="/en/disclaimer/">Disclaimer</a></p>
+</div></footer>
+<script>
+/* signed-in readers see "Dashboards" instead of "Sign in" (flag cookie set at sign-in; the session itself is HttpOnly) */
+if(/(?:^|;\s*)afq_in=1/.test(document.cookie)){var a=document.getElementById('signin');if(a){a.textContent='My dashboards';a.href='/en/app/';}}
+</script>
+</body>
+</html>

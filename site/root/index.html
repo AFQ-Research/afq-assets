@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFQ Research · 谷哥看美股</title>
+<meta name="description" content="AFQ Research (English) and 谷哥看美股 (中文): research on US markets by Grant Jiao, CFA.">
+<link rel="alternate" hreflang="en" href="https://afqresearch.com/en/">
+<link rel="alternate" hreflang="zh" href="https://afqresearch.com/cn/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;min-height:100svh}
+.door{position:relative;display:flex;flex-direction:column;justify-content:center;padding:8vh 7vw;text-decoration:none;transition:filter .2s}
+.door .in{max-width:440px}
+.tag{display:block;margin-bottom:28px;font:800 12px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:40px;padding:12px 20px;border-radius:2px;font:700 15px/1 Inter,system-ui,sans-serif}
+.foot{position:absolute;left:7vw;bottom:5vh;font:400 12px/1.4 Inter,system-ui,sans-serif}
+
+.en{background:#fbfaf7;color:#4a4a4a}
+.en .tag{color:#c0462b}
+.en h1{font:800 clamp(28px,3.4vw,44px)/1.1 Inter,system-ui,sans-serif;letter-spacing:.08em;color:#1c2b3a}
+.en p{margin-top:18px;font:400 18px/1.5 Inter,system-ui,sans-serif;max-width:30ch}
+.en .go{background:#1c2b3a;color:#fbfaf7}
+.en:hover .go{background:#0f1a25}
+.en .foot{color:#6e6a62}
+
+.cn{background:linear-gradient(90deg,rgba(16,15,13,.94) 0%,rgba(16,15,13,.82) 55%,rgba(16,15,13,.66) 100%),url(/floor.jpg) center 40%/cover no-repeat,#100f0d;color:#9a9282}
+.cn .tag{color:#c9a96a;letter-spacing:.3em}
+.cn h1{font:900 clamp(30px,3.6vw,48px)/1.2 "Noto Serif SC","Songti SC",serif;letter-spacing:.12em;color:#ece6d8}
+.cn p{margin-top:18px;font:400 17px/1.7 "Noto Sans SC","PingFang SC",sans-serif}
+.cn .go{border:1px solid #c9a96a;color:#c9a96a;font-family:"Noto Sans SC","PingFang SC",sans-serif;font-weight:400}
+.cn:hover .go{background:#c9a96a;color:#100f0d}
+.cn .foot{color:#6f685b;font-family:"Noto Sans SC",sans-serif}
+
+.door:focus-visible{outline:2px solid #1c2b3a;outline-offset:-6px}
+.cn:focus-visible{outline-color:#c9a96a}
+@media(max-width:760px){
+  body{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .door{padding:48px 28px 64px}
+  .foot{left:28px;bottom:22px}
+  .go{margin-top:28px}
+}
+</style>
+</head>
+<body>
+<a class="door en" href="/en/" lang="en">
+  <div class="in">
+    <span class="tag">English</span>
+    <h1>AFQ RESEARCH</h1>
+    <p>Daily charts on the data that moves markets, with a view.</p>
+    <span class="go">Enter <span aria-hidden="true">→</span></span>
+  </div>
+  <span class="foot">Research by Grant Jiao, CFA</span>
+</a>
+<a class="door cn" href="/cn/" lang="zh-CN">
+  <div class="in">
+    <span class="tag">中文</span>
+    <h1>谷哥看美股</h1>
+    <p>美股周报与全景看板：市场悲观时找机会，乐观时看风险。</p>
+    <span class="go">进入中文站 <span aria-hidden="true">→</span></span>
+  </div>
+  <span class="foot">北大硕士 / 美国 MBA / CFA</span>
+</a>
+</body>
+</html>

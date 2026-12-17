@@ -264,13 +264,25 @@ def main():
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)
         if data:
             open(os.path.join(d, 'data', 'latest.json'), 'w', encoding='utf-8').write(data)
+    site_ok = build_site()
     if bad:
         print('WARN(en): 英文版有中文未替换，这几页保留上一版：')
         for k, v in bad.items():
             print('  [%s] %d 处：%s' % (k, len(v), ' | '.join(x[:60] for x in v[:40])))
         return False
     print('en: 英文版 %d 页已生成' % len(out))
-    return True
+    return site_ok
+
+
+def build_site():
+    """英文网站 afqresearch.com/en/（公开页 site/en-site/、登录后看板 site/en-app/）跟着英文数据一起更新。出错只报 WARN，不影响中文版。"""
+    try:
+        import build_en_site
+        build_en_site.main()
+        return True
+    except Exception as e:
+        print('WARN(en-site): 英文网站未更新：%s' % e)
+        return False
 
 
 if __name__ == '__main__':

@@ -1,4 +1,28 @@
-# afqresearch.com 公开站点
+# afqresearch.com：一个域名，两个网站（2026-12-16 起）
+
+| 地址 | 归属 | 文件 | 代码 |
+|---|---|---|---|
+| `afqresearch.com/` | 两个入口（左英文、右中文） | `site/root/index.html` | `worker/index.js` |
+| `afqresearch.com/cn/` | 谷哥看美股：周报订阅页 | `site/home/`（照旧由 build_home.py / build_tiers.py 生成） | `worker/cn.js` |
+| `afqresearch.com/cn/dashboard/…` | 中文全景版看板（订阅者口令门禁） | `site/` 根下各看板（定时任务照旧写 `site/<看板>/`） | `worker/cn.js`：把 `/cn/dashboard/x` 映射到 `/x`，返回 HTML 时给站内绝对路径加前缀 |
+| `afqresearch.com/en/…` | AFQ Research 英文站公开页 | `site/en-site/`（`scripts/build_en_site.py` 生成） | `worker/en.js` |
+| `afqresearch.com/en/app/…` | 英文 Pro：登录后的完整看板 | `site/en-app/`（同上，英文全景页套纸色皮肤） | `worker/en.js`：用户名 + 密码 |
+| `dashboard.afqresearch.com` | 旧中文看板地址 | — | 浏览器访问 302 到 `/cn/dashboard/`（带上已有 cookie 里的口令）；非浏览器请求（定时任务 WebFetch、日历 .ics 订阅）照旧直接服务；`/en/…` 301 到英文站对应公开页 |
+
+- 两个站互不链接；cookie 分开：中文 `afq_sub`（Path=/cn/dashboard），英文 `afq_en`（Path=/en，HttpOnly）和 `afq_in`（只是显示用的标记）。
+- 旧链接：主域名上的 `/macro/ /fed/ /labor/ …` 301 到 `/cn/dashboard/…`；`/floor.jpg` `/share.jpg` 仍指向订阅页的图（订阅页 HTML 里用的是根路径）。
+- 以后的周报、欢迎信里的看板链接写 `https://afqresearch.com/cn/dashboard/<看板>/?k=<口令>`；旧的 dashboard 子域名链接也继续可用。
+
+## 英文站 /en/（设计指引：Claude Doc "AFQ Research website design guidelines"）
+- 生成：`python3 scripts/build_en_site.py`。build_en.py 每次结束时自动调用（build_tiers → build_en → build_en_site），所以各更新任务会顺带刷新英文站；出错只打印 WARN(en-site)，不影响中文版。
+- 公开页：首页、/en/dashboards/（四个监测页，每页只放标题读数和一两项读数，其余为锁定切片；公开页不请求完整数据）、/en/dashboards/record/（读数公开记录，全部公开）、/en/pro/、/en/about/、/en/disclaimer/、/en/terms/、/en/privacy/、/en/login/、/en/charts/。样式在 `site/en-site/assets/en.css`（tokens 与指引一致）。
+- 图表：`content/en/charts.json`（最新在前），图片放 `site/en-site/charts/img/`。有图之后首页首屏自动换成最新一张图，导航出现 Charts。字段：slug、date、kicker、title、subtitle、alt、image（/en/charts/img/…png）、image_url（og:image 用的完整网址）、source[{name,url}]、data_through、take、next_data、body{changed,compared,so_what,watch}、category（Macro/Sectors/Stocks）、pro_note。
+- Pro（登录后）：/en/app/ 首页 + 跨资产、流动性、通胀、读数记录，内容 = 英文全景版完整页面（纸色皮肤 + 左侧导航）。专业版深度内容（逐项依据、转向条件、解读）的英文化是下一阶段：需要各定时任务同时写英文文字。
+- 账号：Cloudflare 机密变量 `EN_USERS`（JSON，`python3 scripts/en_user.py <用户名>` 生成一条，加进去保存即生效；删掉一条，此人立即无法登录）和 `EN_SESSION_SECRET`。两者都不进仓库。没有设置时公开页照常，登录一律失败。
+- 本地预览：仓库根目录建 `.dev.vars`（已在 .gitignore），写 EN_USERS 和 EN_SESSION_SECRET，再 `wrangler dev`。
+- 注意：仓库是公开的时候，`site/en-app/` 和 `pro/` 在 GitHub 上谁都能看到；开始卖英文 Pro 之前要把仓库改成私有。
+
+# 以下为 2026-12-16 之前的说明（中文看板部分仍然有效；地址以上表为准）
 
 ## 主域名 afqresearch.com（2026-12-06 起由本 Worker 提供）
 - `site/home/index.html`：周报免费订阅页（单页）。设计稿在 Claude 画布"谷哥看美股 · 订阅页改版"，改版时先改画布再转成这个文件。
