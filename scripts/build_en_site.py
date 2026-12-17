@@ -168,6 +168,18 @@ def readings():
         R['macro'] = dict(title='AFQ Cross-Asset Monitor', short='Cross-asset stress', v='%.1f' % s['avg'], lv=s['level'], asof=s.get('asof') or M.get('asof'),
                           blurb='Credit, volatility, trend and the cycle, scored from 1 (calm) to 10 (extreme).',
                           h1='Cross-asset stress is %s.' % s['level'].lower(), raw=M)
+    F = load('fed')
+    if F:
+        v = F['index']['value']
+        R['fed'] = dict(title='AFQ Fed Watch', short='Hawk–dove', v='%.1f' % v, lv=F['index']['level'], asof=F.get('asof_speech') or F.get('asof'),
+                        blurb='Where FOMC members stand, from 0 (most dovish) to 100 (most hawkish), and what markets price.',
+                        h1='The Fed is %s.' % {'Hawkish lean': 'leaning hawkish', 'Dovish lean': 'leaning dovish'}.get(F['index']['level'], 'neutral'), raw=F)
+    B = load('labor')
+    if B:
+        v = B['index']['value']
+        R['labor'] = dict(title='AFQ Labor Monitor', short='Labor heat', v=sg(v), lv=B['index']['level'], asof=B.get('asof_week') or B.get('asof'),
+                          blurb='Eleven official labor indicators in one index, from −100 (cold) to +100 (overheating).',
+                          h1='The labor market is %s.' % B['index']['level'].lower(), raw=B)
     C = load('record')
     if C and C.get('rows'):
         R['record'] = dict(title='AFQ Public Record', short='Public record', v=str(len(C['rows'])), lv='weeks', asof=C['rows'][-1]['week'],
@@ -176,7 +188,7 @@ def readings():
     return R
 
 
-ORDER = ['macro', 'liquidity', 'inflation', 'record']
+ORDER = ['macro', 'liquidity', 'inflation', 'fed', 'labor', 'record']
 
 
 def card(k, r):
@@ -216,7 +228,7 @@ def build_home(R, CH):
 
 
 def build_dashboards(R, has):
-    body = ('<div class="wrap page"><p class="kicker">Dashboards</p><h1>Four monitors, one reading each in public.</h1>'
+    body = ('<div class="wrap page"><p class="kicker">Dashboards</p><h1>Five monitors and a public record, one reading each.</h1>'
             '<p class="sub">Each monitor turns official statistics and market data into one index. The public page shows the headline reading; the full monitor is in AFQ Pro.</p>'
             '<div class="cards">' + ''.join(card(k, R[k]) for k in ORDER if k in R) + '</div></div>')
     page('/dashboards/', 'Dashboards · AFQ Research', 'AFQ monitors for cross-asset stress, liquidity, inflation and a public record of readings.', 'dashboards', body, has, proband=True)
@@ -289,6 +301,39 @@ def build_dashboards(R, has):
                 '</div></div>')
         page('/dashboards/macro/', 'Cross-asset stress is %s · AFQ Cross-Asset Monitor' % r['lv'].lower(), r['blurb'], 'dashboards', body, has, proband=True)
 
+    # ---- Fed
+    if 'fed' in R:
+        r, F = R['fed'], R['fed']['raw']
+        P = F.get('policy') or {}
+        pth = (F.get('path') or [{}])[0]
+        th = (f'<div class="tile"><div class="l">Policy range</div><div class="n">{E(P.get("range") or "—")}</div><div class="s">Last decision: {E(P.get("last_action") or "—")}, {E(d_long(P.get("last_meeting")))}</div></div>'
+              f'<div class="tile"><div class="l">Next decision</div><div class="n">{E(d_long(P.get("next_meeting")))}</div><div class="s">{pth.get("prob", "—")}% chance of a hike priced</div></div>')
+        body = (f'<div class="wrap page"><div class="split"><div><p class="kicker">AFQ Fed Watch<span class="date">{E(d_long(r["asof"]))}</span></p>'
+                f'<h1>{E(r["h1"])}</h1><p class="sub">AFQ Hawk–Dove Index, from 0 (most dovish) to 100 (most hawkish): every policy statement by FOMC participants, scored and averaged.</p>'
+                f'<div class="reading"><span class="v">{E(r["v"])}</span><span class="lv">{E(r["lv"])}</span><span class="scale">out of 100</span></div><div class="tiles">{th}</div>'
+                + locked('The full Fed monitor', 'The take, every official on the hawk–dove spectrum with their latest view, recent statements, market pricing by meeting, FOMC decisions and the Beige Book.') +
+                '<p class="source" style="margin-top:16px">Sources: Federal Reserve, regional Federal Reserve Banks, CME fed funds futures. Not investment advice.</p></div>'
+                + margin([('Next data', '<p>Statements: scored as they happen</p><p>Market pricing: every market day</p>'),
+                          ('In AFQ Pro', '<ul><li>The take</li><li>19 officials, scored, with their latest view</li><li>Pricing for each meeting</li><li>Decisions, minutes and Beige Book</li></ul>')]) + '</div></div>')
+        page('/dashboards/fed/', '%s · AFQ Fed Watch' % r['h1'].rstrip('.'), r['blurb'], 'dashboards', body, has, proband=True)
+
+    # ---- labor
+    if 'labor' in R:
+        r, B = R['labor'], R['labor']['raw']
+        tl = [t for t in B.get('tiles', []) if t.get('k') in ('ur', 'icsa')]
+        def lt(t):
+            v = t.get('value')
+            return ('%.1f%%' % v) if t['unit'] == '%' else ('%sK' % format(int(round(v)), ','))
+        th = ''.join(f'<div class="tile"><div class="l">{E(t["label"])}</div><div class="n">{E(lt(t))}</div><div class="s">{E(t.get("sub") or "")}</div></div>' for t in tl)
+        body = (f'<div class="wrap page"><div class="split"><div><p class="kicker">AFQ Labor Monitor<span class="date">{E(d_long(r["asof"]))}</span></p>'
+                f'<h1>{E(r["h1"])}</h1><p class="sub">AFQ Labor Heat Index, from −100 (cold) to +100 (overheating): job growth, jobless claims, openings and turnover, and wages.</p>'
+                f'<div class="reading"><span class="v">{E(r["v"])}</span><span class="lv">{E(r["lv"])}</span><span class="scale">Positive = running hotter</span></div><div class="tiles">{th}</div>'
+                + locked('The full labor monitor', 'The take, all eleven inputs and four groups, payrolls and unemployment history, private surveys, and what would change each group.') +
+                '<p class="source" style="margin-top:16px">Sources: BLS, US Department of Labor, Federal Reserve Banks of Atlanta and Chicago, private surveys. Not investment advice.</p></div>'
+                + margin([('Next data', '<p>Jobless claims: Thursdays, 8:30 ET</p><p>Jobs report: first Friday of the month</p>'),
+                          ('In AFQ Pro', '<ul><li>The take</li><li>Eleven inputs in four groups</li><li>Private surveys as a cross-check</li><li>What would change each group</li></ul>')]) + '</div></div>')
+        page('/dashboards/labor/', '%s · AFQ Labor Monitor' % r['h1'].rstrip('.'), r['blurb'], 'dashboards', body, has, proband=True)
+
     # ---- public record: fully public (the point is that anyone can check it)
     if 'record' in R:
         r, C = R['record'], R['record']['raw']
@@ -325,7 +370,7 @@ def build_pro(has):
 <h3>Liquidity Monitor</h3><p>The AFQ Liquidity Index with its three parts, six readings, history since 2021, and the Fed and Treasury events that add or drain reserves.</p>
 <h3>Inflation Monitor</h3><p>Nowcasts for the next CPI and PCE with their typical misses, the Inflation Direction Index and its three parts, fourteen inputs, and early warnings from regional Fed surveys.</p>
 <h3>Public Record</h3><p>Every weekly reading since the record began. This one stays public.</p>
-<p>Every monitor comes with the take and the conditions that would change the reading, written for each update. Fed and labor market monitors are next.</p>
+<h3>Fed Watch</h3><p>Every FOMC participant on the hawk–dove spectrum with their latest view, recent statements, market pricing for each meeting, decisions and the Beige Book.</p><h3>Labor Monitor</h3><p>Eleven official indicators in four groups, private surveys as a cross-check, and what would change each group.</p><p>Every monitor comes with the take and the conditions that would change the reading, written for each update.</p>
 <h2>How access works</h2>
 <p>AFQ Pro opens to a small group first. Accounts are issued individually, with a username and password. Pricing will be announced before general sign-up opens.</p>
 <h2>Questions</h2>
@@ -548,7 +593,7 @@ def main():
     build_legal(has)
     build_login(has)
     build_charts(CH)
-    n = len([k for k in ('macro', 'stress', 'liquidity', 'inflation') if os.path.exists(os.path.join(APP, k, 'index.html'))])
+    n = len([k for k in ('macro', 'stress', 'liquidity', 'inflation', 'fed', 'labor') if os.path.exists(os.path.join(APP, k, 'index.html'))])
     print('en-site: public pages built (%d readings, %d charts); en-app: %d monitors' % (len(R), len(CH), n))
     return True
 

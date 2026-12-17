@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Labor · AFQ Pro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111a2c'/%3E%3Ctext x='32' y='41' font-size='24' text-anchor='middle' font-weight='800' fill='%23fbfaf7' font-family='Inter,Arial,sans-serif'%3EAFQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Newsreader:ital,opsz,wght@1,6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/en/assets/en.css">
+<link rel="stylesheet" href="/en/app/assets/app.css">
+<script src="/en/app/assets/app.js"></script>
+</head>
+<body>
+<main class="app">
+<div class="top"><div><p class="kicker">AFQ Labor Monitor</p><h1 id="h1">Labor</h1>
+<p class="sub">Eleven official labor indicators in four groups, combined into one index from −100 (cold) to +100 (overheating), plus private surveys as a cross-check.</p></div>
+<p class="asof" id="asof"></p></div>
+<div class="take" id="take"></div>
+<div id="body"></div>
+</main>
+<script>
+AFQ.shell('labor');
+AFQ.load().then(d => {
+  const $ = AFQ.$, I = d.index, esc = AFQ.esc;
+  $('h1').textContent = d.headline || `The labor market is ${I.level.toLowerCase()}.`;
+  $('asof').innerHTML = `Weekly claims ${AFQ.short(d.asof_week)}<br>Monthly data ${AFQ.month(d.asof_month)} · JOLTS ${AFQ.month(d.asof_jolts)}`;
+  AFQ.take($('take'), d);
+  const fmt = (v, u) => v == null ? '—' : u === 'K' ? AFQ.n(v, Math.abs(v) < 100 && v % 1 ? 1 : 0) + 'K' : u === '%' ? AFQ.n(v, 1) + '%' : u === 'x' ? AFQ.n(v, 2) + 'x' : u === 'pp' ? AFQ.n(v, 1) + ' pp' : AFQ.n(v, Math.abs(v) >= 1000 ? 0 : 2);
+  const mo = p => /^\d{4}-\d\d$/.test(p || '') ? AFQ.month(p) : /^\d{4}-\d\d-\d\d$/.test(p || '') ? AFQ.short(p) : esc(p || '');
+  let h = `<section class="sec"><header><h2>AFQ Labor Heat Index</h2><span class="note">Job growth, claims, openings and turnover, wages</span></header><div class="grid2"><div>
+    <div class="big"><span class="v">${AFQ.sg(I.value)}</span><span class="lv">${esc(I.level)}</span><span class="meta">Prior ${AFQ.sg(I.prev)} (${AFQ.short(I.prev_date)}) · 3-month change ${AFQ.sg(I.chg_3m)}</span></div>
+    <div class="scale rev" id="sc"></div><div class="scale-l"><span>−100 cold</span><span>0</span><span>+100 overheating</span></div>
+    <p class="source" style="margin-top:10px">Bands: below −50 cold · −50 to −20 cooling · −20 to +20 balanced · +20 to +50 running hot · above +50 overheating</p></div>
+    <div>${d.pillars.map(p => { const w = Math.abs(p.score) / 2; return `<div class="bar2"><span>${esc(p.name || '')}</span><span class="track"><span class="mid"></span><span class="fill ${p.score > 0 ? 'neg' : ''}" style="left:${p.score < 0 ? 50 - w : 50}%;width:${w}%"></span></span><span class="n">${AFQ.sg(p.score)}</span></div>`; }).join('')}</div></div></section>`;
+  h += `<section class="sec"><header><h2>Readings</h2></header><div class="grid3">${d.tiles.map(t => `<div class="cell"><div class="l">${AFQ.txt(t.label)}</div><div class="n">${t.k === 'nfp' ? AFQ.sg(t.value, 0) + 'K' : fmt(t.value, t.unit)}</div><div class="s">${esc(t.sub || '')}</div><div class="d">${mo(t.period)}</div></div>`).join('')}</div>
+    ${d.next_nfp && d.next_nfp.note ? `<p class="source" style="margin-top:12px">${esc(d.next_nfp.note)}</p>` : ''}</section>`;
+  h += `<section class="sec"><header><h2>The eleven inputs</h2><span class="note">Each scored −100 (cold) to +100 (hot)</span></header><div class="tblwrap"><table class="tbl"><thead><tr><th class="l">Indicator</th><th>Latest</th><th>Score</th><th>Period</th></tr></thead><tbody>${
+    d.pillars.map(p => `<tr><td class="l" colspan="4" style="font-weight:700;color:var(--ink);background:var(--paper)">${esc(p.name || '')} <span class="source">${AFQ.sg(p.score)}</span></td></tr>` +
+      p.items.map(i => `<tr><td class="l">${AFQ.txt(i.name)}</td><td>${fmt(i.value, i.unit)}</td><td><b class="${i.score > 20 ? 'c-down' : i.score < -20 ? 'c-up' : 'c-flat'}">${AFQ.sg(i.score)}</b></td><td>${mo(i.period)}</td></tr>`).join('')).join('')}</tbody></table></div></section>`;
+  h += `<section class="sec"><header><h2>Payrolls and unemployment</h2></header><div class="grid2"><div>
+    <div class="tblwrap"><table class="tbl" style="margin-top:0"><thead><tr><th class="l">Month</th><th>Payrolls</th><th>3-month avg</th></tr></thead><tbody>${d.nfp.slice().reverse().map(x => `<tr><td class="l">${AFQ.month(x[0])}</td><td>${AFQ.sg(x[1], 0)}K</td><td>${AFQ.sg(x[2], 0)}K</td></tr>`).join('')}</tbody></table></div></div>
+    <div><h3 style="font-size:16px;margin-bottom:8px">Unemployment rate</h3><div id="uc"></div></div></div></section>`;
+  h += `<section class="sec"><header><h2>Private surveys</h2><span class="note">A cross-check on the official data</span></header><div class="tblwrap"><table class="tbl"><thead><tr><th class="l">Survey</th><th>Latest</th><th>Prior</th><th>Period</th></tr></thead><tbody>${d.alt.map(a => `<tr><td class="l wrap">${AFQ.txt(a.label)}</td><td><b class="c-ink">${fmt(a.value, a.unit)}</b></td><td>${fmt(a.prev, a.unit)}</td><td>${mo(a.period)}</td></tr>`).join('')}</tbody></table></div></section>`;
+  h += `<section class="sec"><header><h2>What would change each group</h2></header><div class="turns">${d.turns.map(t => `<div class="blk"><h4>${esc(t.name || '')}</h4><p><b class="c-ink">Cooler:</b> ${AFQ.txt(t.cold)}</p><p style="margin-top:6px"><b class="c-ink">Hotter:</b> ${AFQ.txt(t.hot)}</p></div>`).join('')}</div></section>`;
+  h += `<section class="sec"><header><h2>Index history</h2><span class="note">Monthly since 2021</span></header><div id="hc"></div></section>`;
+  if ((d.watch || []).length) h += `<section class="sec"><header><h2>Watch</h2></header><div class="tblwrap"><table class="tbl" style="max-width:640px"><tbody>${d.watch.map(w => `<tr><td class="l">${esc(w.date)}</td><td class="l">${esc(w.event)}</td></tr>`).join('')}</tbody></table></div></section>`;
+  h += `<section class="sec"><details><summary class="source" style="cursor:pointer">Method and sources</summary><div class="prose" style="font-size:15px">
+    <p>Each indicator is scored against its own history from −100 (cold) to +100 (hot); group scores average their indicators and the index averages the four groups. Private surveys are shown for context and do not enter the index.</p>
+    <p>Sources: BLS (payrolls, unemployment, JOLTS, ECI, average hourly earnings), US Department of Labor (jobless claims), Federal Reserve Banks of Atlanta and Chicago, The Conference Board, NFIB, Challenger, Gray &amp; Christmas, Revelio Labs. Not investment advice.</p></div></details></section>`;
+  $('body').innerHTML = h;
+  AFQ.marker($('sc'), I.value, -100, 100);
+  const uv = d.ur.map(x => x[1]);
+  AFQ.line($('uc'), d.ur.map(x => [x[0], x[1]]), { lo: Math.floor(Math.min(...uv) * 2) / 2 - 0.5, hi: Math.ceil(Math.max(...uv) * 2) / 2 + 0.5, h: 240, label: 'Unemployment rate', fmtY: v => v.toFixed(1) + '%' });
+  AFQ.line($('hc'), d.hist, { lo: -100, hi: 100, ticks: [-100, -50, -20, 20, 50, 100], zero: true, h: 260, label: 'Labor Heat Index history',
+    bands: [[50, 100, 'rgba(181,84,60,.08)'], [-100, -50, 'rgba(47,79,111,.07)']], fmtY: v => AFQ.sg(v) });
+}).catch(e => { console.error(e); AFQ.fail(); });
+</script>
+</body>
+</html>

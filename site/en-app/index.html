@@ -25,7 +25,9 @@ AFQ.shell('');
 const B = [['macro', 'AFQ Cross-Asset Monitor', d => [`${d.panel.filter(p => p.score <= -30).length} of 4`, 'bearish or risk-elevated']],
   ['stress', 'AFQ Stress Score', d => [AFQ.n(d.summary.avg, 1), d.summary.level]],
   ['liquidity', 'AFQ Liquidity Index', d => [AFQ.sg(d.index.value), d.index.level]],
-  ['inflation', 'AFQ Inflation Direction Index', d => [AFQ.sg(d.index.value), d.index.level]]];
+  ['inflation', 'AFQ Inflation Direction Index', d => [AFQ.sg(d.index.value), d.index.level]],
+  ['fed', 'AFQ Hawk–Dove Index', d => [AFQ.n(d.index.value, 1), d.index.level]],
+  ['labor', 'AFQ Labor Heat Index', d => [AFQ.sg(d.index.value), d.index.level]]];
 Promise.all(B.map(([k]) => fetch(`/en/app/${k}/data/latest.json`, { cache: 'no-cache' }).then(r => r.json()).catch(() => null))).then(all => {
   let latest = '';
   AFQ.$('cards').innerHTML = B.map(([k, name, f], i) => {

@@ -2,7 +2,7 @@
 (function () {
   const NAV = [
     ['', 'Overview'], ['macro', 'Cross-Asset'], ['stress', 'Stress'], ['liquidity', 'Liquidity'], ['inflation', 'Inflation'],
-    ['fed', 'Fed', 1], ['labor', 'Labor', 1]
+    ['fed', 'Fed'], ['labor', 'Labor']
   ];
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

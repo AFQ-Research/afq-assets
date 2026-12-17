@@ -7,7 +7,7 @@ They never show Chinese and are not translations of the Chinese pages:
 - Commentary (headline, the take, what would change the reading, event notes) is written in English by the update
   tasks into content/en/text/<board>.json, from the data, for a US reader. Missing commentary shows "Update pending".
 
-Boards: macro (Cross-Asset), stress, liquidity, inflation. Fed and labor come later.
+Boards: macro (Cross-Asset), stress, liquidity, inflation, fed, labor.
 Run: python3 scripts/build_en_pro.py   (build_tiers.py calls it; build_en_site.py runs after it)
 Exit is never fatal for the Chinese site: errors print WARN(en-pro) and leave the previous English file in place.
 """
@@ -326,7 +326,163 @@ def macro():
     return out
 
 
-BOARDS = {'macro': macro, 'stress': stress, 'liquidity': liquidity, 'inflation': inflation}
+# ---------------------------------------------------------------- fed
+CITY = {'克利夫兰': 'Cleveland', '圣路易斯': 'St. Louis', '堪萨斯城': 'Kansas City', '旧金山': 'San Francisco', '明尼阿波利斯': 'Minneapolis',
+        '波士顿': 'Boston', '纽约': 'New York', '芝加哥': 'Chicago', '费城': 'Philadelphia', '达拉斯': 'Dallas', '里士满': 'Richmond', '亚特兰大': 'Atlanta'}
+ROLE = {'主席': 'Chair', '副主席': 'Vice Chair', '监管副主席': 'Vice Chair for Supervision', '理事': 'Governor', '理事（3 月前为主席）': 'Governor (Chair until March)'}
+SPEECH_TYPE = {'讲话': 'Speech', '采访': 'Interview', '记者会': 'Press conference', '社交媒体': 'Social media', '反对票': 'Dissent', '反对票声明': 'Dissent statement'}
+BEIGE = {'整体活动': 'Overall activity', '消费': 'Consumer spending', '就业': 'Employment', '工资': 'Wages', '物价': 'Prices', '展望': 'Outlook'}
+FED_LEVEL = [(0, 40, 'Dovish lean'), (40, 60, 'Neutral'), (60, 101, 'Hawkish lean')]
+
+
+def role_en(r):
+    r = r or ''
+    if r in ROLE:
+        return ROLE[r]
+    m = re.match(r'^(.+?)联储(临时)?主席(、FOMC 副主席)?$', r)
+    if m and m.group(1) in CITY:
+        return '%sPresident, %s Fed%s' % ('Interim ' if m.group(2) else '', CITY[m.group(1)], '; FOMC Vice Chair' if m.group(3) else '')
+    m = re.match(r'^(.+?)联储$', r)
+    if m and m.group(1) in CITY:
+        return '%s Fed' % CITY[m.group(1)]
+    return None
+
+
+def action_en(a):
+    a = a or ''
+    m = re.match(r'^(加息|降息) ?(\d+) ?bp', a)
+    if m:
+        return '%s %sbp' % ('Hike' if m.group(1) == '加息' else 'Cut', m.group(2))
+    if a.startswith('维持'):
+        return 'Hold'
+    return None
+
+
+def vote_en(v):
+    m = re.search(r'(\d+) ?比 ?(\d+)', v or '')
+    return '%s–%s' % (m.group(1), m.group(2)) if m else None
+
+
+def fed():
+    d = load(os.path.join(PRO, 'fed', 'data', 'latest.json'))
+    t = text('fed')
+    I = d['index']
+    P = d.get('policy') or {}
+    la = P.get('last_action') or ''
+    people_t = t.get('people') or {}
+    people = [dict(name=p['name'], role=role_en(p.get('role')), v26=p.get('v26'), v27=p.get('v27'), score=p.get('score'), date=p.get('date'),
+                   url=p.get('url'), stale=p.get('stale'), gist=en_text(people_t, p['name'])) for p in d.get('people', [])]
+    sp_t = t.get('speech') or {}
+    speech = []
+    for x in d.get('speech', []):
+        date, name, inst, voter, score, typ, _g, url = (x + [None] * 8)[:8]
+        speech.append(dict(date=date, name=name, role=role_en(inst), voter=voter, score=score, type=SPEECH_TYPE.get(typ), url=url,
+                           gist=en_text(sp_t, '%s|%s' % (date, name))))
+    meet_t = t.get('meetings') or {}
+    meet = [dict(date=m['date'], decision=action_en(m.get('decision')), range=m.get('range'), vote=vote_en(m.get('vote')),
+                 dissent=None if m.get('dissent') in (None, '无') else en_text(meet_t, m['date'], 'dissent'),
+                 gist=en_text(meet_t, m['date'], 'gist')) for m in d.get('meet', [])]
+    bg = d.get('beige') or {}
+    bt = (t.get('beige') or {})
+    beige = dict(date=bg.get('date'), url=bg.get('url'), current=bt.get('date') == bg.get('date'),
+                 rows=[dict(name=BEIGE.get(r[0]), tone=r[1], text=en_text(bt.get('rows') or {}, BEIGE.get(r[0], '')) if bt.get('date') == bg.get('date') else None) for r in bg.get('rows', [])])
+    v = I['value']
+    out = dict(board='fed', asof=d.get('updated'), asof_market=d.get('asof_market'), asof_speech=d.get('asof_speech'),
+               policy=dict(range=P.get('range'), effr=P.get('effr'), chair=P.get('chair'), last_meeting=P.get('last_meeting'),
+                           last_action=action_en(la), last_vote=vote_en(la), next_meeting=P.get('next_meeting')),
+               index=dict(value=v, level=level(v, FED_LEVEL), lo=I.get('lo'), hi=I.get('hi'), n=I.get('n'), prev30=I.get('prev30'), chg30=I.get('chg30'), date=I.get('date')),
+               hist=d.get('hist', []), cycles=d.get('cycles', []),
+               fomc=[dict(date=f[0], action=action_en(f[1]), upper=f[2]) for f in d.get('fomc', [])],
+               people=people, tally26=d.get('tally26'), tally27=d.get('tally27'), speech=speech,
+               path=d.get('path', []), fut=d.get('fut', []), meet=meet, beige=beige,
+               watch=[dict(date=w[0], event=w[1]) for w in (t.get('watch') or []) if isinstance(w, list) and len(w) == 2 and not CJK.search(w[1])],
+               headline=en_text(t, 'headline'), take=en_text(t, 'take'), pricing=en_text(t, 'pricing'), text_asof=t.get('asof'))
+    return out
+
+
+# ---------------------------------------------------------------- labor
+LAB_BAND = {'过热': 'Overheating', '偏热': 'Running hot', '温和': 'Balanced', '偏冷': 'Cooling', '过冷': 'Cold'}
+LAB_PILLAR = {'jobs': 'Job growth', 'front': 'Jobless claims', 'flow': 'Openings and turnover', 'wage': 'Wages'}
+LAB_ITEM = {'nfp_3m': ('Payrolls, 3-month avg', 'K'), 'sahm': ('Sahm rule, real time', ''), 'epop': ('Employment rate, ages 25–54', '%'),
+            'icsa_4w': ('Initial claims, 4-week avg', 'K'), 'ccsa': ('Continuing claims', 'K'), 'vu': ('Job openings per unemployed', 'x'),
+            'quits': ('Quits rate', '%'), 'hires': ('Hires rate', '%'), 'atl_wage': ('Atlanta Fed wage tracker', '%'),
+            'ahe_yoy': ('Average hourly earnings, y/y', '%'), 'eci_yoy': ('Employment cost index, y/y', '%')}
+LAB_TILE = {'nfp': 'Payrolls, monthly change', 'ur': 'Unemployment rate', 'sahm': 'Sahm rule, real time', 'icsa': 'Initial claims, 4-week avg',
+            'ccsa': 'Continuing claims', 'vu': 'Job openings per unemployed'}
+LAB_ALT = [('Conference Board', 'Conference Board labor differential (jobs plentiful minus hard to get)', 'pp'),
+           ('NFIB 难以填补', 'NFIB: share of firms with hard-to-fill openings', '%'),
+           ('NFIB 未来三个月', 'NFIB: hiring plans, next 3 months (net)', '%'),
+           ('Challenger', 'Challenger announced job cuts', ''),
+           ('Revelio', 'Revelio Labs private payroll estimate', 'K'),
+           ('Chicago Fed', 'Chicago Fed real-time unemployment forecast', '%')]
+
+
+def lab_val(unit, v):
+    if v is None:
+        return v, unit
+    if unit == '万人':
+        return v * 10, 'K'
+    if unit == '千人':
+        return v, 'K'
+    if unit == '倍':
+        return v, 'x'
+    if unit == '百分点':
+        return v, 'pp'
+    if unit == '人':
+        return v, ''
+    return v, unit
+
+
+def labor():
+    d = load(os.path.join(PRO, 'labor', 'data', 'latest.json'))
+    t = text('labor')
+    I = d['index']
+    pillars = []
+    for p in d.get('pillars', []):
+        items = []
+        for i in p.get('items', []):
+            name, unit = LAB_ITEM.get(i['key'], (None, None))
+            v, _u = lab_val(i.get('unit'), i.get('value'))
+            items.append(dict(key=i['key'], name=name, unit=unit, value=v, score=i.get('score'), period=i.get('period')))
+        pillars.append(dict(key=p['key'], name=LAB_PILLAR.get(p['key']), score=p.get('score'), items=items))
+    tiles = []
+    for x in d.get('tiles', []):
+        v, u = lab_val(x.get('unit'), x.get('value'))
+        s = x.get('sub') or ''
+        sub = None
+        k = x['k']
+        if k == 'nfp':
+            m = re.search(r'([+\-−]?[\d.]+)', s); sub = '3-month avg %sK' % m.group(1) if m else None
+        elif k == 'ur':
+            m = re.search(r'([+\-−]?[\d.]+)$', s); sub = '%s pp vs prior month' % m.group(1).replace('-', '−') if m else None
+        elif k == 'sahm':
+            sub = '0.50 signals recession'
+        elif k in ('icsa', 'ccsa'):
+            m = re.search(r'([+\-−]?[\d.]+%)', s); sub = '%s above 52-week low' % m.group(1) if m else None
+        elif k == 'vu':
+            sub = '1.0 = supply and demand roughly balanced'
+        tiles.append(dict(k=k, label=LAB_TILE.get(k), value=v, unit=u, sub=sub, period=x.get('period')))
+    alt = []
+    for a in d.get('alt', []):
+        lab = next((n for key, n, _ in LAB_ALT if key in (a.get('label') or '')), None)
+        v, u = lab_val(a.get('unit'), a.get('value'))
+        pv, _ = lab_val(a.get('unit'), a.get('prev'))
+        alt.append(dict(label=lab, value=v, prev=pv, unit=u, period=a.get('period'), tone=a.get('tone')))
+    tt = t.get('turns') or {}
+    turns = [dict(key=x['key'], name=LAB_PILLAR.get(x['key']), cold=en_text(tt, x['key'], 'cold'), hot=en_text(tt, x['key'], 'hot')) for x in d.get('turns', [])]
+    nn = d.get('next_nfp') or {}
+    v = I['value']
+    out = dict(board='labor', asof=d.get('updated'), asof_week=d.get('asof_week'), asof_month=d.get('asof_month'), asof_jolts=d.get('asof_jolts'),
+               index=dict(value=v, level=LAB_BAND.get(I.get('band')) or level(v, [(-101, -50, 'Cold'), (-50, -20, 'Cooling'), (-20, 20, 'Balanced'), (20, 50, 'Running hot'), (50, 101, 'Overheating')]),
+                          prev=(I.get('prev') or {}).get('value'), prev_date=(I.get('prev') or {}).get('date'), chg_3m=I.get('chg_3m')),
+               pillars=pillars, tiles=tiles, alt=alt, hist=d.get('hist', []), nfp=d.get('nfp', []), ur=d.get('ur', []), turns=turns,
+               next_nfp=dict(value=nn.get('value'), unit='K', note=en_text(t, 'next_nfp')),
+               watch=[dict(date=w[0], event=w[1]) for w in (t.get('watch') or []) if isinstance(w, list) and len(w) == 2 and not CJK.search(w[1])],
+               headline=en_text(t, 'headline'), take=en_text(t, 'take'), text_asof=t.get('asof'))
+    return out
+
+
+BOARDS = {'macro': macro, 'stress': stress, 'liquidity': liquidity, 'inflation': inflation, 'fed': fed, 'labor': labor}
 
 
 def main():

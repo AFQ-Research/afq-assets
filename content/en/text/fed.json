@@ -1,0 +1,85 @@
+{
+  "asof": "2026-12-14",
+  "headline": "The Fed is still leaning hawkish, and markets agree on January.",
+  "take": "The index sits at 69, with every scored official at 50 or higher. Futures put an 82% chance on a January hike. The debate is how many more, not whether.",
+  "pricing": "January carries an 82% chance of another 25bp hike and March 71%. By September, futures price about 50bp in total, roughly two hikes. Near-term odds firmed while the peak and later meetings moved slightly lower.",
+  "people": {
+    "Michelle Bowman": "Backed the October pause. Further tightening has to be weighed against the cost to rate-sensitive sectors; December depends on the data.",
+    "Jerome Powell": "Higher energy prices will lift near-term inflation, but the effect is uncertain. Next steps depend on the data.",
+    "Anna Paulson": "Prefers a gradual pace of hikes.",
+    "Philip Jefferson": "AI investment is lifting demand and prices. Policy hinges on whether inflation expectations drift; no view on size.",
+    "John Williams": "Inflation must return to 2% in a timely and lasting way, which needs sustained policy pressure. Opposed a 50bp move.",
+    "Thomas Barkin": "Favors a steady approach; whether and when to hike again depends on the data. Expects broad price increases from firms in the first quarter.",
+    "Susan Collins": "The direction is up, but she will not say how far or how fast. Higher rates hurt housing affordability.",
+    "Neel Kashkari": "Inflation is still too high. Two unanimous hikes show resolve; did not give his own count of further hikes.",
+    "Kevin Warsh": "Called the hike a withdrawal of the second dose of easing. Inflation must fall clearly and quickly enough; no signal for January.",
+    "Michael Barr": "Inflation has been too high for too long.",
+    "Mary Daly": "Leans toward more hikes; firms are more willing to pass costs on to consumers.",
+    "Jeffrey Schmid": "Has joined the camp favoring further hikes.",
+    "Beth Hammack": "Several small hikes in a row are reasonable.",
+    "Alberto Musalem": "Several more hikes are needed by spring. Financial conditions are not tight; last week's stock decline did not tighten them enough.",
+    "Austan Goolsbee": "Supported the December hike. Services inflation is troubling and the situation may need a more aggressive path, depending on inflation.",
+    "Christopher Waller": "Backed 25bp only because a January follow-up was signaled. Sees room for several more, and more if inflation does not fall.",
+    "Lisa Cook": "Hikes so far are not enough; at least two or three more. Inflation is broadening, and the main risk is unanchored expectations.",
+    "Lorie Logan": "At least two more 25bp hikes, and the winter pace can be faster than the fall."
+  },
+  "speech": {
+    "2026-11-18|Neel Kashkari": "Markets price more hikes than officials expect; keeping inflation expectations anchored is essential.",
+    "2026-11-19|Austan Goolsbee": "Inflation is uncomfortably high and the AI boom adds overheating risk. All options are on the table.",
+    "2026-11-19|Philip Jefferson": "AI investment is pushing up demand and prices; policy depends on whether expectations drift. No view on the size of moves.",
+    "2026-11-20|Lisa Cook": "Holding still is also a choice: the longer the wait, the more hikes later. Financial conditions are loose.",
+    "2026-11-23|John Williams": "Inflation has to come back to 2% in a timely and lasting way; opposed a 50bp step.",
+    "2026-12-09|Kevin Warsh": "The hike removes a second dose of easing. Inflation needs to fall clearly and fast enough; no guidance for January.",
+    "2026-12-11|Austan Goolsbee": "Supported the December hike. Services prices are troubling; the path may need to be steeper if inflation does not cool.",
+    "2026-12-11|Christopher Waller": "Agreed to 25bp because a January hike was signaled. Room for several more, and more if inflation does not fall.",
+    "2026-12-11|Lisa Cook": "Hikes so far are not enough; expects two or three more. Inflation is spreading; unanchored expectations are the main worry.",
+    "2026-12-11|Thomas Barkin": "Steady as she goes; the timing of further hikes depends on data. Expects widespread price increases in the first quarter.",
+    "2026-12-13|Neel Kashkari": "Inflation is still too high. Two unanimous hikes signal resolve; no personal forecast for more.",
+    "2026-12-14|Alberto Musalem": "More hikes are needed into spring. Financial conditions are not restrictive; last week's equity selloff was not enough tightening."
+  },
+  "meetings": {
+    "2026-12-09": {
+      "gist": "Raised the range 25bp to 4.00%–4.25%, unanimously. The statement described strong growth, resilient spending and still-elevated inflation, with no guidance on the path. The median dot for end-2027 rose to 4.6% from 4.1%, implying two more hikes next year; 8 of 18 projected three. 2027 core PCE was revised up to 2.7%. Interest on reserves is 4.15% and the standing repo rate 4.25%. Minutes are expected Dec 30."
+    },
+    "2026-10-28": {
+      "gist": "Held the range at 3.75%–4.00%. The statement said more information was needed. Minutes showed nearly all officials expected a December hike and two raised the idea of 50bp; most worried inflation would persist after oil, tariffs and AI investment effects fade.",
+      "dissent": "Cook and Hammack, who preferred a 25bp hike"
+    },
+    "2026-09-16": {
+      "gist": "Raised the range 25bp to 3.75%–4.00% to bring inflation back to 2% faster."
+    }
+  },
+  "beige": {
+    "date": "2026-11-25",
+    "rows": {
+      "Overall activity": "Eight of twelve districts reported slight to modest growth and four were flat; none declined. Industrial demand offset weak consumer and housing-related manufacturing. Construction fell on higher borrowing and building costs, and loan demand was soft.",
+      "Consumer spending": "Little changed. Households are price-sensitive and choosier on discretionary items; auto sales softened on high gas prices and rates.",
+      "Employment": "Edged up. Most hiring is replacement; many firms hesitate given uncertainty and weaker consumers. Skilled roles remain hard to fill.",
+      "Wages": "Grew moderately, a bit faster than last time, concentrated in hard-to-fill roles and driven by cost-of-living adjustments and benefit costs.",
+      "Prices": "Rose moderately, as before. Energy, freight, health care, insurance and tariff-related costs are the pressure points. Input costs are rising faster than selling prices, and firms expect both to keep climbing.",
+      "Outlook": "Most districts expect slight to modest growth ahead."
+    }
+  },
+  "watch": [
+    [
+      "Dec 23",
+      "November PCE"
+    ],
+    [
+      "Dec 30",
+      "FOMC minutes (expected)"
+    ],
+    [
+      "Jan 8",
+      "December jobs report"
+    ],
+    [
+      "Jan 13",
+      "December CPI"
+    ],
+    [
+      "Jan 27",
+      "FOMC decision and press conference"
+    ]
+  ]
+}

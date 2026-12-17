@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fed Watch · AFQ Pro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111a2c'/%3E%3Ctext x='32' y='41' font-size='24' text-anchor='middle' font-weight='800' fill='%23fbfaf7' font-family='Inter,Arial,sans-serif'%3EAFQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Newsreader:ital,opsz,wght@1,6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/en/assets/en.css">
+<link rel="stylesheet" href="/en/app/assets/app.css">
+<script src="/en/app/assets/app.js"></script>
+</head>
+<body>
+<main class="app">
+<div class="top"><div><p class="kicker">AFQ Fed Watch</p><h1 id="h1">The Fed</h1>
+<p class="sub">Where FOMC members stand, what markets price for each meeting, and what the latest statements and Beige Book say. The AFQ Hawk–Dove Index runs from 0 (most dovish) to 100 (most hawkish).</p></div>
+<p class="asof" id="asof"></p></div>
+<div class="take" id="take"></div>
+<div id="body"></div>
+</main>
+<script>
+AFQ.shell('fed');
+AFQ.load().then(d => {
+  const $ = AFQ.$, I = d.index, P = d.policy, esc = AFQ.esc;
+  $('h1').textContent = d.headline || `The Fed leans ${I.level === 'Hawkish lean' ? 'hawkish' : I.level === 'Dovish lean' ? 'dovish' : 'neutral'}.`;
+  $('asof').innerHTML = `Statements through ${AFQ.date(d.asof_speech)}<br>Market pricing ${AFQ.short(d.asof_market)}`;
+  AFQ.take($('take'), d);
+  const tone = v => v == null ? 'c-flat' : v >= 60 ? 'c-down' : v < 40 ? 'c-up' : 'c-flat';
+  const link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t || 'Source'} ↗</a>` : '';
+  let h = `<section class="sec"><div class="grid4">
+    <div class="cell"><div class="l">Policy range</div><div class="n" style="font-size:22px">${esc(P.range || '—')}</div><div class="s">Effective fed funds ${esc(P.effr || '—')}</div></div>
+    <div class="cell"><div class="l">Last decision</div><div class="n" style="font-size:22px">${esc(P.last_action || '—')}</div><div class="s">${AFQ.date(P.last_meeting)}${P.last_vote ? ' · vote ' + esc(P.last_vote) : ''}</div></div>
+    <div class="cell"><div class="l">Next decision</div><div class="n" style="font-size:22px">${AFQ.date(P.next_meeting)}</div><div class="s">${d.path && d.path[0] ? d.path[0].prob + '% chance of a hike priced' : ''}</div></div>
+    <div class="cell"><div class="l">Chair</div><div class="n" style="font-size:22px">${esc(P.chair || '—')}</div></div></div></section>`;
+  // index
+  h += `<section class="sec"><header><h2>AFQ Hawk–Dove Index</h2><span class="note">Scores of each official's latest policy statement, weighted toward voters and recent remarks</span></header><div class="grid2"><div>
+    <div class="big"><span class="v">${AFQ.n(I.value, 1)}</span><span class="lv">${esc(I.level)}</span><span class="meta">30-day change ${AFQ.sg(I.chg30, 1)}</span></div>
+    <div class="scale rev" id="sc"></div><div class="scale-l"><span>0 most dovish</span><span>50</span><span>100 most hawkish</span></div>
+    <p class="source" style="margin-top:10px">Range across ${I.n} officials: ${AFQ.n(I.lo, 0)} to ${AFQ.n(I.hi, 0)}. Bands: below 40 dovish lean · 40–60 neutral · above 60 hawkish lean.</p></div>
+    <div><div id="hc"></div></div></div>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th class="l">Meeting cycle</th><th>Opening</th><th>Average</th><th>Statements</th><th>Officials</th></tr></thead><tbody>${d.cycles.slice().reverse().map(c => `<tr><td class="l">${AFQ.short(c.start)} – ${AFQ.short(c.end)}</td><td>${AFQ.n(c.open, 1)}</td><td><b class="${tone(c.avg)}">${AFQ.n(c.avg, 1)}</b></td><td>${c.n}</td><td>${c.people}</td></tr>`).join('')}</tbody></table></div></section>`;
+  // pricing
+  h += `<section class="sec"><header><h2>What markets price</h2><span class="note">Fed funds futures, as of ${AFQ.short(d.asof_market)}</span></header><div class="grid2"><div>
+    <div class="tblwrap"><table class="tbl" style="margin-top:0"><thead><tr><th class="l">Meeting</th><th>Implied rate</th><th>Move, bp</th><th>Cumulative, bp</th><th>Chance of a hike</th></tr></thead><tbody>${d.path.map(x => `<tr><td class="l">${AFQ.date(x.meeting)}</td><td>${AFQ.n(x.implied, 2)}%</td><td>${AFQ.sg(x.step, 1)}</td><td>${AFQ.sg(x.cum, 1)}</td><td>${x.prob}%</td></tr>`).join('')}</tbody></table></div>
+    <p style="margin-top:14px">${AFQ.txt(d.pricing)}</p></div><div><h3 style="font-size:16px;margin-bottom:8px">Futures curve, monthly average rate</h3><div id="fc"></div></div></div></section>`;
+  // spectrum
+  const people = d.people.slice().sort((a, b) => (a.score == null) - (b.score == null) || a.score - b.score);
+  const tl = (t, y) => t ? `${y}: ${t.hawk} hawkish · ${t.mid} neutral · ${t.dove} dovish${t.none ? ' · ' + t.none + ' no recent view' : ''} (of ${t.n} voters)` : '';
+  h += `<section class="sec"><header><h2>FOMC spectrum</h2><span class="note">Most dovish first. ● = votes that year.</span></header>
+    <p class="source">${esc(tl(d.tally26, '2026 voters'))}<br>${esc(tl(d.tally27, '2027 voters'))}</p>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th class="l">Official</th><th>Score</th><th>'26</th><th>'27</th><th class="l">Latest view</th></tr></thead><tbody>${people.map(p => `<tr>
+      <td class="l"><b class="c-ink">${esc(p.name)}</b><span class="sub">${esc(p.role || '')}</span></td><td><b class="${tone(p.score)}">${p.score == null ? '—' : AFQ.n(p.score, 0)}</b></td>
+      <td>${p.v26 ? '●' : ''}</td><td>${p.v27 ? '●' : ''}</td>
+      <td class="l wrap" style="min-width:320px">${p.gist ? esc(p.gist) : '<span class="pending">' + (p.score == null ? 'No recent policy statement' : 'Update pending') + '</span>'}<span class="sub">${AFQ.short(p.date)}${p.stale ? ' · older than three months' : ''} ${link(p.url)}</span></td></tr>`).join('')}</tbody></table></div></section>`;
+  // statements
+  const sp = d.speech.slice().reverse(), recent = sp.slice(0, 12), older = sp.slice(12);
+  const row = (s, g) => `<tr><td class="l">${AFQ.short(s.date)}</td><td class="l"><b class="c-ink">${esc(s.name)}</b><span class="sub">${esc(s.role || '')}${s.voter ? ' · voter' : ''}</span></td><td class="l">${esc(s.type || '')}</td><td><b class="${tone(s.score)}">${s.score == null ? '—' : AFQ.n(s.score, 0)}</b></td>${g ? `<td class="l wrap" style="min-width:320px">${s.gist ? esc(s.gist) : '<span class="pending">Update pending</span>'}</td>` : ''}<td>${link(s.url, 'Original')}</td></tr>`;
+  h += `<section class="sec"><header><h2>Recent statements</h2><span class="note">Each scored 0–100 for its policy lean</span></header>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th class="l">Date</th><th class="l">Official</th><th class="l">Type</th><th>Score</th><th class="l">What they said</th><th></th></tr></thead><tbody>${recent.map(s => row(s, 1)).join('')}</tbody></table></div>
+    ${older.length ? `<details style="margin-top:14px"><summary class="source" style="cursor:pointer">Earlier statements (${older.length})</summary><div class="tblwrap"><table class="tbl"><tbody>${older.map(s => row(s, 0)).join('')}</tbody></table></div></details>` : ''}</section>`;
+  // meetings
+  h += `<section class="sec facts"><header><h2>Recent FOMC decisions</h2></header>${d.meet.map(m => `<div class="f"><div><h3>${AFQ.date(m.date)}</h3><p class="src">${esc(m.decision || '')} · ${esc(m.range || '')}${m.vote ? ' · vote ' + esc(m.vote) : ''}</p></div>
+    <div><p>${AFQ.txt(m.gist)}</p>${m.dissent ? `<p class="src">Dissent: ${esc(m.dissent)}</p>` : ''}</div></div>`).join('')}</section>`;
+  // beige
+  const B = d.beige || {};
+  h += `<section class="sec"><header><h2>Beige Book</h2><span class="note">${AFQ.date(B.date)} · ${link(B.url, 'Summary')}</span></header>${(B.rows || []).map(r => `<div class="facts"><div class="f"><div><h3>${esc(r.name || '')}</h3><span class="chip ${r.tone ? 'c-ink' : 'c-flat'}" style="margin-top:6px">${r.tone > 0 ? 'Firmer' : r.tone < 0 ? 'Softer' : 'Steady'}</span></div><div><p>${AFQ.txt(r.text)}</p></div></div></div>`).join('')}</section>`;
+  // history of decisions
+  const past = d.fomc.filter(f => f.action);
+  h += `<section class="sec"><header><h2>Decisions, past year</h2></header><div class="tblwrap"><table class="tbl" style="max-width:560px"><tbody>${past.slice().reverse().map(f => `<tr><td class="l">${AFQ.date(f.date)}</td><td class="l">${esc(f.action)}</td><td>Upper bound ${AFQ.n(f.upper, 2)}%</td></tr>`).join('')}</tbody></table></div></section>`;
+  if ((d.watch || []).length) h += `<section class="sec"><header><h2>Watch</h2></header><div class="tblwrap"><table class="tbl" style="max-width:640px"><tbody>${d.watch.map(w => `<tr><td class="l">${esc(w.date)}</td><td class="l">${esc(w.event)}</td></tr>`).join('')}</tbody></table></div></section>`;
+  h += `<section class="sec"><details><summary class="source" style="cursor:pointer">Method and sources</summary><div class="prose" style="font-size:15px">
+    <p>Every policy-relevant statement by an FOMC participant (speeches, interviews, press conferences, dissents) is scored from 0 (most dovish) to 100 (most hawkish). The index averages each participant's latest score, giving more weight to current voters and recent remarks; officials who have left the committee drop out.</p>
+    <p>Sources: Federal Reserve (statements, minutes, Beige Book, speeches), regional Federal Reserve Banks, CME fed funds futures, news interviews as linked. Not investment advice.</p></div></details></section>`;
+  $('body').innerHTML = h;
+  AFQ.marker($('sc'), I.value, 0, 100);
+  AFQ.line($('hc'), d.hist.map(x => [x[0], x[1]]), { lo: 0, hi: 100, ticks: [0, 40, 60, 100], h: 260, label: 'Hawk–Dove Index history',
+    bands: [[60, 100, 'rgba(181,84,60,.07)'], [0, 40, 'rgba(47,79,111,.07)']], fmtY: v => v, fmtLast: v => v.toFixed(1) });
+  const fv = d.fut.map(x => x[1]);
+  AFQ.line($('fc'), d.fut.map(x => [x[0], x[1]]), { lo: Math.floor(Math.min(...fv) * 4) / 4 - 0.25, hi: Math.ceil(Math.max(...fv) * 4) / 4 + 0.25, h: 240, label: 'Fed funds futures curve', fmtY: v => v.toFixed(2) + '%' });
+}).catch(e => { console.error(e); AFQ.fail(); });
+</script>
+</body>
+</html>
