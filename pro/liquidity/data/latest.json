@@ -1,15 +1,15 @@
 {
- "built": "2026-12-14",
- "asof": "2026-12-11",
+ "built": "2026-12-16",
+ "asof": "2026-12-16",
  "asof_week": "2026-12-11",
- "asof_day": "2026-12-10",
+ "asof_day": "2026-12-16",
  "iorb": 4.15,
  "index": {
-  "value": -20,
-  "level": "偏紧",
+  "value": -17,
+  "level": "中性",
   "prev": -57
  },
- "headline": "AFQ 流动性松紧指数 −20 偏紧：准备金 + 逆回购最紧（−36），常备回购用量最松（−1）",
+ "headline": "AFQ 流动性松紧指数 −17 中性：准备金 + 逆回购最紧（−36），常备回购用量最松（−1）",
  "comps": [
   {
    "key": "base",
@@ -21,8 +21,8 @@
   {
    "key": "spr",
    "name": "SOFR − IORB（5 日均）",
-   "raw": 1.4,
-   "score": -14,
+   "raw": 0.6,
+   "score": -6,
    "weight": 0.4
   },
   {
@@ -61,18 +61,18 @@
   {
    "k": "spr",
    "label": "SOFR − IORB",
-   "value": "+1",
+   "value": "+5",
    "unit": "bp",
-   "sub": "5 日均 +1.4 bp",
-   "date": "2026-12-09"
+   "sub": "5 日均 +0.6 bp",
+   "date": "2026-12-15"
   },
   {
    "k": "srf",
    "label": "常备回购用量",
-   "value": "0.03",
+   "value": "0.01",
    "unit": "亿美元",
    "sub": "近 20 日最高 417 亿（11/30）",
-   "date": "2026-12-10"
+   "date": "2026-12-16"
   },
   {
    "k": "fed",
@@ -1186,7 +1186,7 @@
   ],
   [
    "2026-12-11",
-   -20
+   -15
   ]
  ],
  "fund": [
@@ -1204,13 +1204,13 @@
   {
    "id": "rrp",
    "topic": "隔夜逆回购（ON RRP）",
-   "reading": "12/14 为 3.29 亿美元，12/10 一度升到 26.45 亿后回落，仍接近零",
-   "date": "2026-12-14",
+   "reading": "12/16 为 98.71 亿美元，12/15 仅 3.32 亿，跳升但仍低于 100 亿",
+   "date": "2026-12-16",
    "src": "FRED RRPONTSYD",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2026-11-24&coed=2026-12-14",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2026-11-26&coed=2026-12-16",
    "tag": "缓冲耗尽",
    "cls": "is-warn",
-   "note": "过去货币基金可以从逆回购里抽钱买短债，等于用闲钱接盘。逆回购见底后，新增短债要靠减少回购放款或银行存款来吸收，会直接压到准备金和回购利率。"
+   "note": "12/16 用量跳到约 99 亿，可能是缴税日后的月中波动，仍在百亿以下。过去货币基金能从逆回购抽钱接短债；见底后新增短债要靠减少回购放款或银行存款吸收，会压到准备金和回购利率。"
   },
   {
    "id": "refund",
@@ -1237,24 +1237,24 @@
   {
    "id": "mmf",
    "topic": "货币基金规模",
-   "reading": "Crane：12/3 创纪录 8.526 万亿美元，12 月前 3 天增加 788 亿；ICI：截至 12/2 的 8 天增加 967 亿至 8.076 万亿",
-   "date": "2026-12-03",
+   "reading": "Crane 周度持仓：截至 12/11 总规模 8.503 万亿美元；MFI Daily 12/3 曾创 8.526 万亿纪录，11 月全月增加约 1002 亿",
+   "date": "2026-12-11",
    "src": "Crane Data（含 ICI 周度数据转述）",
    "url": "https://cranedata.com/archives/news/2026/12",
    "tag": "现金在增加",
    "cls": "is-flat",
-   "note": "月末和年末有季节性流入，规模创新高不能单独当作“资金逃离股市”。这些钱主要投向短债和回购，在一定程度上帮助吸收短债供给。Crane 与 ICI 口径不同，数值不可直接相比。"
+   "note": "12/11 的周度持仓口径与 MFI Daily 不同，不能直接相减，暂无可比的周度变化。月末年末有季节性流入，规模高位不能单独当作资金逃离股市；这些钱主要投向短债和回购，帮助吸收短债供给。"
   },
   {
    "id": "dates",
    "topic": "接下来的节点",
-   "reading": "12/15 企业缴税日 → 12/31 跨年 → 1/14 前后纽约联储公布下一期购买计划 → 2027/1/15 预缴税日",
-   "date": "2026-12-11",
-   "src": "纽约联储购买计划页",
-   "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+   "reading": "12/31 跨年 → 1/14 前后纽约联储公布下一期购买计划 → 2027/1/15 预缴税日 → 1/27 FOMC 利率决议",
+   "date": "2026-12-15",
+   "src": "美联储 FOMC 日程；纽约联储购买计划页",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
    "tag": "日程",
    "cls": "is-flat",
-   "note": "新一期已恢复少量储备管理购买。接下来看缴税日和跨年时 SOFR 是否越过常备回购利率 10bp 以上并连续几天不回落，以及 1 月中旬的新计划是否加码。"
+   "note": "12/15 缴税日当天常备回购用量接近零，12/14 的 SOFR 仍低于常备回购利率约 11bp。接下来看跨年时 SOFR 是否越过常备回购利率 10bp 以上并连续几天不回落，以及 1 月中旬的新计划是否加码 RMP。"
   }
  ],
  "turns": [
