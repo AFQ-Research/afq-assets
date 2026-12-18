@@ -1,14 +1,14 @@
 {
-  "asof": "2026-12-17",
-  "headline": "The Fed stays hawkish as futures price more hikes into 2027.",
-  "take": "The index holds at 69.6, a hawkish lean. Hammack expects a few more hikes in 2027; Goolsbee declines to precommit. Futures now price about 2.3 hikes by September, slightly above the dots.",
-  "pricing": "January carries an 84% chance of a 25bp hike, up from 82%, and March 75%, up from 71%. Futures price 57bp by September, about 2.3 hikes, versus 50.5bp before. The small cut priced for late 2027 is gone.",
+  "asof": "2026-12-18",
+  "headline": "Williams firms up the Fed's hawkish lean as January hike odds reach 86%.",
+  "take": "The index edges up to 69.8, a hawkish lean. Williams says demand-driven inflation needs somewhat higher rates, echoing Hammack and Musalem. Futures and officials agree on direction; futures price slightly more than the dots.",
+  "pricing": "January carries an 86% chance of a 25bp hike, up from 84%; March holds at 75%. Futures price 58bp by September, about 2.3 hikes, versus 57bp before. No cuts are priced before September 2027.",
   "people": {
     "Michelle Bowman": "Backed the December hike. Inflation is higher and more persistent than she expected, but policy is not on a preset course and financial conditions have tightened significantly.",
     "Jerome Powell": "Higher energy prices will lift near-term inflation, but the effect is uncertain. Next steps depend on the data.",
     "Anna Paulson": "Prefers a gradual pace of hikes.",
     "Philip Jefferson": "AI investment is lifting demand and prices. Policy hinges on whether inflation expectations drift; no view on size.",
-    "John Williams": "Some further tightening will likely be appropriate next year. Inflation is persistently too high with upside risks; sees a return to 2% around 2029.",
+    "John Williams": "Demand-driven inflation implies somewhat higher rates, and policy needs to be somewhat more restrictive. Gave no timing. Sees no recession signal; expects 2% around 2029.",
     "Thomas Barkin": "Favors a steady approach; whether and when to hike again depends on the data. Expects broad price increases from firms in the first quarter.",
     "Susan Collins": "The direction is up, but she will not say how far or how fast. Higher rates hurt housing affordability.",
     "Neel Kashkari": "Inflation is still too high. Two unanimous hikes show resolve; did not give his own count of further hikes.",
@@ -24,18 +24,17 @@
     "Lorie Logan": "At least two more 25bp hikes, and the winter pace can be faster than the fall."
   },
   "speech": {
+    "2026-12-18|Michelle Bowman": "Opening remarks at a Little Rock roundtable on community banks and recent capital rule changes. No comment on interest rates.",
+    "2026-12-18|John Williams": "Inflation is shifting from supply to demand shocks, which implies somewhat higher rates. Policy needs to be somewhat more restrictive; no timing given.",
     "2026-12-17|Austan Goolsbee": "Does not want to commit to hikes, holds or cuts. The path's steepness depends on whether inflation is back on track to 2%; AI-driven demand is the new worry.",
     "2026-12-17|Beth Hammack": "Inflation is her top priority. Supported last week's hike and expects a few more increases in 2027 to reach the target in a timely manner.",
     "2026-12-16|Michelle Bowman": "Supported the December hike; core PCE at 3.4% is more persistent than expected. No preset course, and financial conditions have tightened significantly.",
     "2026-12-15|John Williams": "Some further tightening will likely be appropriate next year. Inflation is persistently too high, risks tilt up, and 2% now looks like a 2029 story.",
-    "2026-12-15|Michelle Bowman": "Remarks on supervisory and regulatory modernization. No comment on interest rates.",
+    "2026-12-15|Michelle Bowman": "Senate testimony and separate remarks on supervision, capital rules and regulatory modernization. No comment on interest rates.",
     "2026-12-14|Alberto Musalem": "More hikes are needed into spring. Financial conditions are not restrictive; last week's equity selloff was not enough tightening.",
     "2026-12-13|Neel Kashkari": "Inflation is still too high. Two unanimous hikes signal resolve; no personal forecast for more.",
-    "2026-12-11|Austan Goolsbee": "Supported the December hike. Services prices are troubling; the path may need to be steeper if inflation does not cool.",
-    "2026-12-11|Christopher Waller": "Agreed to 25bp because a January hike was signaled. Room for several more, and more if inflation does not fall.",
     "2026-12-11|Lisa Cook": "Hikes so far are not enough; expects two or three more. Inflation is spreading; unanchored expectations are the main worry.",
-    "2026-12-11|Thomas Barkin": "Steady as she goes; the timing of further hikes depends on data. Expects widespread price increases in the first quarter.",
-    "2026-12-09|Kevin Warsh": "The hike removes a second dose of easing. Inflation needs to fall clearly and fast enough; no guidance for January."
+    "2026-12-11|Thomas Barkin": "Steady as she goes; the timing of further hikes depends on data. Expects widespread price increases in the first quarter."
   },
   "meetings": {
     "2026-12-09": {
