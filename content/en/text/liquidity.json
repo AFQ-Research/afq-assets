@@ -1,9 +1,9 @@
 {
-  "asof": "2026-12-16",
-  "headline": "Liquidity is back to neutral, but the cushion is thin.",
-  "take": "Funding eased from −57 to −17 in a week. Reserves near $3T are the weakest part, and the reverse repo buffer that used to absorb new bills is gone.",
+  "asof": "2026-12-18",
+  "headline": "Liquidity holds at neutral, with reserves still the soft spot.",
+  "take": "The index is −17, from −15 last week. Reserves plus reverse repo at $3.01T score −31, the weakest part. Repo rates and standing repo usage stay calm. Watch reserves into year-end.",
   "turns": {
-    "tighter": "SOFR above the standing repo rate for three straight sessions, or standing repo usage above $50B outside a month- or quarter-end. Reserves plus reverse repo below $2.85T.",
+    "tighter": "SOFR above the standing repo rate for three straight sessions, or standing repo usage above $50B outside a month- or quarter-end. Reserves below $2.85T.",
     "looser": "Fed reserve-management purchases back above $30B a month, or reverse repo back above $100B. SOFR below IORB for a full month."
   },
   "fund": {
@@ -16,10 +16,10 @@
     },
     "rrp": {
       "topic": "Overnight reverse repo",
-      "reading": "$9.9B on Dec 16, up from $0.3B the day before, still under $10B",
-      "tag": "Buffer used up",
-      "note": "The mid-month jump likely reflects tax-date flows. With the facility near empty, new Treasury bills have to be absorbed by less repo lending or by bank deposits, which presses on reserves and repo rates.",
-      "source": "FRED (RRPONTSYD)"
+      "reading": "$19.5B on Dec 17, up from $9.9B on Dec 16 and $0.3B on Dec 15",
+      "tag": "Small cushion",
+      "note": "Two days of gains after the Dec 15 tax date likely reflect cash returning and year-end cash placement. Money funds park spare cash here, so the rebound adds a little slack for repo rates, but not enough to absorb much new bill supply. The test is holding above $10B after year-end.",
+      "source": "New York Fed reverse repo operations"
     },
     "refund": {
       "topic": "Treasury issuance",
