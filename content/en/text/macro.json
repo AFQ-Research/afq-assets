@@ -1,31 +1,31 @@
 {
-  "asof": "2026-12-17",
-  "headline": "Equities, Treasuries and commodities still read risk; the dollar slipped to neutral.",
-  "take": "A 3.2% rally in the S&P 500 flipped none of the equity signals, and yields rose with it. The quadrant still favors growth, but liquidity is tight and the pendulum sits at 7. Watch the 10-year at 5.00%.",
+  "asof": "2026-12-18",
+  "headline": "Equity risk eased to −44 on calmer volatility, but every class held its reading.",
+  "take": "Equities improved while Treasuries, commodities and the dollar did not move, so the rally is not confirmed elsewhere. The quadrant still favors growth and the pendulum sits at 7. The 10-year, 2bp under 5.00%, is the pressure point.",
   "panel": {
     "equity": {
-      "why": "The S&P 500 rose 3.2% to 7,198 but still sits 2.4% below its 200-day average. Six of nine signals are negative and none is positive; the score holds at −67 for a fifth day.",
-      "turn": "Neutral needs four improvements: the S&P 500 back above about 7,377, high-yield spreads under 3.50%, liquidity easing, January hike odds under 50%. A 10-year close above 5.00% raises risk further."
+      "why": "The S&P 500 closed at 7,303, up 5.9% in three days, yet still 1.0% below its 200-day average. Volatility turned positive and liquidity moved to neutral, lifting the score to −44 from −67.",
+      "turn": "Neutral needs two of: the S&P 500 above about 7,379, high-yield spreads under 3.50%, January hike odds under 50%. VIX back above 20 or a 10-year close above 5.00% cuts it to −56."
     },
     "bond": {
-      "why": "The 10-year closed at 4.97%, up about 13bp in two days and above where it stood before the equity slide. Long bonds are not cushioning stock drawdowns, and January hike odds sit above 80%.",
-      "turn": "The 2-year below 4.37% (now about 4.8%), core CPI or PCE under 0.2% m/m, or strong January 10- and 30-year auctions. A 10-year close above 5.00% makes it worse."
+      "why": "The 10-year closed at 4.979%, an eighth straight close under 5% but only about 2bp away. January hike odds rose to about 86%. None of the six signals changed; the score stays at −50.",
+      "turn": "The 2-year below 4.37% (now about 4.80%), November core PCE under 0.2% m/m on Dec 23, or strong January long-bond auctions. A 10-year close above 5.00% makes it worse."
     },
     "commodity": {
-      "why": "Copper, oil and gold all bounced, yet each still trades below its 50-day average. LME copper stocks climbed past the preset threshold, sending the score back to −50 from −38.",
-      "turn": "The dollar back below its 50-day average, 10-year real yields down more than 15bp over four weeks, and copper inventories falling again."
+      "why": "All four price rules are negative: copper, oil and gold trade 6% to 11% below their 50-day averages while the dollar rose an eighth week. Brent gained 6.2% on the week; the score holds at −50.",
+      "turn": "The dollar back below its 50-day average, 10-year real yields down more than 15bp over four weeks, and LME copper stocks back under 331,075 tonnes."
     },
     "fx": {
-      "why": "The dollar eased 0.5% from a 21-month high as the ECB hiked without signaling a pause. Safe-haven demand was downgraded to neutral, leaving the score at +29, one signal short of bullish.",
-      "turn": "Back to bullish if the dollar closes higher on a 1%+ down day for stocks. Weaker if the euro closes above 1.092 or the 2-year falls below 4.37%."
+      "why": "The yen weakened even after the Bank of Japan hiked to 1.50%, and the dollar recovered the prior day's loss for an eighth weekly gain. No signal changed; the score sits at +29, one short of bullish.",
+      "turn": "Back to bullish if the dollar closes higher on a 1%+ down day for stocks. Weaker if the euro closes above about 1.091 or the 2-year falls below 4.37%."
     }
   },
   "cycle": {
     "feature": "What is cooling is financing, not sentiment. A large AI data-center project stopped for lack of funding, IPO pricing has been empty for three weeks and margin debt fell about 6% in November, while VIX sits near 23. Lenders usually step back before sentiment turns.",
     "turn": "Below 4 needs high-yield spreads above 4.61% or forced sellers. Spreads back under 3.00% and CAPE back at 40 would put it at 8 or higher."
   },
-  "quad_note": "Growth up, inflation down still favors stocks. Tight liquidity and high-yield spreads at a cycle high are why equity risk still reads elevated.",
-  "fed_read": "Futures price about an 84% chance of a 25bp hike in January and 75% for March, with about 57bp of hikes by September. That is a bit more than the two hikes in the dot plot median, and later meetings moved up.",
+  "quad_note": "Growth up, inflation down still favors stocks. Liquidity remains tight and high-yield spreads sit above 3.50%, so equity risk still reads elevated.",
+  "fed_read": "Futures price about an 86% chance of a 25bp hike in January and 75% for March, with about 58bp of hikes by September. That remains a bit more than the two hikes in the dot plot median.",
   "watch": [
     [
       "Dec 23",
