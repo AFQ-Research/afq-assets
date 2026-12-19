@@ -1,7 +1,7 @@
 {
   "asof": "2026-12-18",
-  "headline": "Liquidity holds at neutral, with reserves still the soft spot.",
-  "take": "The index is −17, from −15 last week. Reserves plus reverse repo at $3.01T score −31, the weakest part. Repo rates and standing repo usage stay calm. Watch reserves into year-end.",
+  "headline": "Liquidity holds at neutral, but the reverse repo cushion is gone.",
+  "take": "The index is −17, from −15 last week. Reserves plus reverse repo at $3.01T score −31, the weakest part. Reverse repo slid back to $0.47B on Dec 18. Repo rates stay calm.",
   "turns": {
     "tighter": "SOFR above the standing repo rate for three straight sessions, or standing repo usage above $50B outside a month- or quarter-end. Reserves below $2.85T.",
     "looser": "Fed reserve-management purchases back above $30B a month, or reverse repo back above $100B. SOFR below IORB for a full month."
@@ -11,14 +11,14 @@
       "topic": "Fed bill purchases",
       "reading": "Dec 14–Jan 14 schedule: about $12.4B of reinvestment plus about $10B of reserve-management purchases",
       "tag": "Purchases resume",
-      "note": "Reserve-management purchases had been zero for four straight periods. Reinvestment only replaces maturing securities; the new $10B is what adds reserves. That is far below the roughly $40B a month of early 2026, more a year-end and tax-date buffer than a policy shift.",
+      "note": "Reserve-management purchases had been zero for four straight periods. Reinvestment only replaces maturing securities; the new $10B is what creates reserves. That is far below the roughly $40B a month of early 2026, more a year-end and tax-date buffer than a policy shift.",
       "source": "New York Fed purchase schedule"
     },
     "rrp": {
       "topic": "Overnight reverse repo",
-      "reading": "$19.5B on Dec 17, up from $9.9B on Dec 16 and $0.3B on Dec 15",
-      "tag": "Small cushion",
-      "note": "Two days of gains after the Dec 15 tax date likely reflect cash returning and year-end cash placement. Money funds park spare cash here, so the rebound adds a little slack for repo rates, but not enough to absorb much new bill supply. The test is holding above $10B after year-end.",
+      "reading": "$0.47B on Dec 18, down from $19.5B on Dec 17 and $9.9B on Dec 16",
+      "tag": "Cushion spent",
+      "note": "The rebound after the Dec 15 tax date lasted two days before the cash left again. With the money-fund buffer near empty, year-end demand for bills and repo has to be met by bank reserves and the standing repo facility.",
       "source": "New York Fed reverse repo operations"
     },
     "refund": {
@@ -37,10 +37,10 @@
     },
     "mmf": {
       "topic": "Money market funds",
-      "reading": "$8.50T as of Dec 11 by weekly holdings; daily data showed a record $8.53T on Dec 3, up about $100B in November",
-      "tag": "Cash keeps building",
-      "note": "Year-end inflows are seasonal, so a record level alone is not money fleeing stocks. Most of it goes into bills and repo, which helps absorb bill supply.",
-      "source": "Crane Data, ICI"
+      "reading": "$8.068T as of Dec 16 on weekly data, down $23.2B on the week; daily data at $8.505T, still up about $57.8B in December",
+      "tag": "Cash flowing out",
+      "note": "The weekly dip lines up with the Dec 15 corporate tax date, so it reads as seasonal tax outflow, not a move into risk assets. December is still net positive; next week shows whether growth resumes.",
+      "source": "Investment Company Institute; Crane Data"
     },
     "dates": {
       "topic": "Dates that matter",
