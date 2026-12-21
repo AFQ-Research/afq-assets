@@ -1,8 +1,8 @@
 {
-  "asof": "2026-12-18",
-  "headline": "Williams firms up the Fed's hawkish lean as January hike odds reach 86%.",
-  "take": "The index edges up to 69.8, a hawkish lean. Williams says demand-driven inflation needs somewhat higher rates, echoing Hammack and Musalem. Futures and officials agree on direction; futures price slightly more than the dots.",
-  "pricing": "January carries an 86% chance of a 25bp hike, up from 84%; March holds at 75%. Futures price 58bp by September, about 2.3 hikes, versus 57bp before. No cuts are priced before September 2027.",
+  "asof": "2026-12-21",
+  "headline": "The Fed's hawkish lean holds as futures push 2027 hike pricing higher.",
+  "take": "The index holds at 69.8, a hawkish lean, with no new Fed remarks since Williams on Dec 18. Officials and futures agree on more hikes; futures price about 2.5 by September, above the two-hike median dot.",
+  "pricing": "January hike odds ease to 84% from 86%; March holds at 75%. The back end moved up: futures price 62bp by September, about 2.5 hikes, versus 58bp before. The implied peak is 4.76%, with no cuts priced before September 2027.",
   "people": {
     "Michelle Bowman": "Backed the December hike. Inflation is higher and more persistent than she expected, but policy is not on a preset course and financial conditions have tightened significantly.",
     "Jerome Powell": "Higher energy prices will lift near-term inflation, but the effect is uncertain. Next steps depend on the data.",
@@ -26,15 +26,15 @@
   "speech": {
     "2026-12-18|Michelle Bowman": "Opening remarks at a Little Rock roundtable on community banks and recent capital rule changes. No comment on interest rates.",
     "2026-12-18|John Williams": "Inflation is shifting from supply to demand shocks, which implies somewhat higher rates. Policy needs to be somewhat more restrictive; no timing given.",
-    "2026-12-17|Austan Goolsbee": "Does not want to commit to hikes, holds or cuts. The path's steepness depends on whether inflation is back on track to 2%; AI-driven demand is the new worry.",
     "2026-12-17|Beth Hammack": "Inflation is her top priority. Supported last week's hike and expects a few more increases in 2027 to reach the target in a timely manner.",
+    "2026-12-17|Austan Goolsbee": "Does not want to commit to hikes, holds or cuts. The path's steepness depends on whether inflation is back on track to 2%; AI-driven demand is the new worry.",
     "2026-12-16|Michelle Bowman": "Supported the December hike; core PCE at 3.4% is more persistent than expected. No preset course, and financial conditions have tightened significantly.",
-    "2026-12-15|John Williams": "Some further tightening will likely be appropriate next year. Inflation is persistently too high, risks tilt up, and 2% now looks like a 2029 story.",
     "2026-12-15|Michelle Bowman": "Senate testimony and separate remarks on supervision, capital rules and regulatory modernization. No comment on interest rates.",
-    "2026-12-14|Alberto Musalem": "More hikes are needed into spring. Financial conditions are not restrictive; last week's equity selloff was not enough tightening.",
+    "2026-12-15|John Williams": "Some further tightening will likely be appropriate next year. Inflation is persistently too high, risks tilt up, and 2% now looks like a 2029 story.",
+    "2026-12-14|Alberto Musalem": "More hikes are needed into spring. Financial conditions are not restrictive; last week's stock decline was not enough tightening.",
     "2026-12-13|Neel Kashkari": "Inflation is still too high. Two unanimous hikes signal resolve; no personal forecast for more.",
-    "2026-12-11|Lisa Cook": "Hikes so far are not enough; expects two or three more. Inflation is spreading; unanchored expectations are the main worry.",
-    "2026-12-11|Thomas Barkin": "Steady as she goes; the timing of further hikes depends on data. Expects widespread price increases in the first quarter."
+    "2026-12-11|Thomas Barkin": "Steady as she goes; the timing of further hikes depends on data. Expects widespread price increases in the first quarter.",
+    "2026-12-11|Lisa Cook": "Hikes so far are not enough; expects two or three more. Inflation is spreading; unanchored expectations are the main worry."
   },
   "meetings": {
     "2026-12-09": {
@@ -63,6 +63,10 @@
     [
       "Dec 23",
       "November PCE"
+    ],
+    [
+      "Dec 30",
+      "December FOMC minutes"
     ],
     [
       "Jan 8",
