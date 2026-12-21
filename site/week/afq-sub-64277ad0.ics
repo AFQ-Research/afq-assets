@@ -1,6 +1,6 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//AFQ Research//谷哥看美股 本周市场日历//ZH
+PRODID:-//afqresearch.com//谷哥看美股 本周市场日历//ZH
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:谷哥看美股 · 本周美股日历
@@ -27,191 +27,195 @@ TZNAME:EDT
 END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:2026-12-14-ea74948a2cf4@afqresearch.com
-DTSTAMP:20261214T111209Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261216
+UID:2026-12-21-d6ae2ae8c9c4@afqresearch.com
+DTSTAMP:20261221T110838Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
 TRANSP:TRANSPARENT
-SUMMARY:【谷哥看美股】G20 迈阿密峰会（至 12/15）
-DESCRIPTION:事件｜关税休战1/10到期；周二特朗普与习近平
- 晚宴\n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥
- 看美股 · afqresearch.com
+SUMMARY:★ 【谷哥看美股】Anthropic（ANT）今起纳入纳指100
+DESCRIPTION:事件｜被动资金买盘落地；上周已涨27.5%\n\n本
+ 周日历：https://dashboard.afqresearch.com/week/\n谷哥看美股 · a
+ fqresearch.com
 CATEGORIES:事件
 URL:https://dashboard.afqresearch.com/week/
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-14-fe7ab1f33425@afqresearch.com
-DTSTAMP:20261214T111209Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-TRANSP:TRANSPARENT
-SUMMARY:【谷哥看美股】白宫调查委员会就美联储理事库
- 克听证
-DESCRIPTION:事件｜库克料缺席；事关总统能否罢免美联储
- 理事\n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥
- 看美股 · afqresearch.com
-CATEGORIES:事件
-URL:https://dashboard.afqresearch.com/week/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-14-8dbe43689c76@afqresearch.com
-DTSTAMP:20261214T111209Z
-DTSTART;TZID=America/New_York:20261214T160500
-DTEND;TZID=America/New_York:20261214T163500
+UID:2026-12-21-af427716db8a@afqresearch.com
+DTSTAMP:20261221T110838Z
+DTSTART;TZID=America/New_York:20261221T160000
+DTEND;TZID=America/New_York:20261221T163000
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:甲骨文（ORCL）财报
+DESCRIPTION:SpaceX（SPCX）星舰第16飞重试
 TRIGGER:-PT15M
 END:VALARM
-SUMMARY:★ 【谷哥看美股】甲骨文（ORCL）财报
-DESCRIPTION:财报｜预期营收213亿美元；看资本开支与举债
- 计划\n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥
- 看美股 · afqresearch.com
+SUMMARY:【谷哥看美股】SpaceX（SPCX）星舰第16飞重试
+DESCRIPTION:事件｜首试箭船双回收；再推迟要等到1/4\n\n本
+ 周日历：https://dashboard.afqresearch.com/week/\n谷哥看美股 · a
+ fqresearch.com
+CATEGORIES:事件
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-22-f2574e6dfdb2@afqresearch.com
+DTSTAMP:20261221T110838Z
+DTSTART;TZID=America/New_York:20261222T080000
+DTEND;TZID=America/New_York:20261222T083000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Paychex（PAYX）财报
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥看美股】Paychex（PAYX）财报
+DESCRIPTION:财报｜预期EPS 1.29美元；看小企业用工冷暖\n\n
+ 本周日历：https://dashboard.afqresearch.com/week/\n谷哥看美股 
+ · afqresearch.com
 CATEGORIES:财报
 URL:https://dashboard.afqresearch.com/week/
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-15-68a185db3e2a@afqresearch.com
-DTSTAMP:20261214T111209Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
+UID:2026-12-22-2a4e2474ddc4@afqresearch.com
+DTSTAMP:20261221T110838Z
+DTSTART;TZID=America/New_York:20261222T100000
+DTEND;TZID=America/New_York:20261222T103000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:12月谘商会消费者信心
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥看美股】12月谘商会消费者信心
+DESCRIPTION:数据｜预期101.6，前值103.3；看就业预期\n\n本
+ 周日历：https://dashboard.afqresearch.com/week/\n谷哥看美股 · a
+ fqresearch.com
+CATEGORIES:数据
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-22-5fc0d90961ba@afqresearch.com
+DTSTAMP:20261221T110838Z
+DTSTART;TZID=America/New_York:20261222T160500
+DTEND;TZID=America/New_York:20261222T163500
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:KB Home（KBH）财报
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥看美股】KB Home（KBH）财报
+DESCRIPTION:财报｜预期EPS 1.21美元；房贷7%下看订单\n\n本
+ 周日历：https://dashboard.afqresearch.com/week/\n谷哥看美股 · a
+ fqresearch.com
+CATEGORIES:财报
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-23-b548861a24e9@afqresearch.com
+DTSTAMP:20261221T110838Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
 TRANSP:TRANSPARENT
-SUMMARY:★ 【谷哥看美股】Anthropic（ANT）首批锁定期届满
-DESCRIPTION:事件｜至多约3.03亿股解禁，约占流通盘四分之
- 一\n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥看
- 美股 · afqresearch.com
+SUMMARY:【谷哥看美股】FDA 审批吉利德 anito-cel 目标日
+DESCRIPTION:事件｜骨髓瘤细胞疗法；牵动GILD与CAR-T同行\n\n
+ 本周日历：https://dashboard.afqresearch.com/week/\n谷哥看美股 
+ · afqresearch.com
 CATEGORIES:事件
 URL:https://dashboard.afqresearch.com/week/
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-15-32cd18a30f65@afqresearch.com
-DTSTAMP:20261214T111209Z
-DTSTART;TZID=America/New_York:20261215T083000
-DTEND;TZID=America/New_York:20261215T090000
+UID:2026-12-23-5c81de131f90@afqresearch.com
+DTSTAMP:20261221T110838Z
+DTSTART;TZID=America/New_York:20261223T083000
+DTEND;TZID=America/New_York:20261223T090000
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:11月 PPI
+DESCRIPTION:11月 PCE 物价指数
 TRIGGER:-PT15M
 END:VALARM
-SUMMARY:【谷哥看美股】11月 PPI
-DESCRIPTION:数据｜预期环比-0.2%，前值+0.3%；核心预期+0.2%\
+SUMMARY:★ 【谷哥看美股】11月 PCE 物价指数
+DESCRIPTION:数据｜核心环比预期0.2%（Pantheon 0.26%），前值0
+ .3%\n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥看
+ 美股 · afqresearch.com
+CATEGORIES:数据
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-23-c4b5051d04c5@afqresearch.com
+DTSTAMP:20261221T110838Z
+DTSTART;TZID=America/New_York:20261223T083000
+DTEND;TZID=America/New_York:20261223T090000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:三季度 GDP 终值 / 11月耐用品订单
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥看美股】三季度 GDP 终值 / 11月耐用品订单
+DESCRIPTION:数据｜GDP预期4.3%不变；看核心资本品订单\n\n
+ 本周日历：https://dashboard.afqresearch.com/week/\n谷哥看美股 
+ · afqresearch.com
+CATEGORIES:数据
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-23-8e34638ac9da@afqresearch.com
+DTSTAMP:20261221T110838Z
+DTSTART;TZID=America/New_York:20261223T083000
+DTEND;TZID=America/New_York:20261223T090000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:初请失业金（提前一天公布）
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥看美股】初请失业金（提前一天公布）
+DESCRIPTION:数据｜预期19.0万，前值18.1万；周四联邦放假\n
+ \n本周日历：https://dashboard.afqresearch.com/week/\n谷哥看美股
+  · afqresearch.com
+CATEGORIES:数据
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-23-f8ad5ad7f661@afqresearch.com
+DTSTAMP:20261221T110838Z
+DTSTART;TZID=America/New_York:20261223T100000
+DTEND;TZID=America/New_York:20261223T103000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:11月新屋销售
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥看美股】11月新屋销售
+DESCRIPTION:数据｜预期年化66万套，前值70.1万；环比约-6%\
  n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥看美
  股 · afqresearch.com
 CATEGORIES:数据
 URL:https://dashboard.afqresearch.com/week/
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-15-bdd92e151edd@afqresearch.com
-DTSTAMP:20261214T111209Z
-DTSTART;TZID=America/New_York:20261215T100000
-DTEND;TZID=America/New_York:20261215T103000
+UID:2026-12-24-b0e8494ce188@afqresearch.com
+DTSTAMP:20261221T110838Z
+DTSTART;TZID=America/New_York:20261224T130000
+DTEND;TZID=America/New_York:20261224T133000
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:鲍曼出席参院银行委员会监管听证
+DESCRIPTION:美股 13:00 提前收盘（债市 14:00）
 TRIGGER:-PT15M
 END:VALARM
-SUMMARY:【谷哥看美股】鲍曼出席参院银行委员会监管听
- 证
-DESCRIPTION:事件｜与OCC、FDIC、NCUA同场；看银行资本松绑\n
- \n本周日历：https://dashboard.afqresearch.com/week/\n谷哥看美股
-  · afqresearch.com
+SUMMARY:★ 【谷哥看美股】美股 13:00 提前收盘（债市 14:00
+ ）
+DESCRIPTION:事件｜圣诞老人行情窗口今起，至1/5\n\n本周日
+ 历：https://dashboard.afqresearch.com/week/\n谷哥看美股 · afqrese
+ arch.com
 CATEGORIES:事件
 URL:https://dashboard.afqresearch.com/week/
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-16-0fff019786c3@afqresearch.com
-DTSTAMP:20261214T111209Z
-DTSTART;TZID=America/New_York:20261216T083000
-DTEND;TZID=America/New_York:20261216T090000
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:11月零售销售
-TRIGGER:-PT15M
-END:VALARM
-SUMMARY:【谷哥看美股】11月零售销售
-DESCRIPTION:数据｜预期-0.1%（富国0%），前值+0.2%；看对照
- 组\n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥看
- 美股 · afqresearch.com
-CATEGORIES:数据
-URL:https://dashboard.afqresearch.com/week/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-c8cc7b43f8ec@afqresearch.com
-DTSTAMP:20261214T111209Z
-DTSTART;TZID=America/New_York:20261217T070000
-DTEND;TZID=America/New_York:20261217T073000
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:英国央行（7:00）/ 欧洲央行（8:15）决议
-TRIGGER:-PT15M
-END:VALARM
-SUMMARY:【谷哥看美股】英国央行（7:00）/ 欧洲央行（8:15
- ）决议
-DESCRIPTION:事件｜欧央行料加息至2.75%；英央行加不加有
- 分歧\n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥
- 看美股 · afqresearch.com
-CATEGORIES:事件
-URL:https://dashboard.afqresearch.com/week/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-123240563c5c@afqresearch.com
-DTSTAMP:20261214T111209Z
-DTSTART;TZID=America/New_York:20261217T090000
-DTEND;TZID=America/New_York:20261217T093000
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:商务部长卢特尼克参院听证：出口管制
-TRIGGER:-PT15M
-END:VALARM
-SUMMARY:【谷哥看美股】商务部长卢特尼克参院听证：出
- 口管制
-DESCRIPTION:事件｜对华AI芯片执法受质询，牵动英伟达\n\n
- 本周日历：https://dashboard.afqresearch.com/week/\n谷哥看美股 
- · afqresearch.com
-CATEGORIES:事件
-URL:https://dashboard.afqresearch.com/week/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-0209a003596d@afqresearch.com
-DTSTAMP:20261214T111209Z
-DTSTART;TZID=America/New_York:20261217T160500
-DTEND;TZID=America/New_York:20261217T163500
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:美光（MU）/ 耐克（NKE）财报
-TRIGGER:-PT15M
-END:VALARM
-SUMMARY:★ 【谷哥看美股】美光（MU）/ 耐克（NKE）财报
-DESCRIPTION:财报｜美光营收指引约615亿美元；看下季毛利
- 率\n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥看
- 美股 · afqresearch.com
-CATEGORIES:财报
-URL:https://dashboard.afqresearch.com/week/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-18-8ea81bf4455e@afqresearch.com
-DTSTAMP:20261214T111209Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
+UID:2026-12-25-1d8892c40f81@afqresearch.com
+DTSTAMP:20261221T110838Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
 TRANSP:TRANSPARENT
-SUMMARY:【谷哥看美股】日本央行利率决议（美东周四深
- 夜）
-DESCRIPTION:事件｜料加息至1.50%；牵动日元与套息交易\n\n
- 本周日历：https://dashboard.afqresearch.com/week/\n谷哥看美股 
- · afqresearch.com
-CATEGORIES:事件
-URL:https://dashboard.afqresearch.com/week/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-18-42c06b2cf64d@afqresearch.com
-DTSTAMP:20261214T111209Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-TRANSP:TRANSPARENT
-SUMMARY:【谷哥看美股】三巫日 + 标普、纳指100季度调仓
-DESCRIPTION:事件｜Anthropic 下周一入纳指100；尾盘放量\n\n
- 本周日历：https://dashboard.afqresearch.com/week/\n谷哥看美股 
- · afqresearch.com
+SUMMARY:【谷哥看美股】圣诞节：美股、美债休市
+DESCRIPTION:事件｜下周一恢复交易；年末成交清淡\n\n本周
+ 日历：https://dashboard.afqresearch.com/week/\n谷哥看美股 · afqr
+ esearch.com
 CATEGORIES:事件
 URL:https://dashboard.afqresearch.com/week/
 END:VEVENT
