@@ -1,9 +1,9 @@
 {
-  "asof": "2026-12-18",
-  "headline": "Liquidity holds at neutral, but the reverse repo cushion is gone.",
-  "take": "The index is −17, from −15 last week. Reserves plus reverse repo at $3.01T score −31, the weakest part. Reverse repo slid back to $0.47B on Dec 18. Repo rates stay calm.",
+  "asof": "2026-12-21",
+  "headline": "Liquidity tips into tight as repo rates edge above IORB.",
+  "take": "The index is −22, from −15 last week. Repo drove it: SOFR ran 2.4bp over IORB on a five-day average, scoring −24. Reserves plus reverse repo at $3.01T still score −31, the weakest part.",
   "turns": {
-    "tighter": "SOFR above the standing repo rate for three straight sessions, or standing repo usage above $50B outside a month- or quarter-end. Reserves below $2.85T.",
+    "tighter": "The five-day SOFR spread over IORB widening further, SOFR above the standing repo rate for three straight sessions, or standing repo usage above $50B outside a month- or quarter-end. Reserves below $2.85T.",
     "looser": "Fed reserve-management purchases back above $30B a month, or reverse repo back above $100B. SOFR below IORB for a full month."
   },
   "fund": {
