@@ -1,12 +1,12 @@
 {
-  "asof": "2026-12-22",
-  "headline": "The Fed's hawkish lean holds as futures ease late-2027 hike pricing.",
-  "take": "The index holds at 69.8, a hawkish lean, with no new Fed remarks since Williams on Dec 18. Officials and futures still agree on more hikes; futures price about 2.4 by September, above the two-hike median dot.",
-  "pricing": "January hike odds hold at 84%, and March at 75%. The back end eased: futures price 60.5bp by September, about 2.4 hikes, versus 62bp before. The implied peak slips to 4.75%, with no cuts priced before September 2027.",
+  "asof": "2026-12-23",
+  "headline": "The Fed's hawkish lean holds as January hike odds tick up to 86%.",
+  "take": "The index holds at 69.8, a hawkish lean, with no new Fed remarks since Dec 18. Williams, Hammack and Musalem still back 2027 hikes, and futures agree, pricing about 2.5 hikes by September.",
+  "pricing": "After November PCE, January hike odds rose to 86% from 84%, with March steady at 75%. Futures now price 62bp by September, about 2.5 hikes, up from 60.5bp, reversing the prior day's back-end dip. The implied peak is 4.76%; no cuts are priced.",
   "people": {
     "Michelle Bowman": "Backed the December hike. Inflation is higher and more persistent than she expected, but policy is not on a preset course and financial conditions have tightened significantly.",
     "Jerome Powell": "Higher energy prices will lift near-term inflation, but the effect is uncertain. Next steps depend on the data.",
-    "Anna Paulson": "Prefers a gradual pace of hikes.",
+    "Anna Paulson": "Rates need to be higher. Open to back-to-back hikes but not committed to every meeting; prefers a deliberate pace so households and firms can adjust.",
     "Philip Jefferson": "AI investment is lifting demand and prices. Policy hinges on whether inflation expectations drift; no view on size.",
     "John Williams": "Demand-driven inflation implies somewhat higher rates, and policy needs to be somewhat more restrictive. Gave no timing. Sees no recession signal; expects 2% around 2029.",
     "Thomas Barkin": "Favors a steady approach; whether and when to hike again depends on the data. Expects broad price increases from firms in the first quarter.",
@@ -60,10 +60,6 @@
     }
   },
   "watch": [
-    [
-      "Dec 23",
-      "November PCE"
-    ],
     [
       "Dec 30",
       "December FOMC minutes"
