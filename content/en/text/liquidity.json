@@ -16,9 +16,9 @@
     },
     "rrp": {
       "topic": "Overnight reverse repo",
-      "reading": "$0.47B on Dec 18, down from $19.5B on Dec 17 and $9.9B on Dec 16",
+      "reading": "$0.26B on Dec 22; peaked at $19.5B on Dec 17 and has held under $1B since Dec 18 ($0.30B on Dec 21)",
       "tag": "Cushion spent",
-      "note": "The rebound after the Dec 15 tax date lasted two days before the cash left again. With the money-fund buffer near empty, year-end demand for bills and repo has to be met by bank reserves and the standing repo facility.",
+      "note": "The bounce after the Dec 15 tax date is gone: balances have stayed under $0.5B for three straight sessions. Into year-end there is no idle cash cushion, so new bill and repo demand falls on bank reserves and the standing repo facility.",
       "source": "New York Fed reverse repo operations"
     },
     "refund": {
@@ -37,10 +37,10 @@
     },
     "mmf": {
       "topic": "Money market funds",
-      "reading": "$8.068T as of Dec 16 on weekly data, down $23.2B on the week; daily data at $8.505T, still up about $57.8B in December",
+      "reading": "$8.495T on daily data as of Dec 18, up about $46.9B in December versus $57.8B on Dec 16; weekly data $8.068T on Dec 16, down $23.2B",
       "tag": "Cash flowing out",
-      "note": "The weekly dip lines up with the Dec 15 corporate tax date, so it reads as seasonal tax outflow, not a move into risk assets. December is still net positive; next week shows whether growth resumes.",
-      "source": "Investment Company Institute; Crane Data"
+      "note": "The December gain shrank by about $10.9B in two days, so cash is still leaking out after the tax date. Assets hit a record $8.55T in November; the dip reads as seasonal tax and year-end shifts, not a move into risk assets.",
+      "source": "Crane Data; Investment Company Institute; SEC"
     },
     "dates": {
       "topic": "Dates that matter",
