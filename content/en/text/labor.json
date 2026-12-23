@@ -1,8 +1,8 @@
 {
-  "asof": "2026-12-07",
-  "headline": "The labor market is balanced, held up by low jobless claims.",
-  "take": "The index is +16. Claims score +62 with initial claims near their low, while wages and turnover score below zero. Payrolls fell 6K in November, yet unemployment slipped to 4.0%.",
-  "next_nfp": "November payrolls came in at −6K against a 90K consensus. The December consensus is not out yet.",
+  "asof": "2026-12-12",
+  "headline": "Labor stays balanced, edging toward warm as claims hit a 52-week low.",
+  "take": "The index rose to +19 from +16, one point short of warm. Claims lifted to +74 as the 4-week average of initial claims fell to 187K, a 52-week low. Wages (−14) and turnover (−13) still lean cool.",
+  "next_nfp": "November payrolls fell 6K and unemployment eased to 4.0%. The consensus for December payrolls, due Jan 8, is not out yet.",
   "turns": {
     "jobs": {
       "cold": "The 3-month payroll average below 25K, or the real-time Sahm reading at 0.3 or higher.",
@@ -22,13 +22,9 @@
     }
   },
   "watch": [
-    [
-      "Thursdays",
-      "Weekly jobless claims, 8:30 ET"
-    ],
-    [
-      "Jan 8",
-      "December jobs report"
-    ]
+    ["Thursdays", "Weekly jobless claims, 8:30 ET"],
+    ["Jan 5", "November JOLTS job openings"],
+    ["Jan 8", "December jobs report"],
+    ["Jan 13", "December CPI"]
   ]
 }
