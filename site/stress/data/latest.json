@@ -1,1 +1,1 @@
-{"built":"2026-12-22 21:18 UTC","asof":"2026-12-22","groups":[{"key":"credit","name":"信用","avg":5.8,"n":4},{"key":"vol","name":"波动与相关性","avg":5.5,"n":4},{"key":"trend","name":"趋势与广度","avg":9.3,"n":3},{"key":"cycle","name":"周期与宏观","avg":6.0,"n":5}],"summary":{"avg":6.4,"level":"中等","n":16}}
+{"built":"2026-12-23 21:16 UTC","asof":"2026-12-23","groups":[{"key":"credit","name":"信用","avg":4.8,"n":4},{"key":"vol","name":"波动与相关性","avg":4.2,"n":4},{"key":"trend","name":"趋势与广度","avg":9.3,"n":3},{"key":"cycle","name":"周期与宏观","avg":5.8,"n":5}],"summary":{"avg":5.8,"level":"中等","n":16}}
