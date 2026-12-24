@@ -1,7 +1,7 @@
 {
-  "asof": "2026-12-21",
-  "headline": "Liquidity tips into tight as repo rates edge above IORB.",
-  "take": "The index is −22, from −15 last week. Repo drove it: SOFR ran 2.4bp over IORB on a five-day average, scoring −24. Reserves plus reverse repo at $3.01T still score −31, the weakest part.",
+  "asof": "2026-12-23",
+  "headline": "Liquidity stays tight into year-end, with no reverse repo cushion left.",
+  "take": "The index holds at −22, down from −15 last week. Reserves plus reverse repo at $3.01T score −31, the weakest part. SOFR sits 2.4bp over IORB on a five-day average. Watch year-end repo usage.",
   "turns": {
     "tighter": "The five-day SOFR spread over IORB widening further, SOFR above the standing repo rate for three straight sessions, or standing repo usage above $50B outside a month- or quarter-end. Reserves below $2.85T.",
     "looser": "Fed reserve-management purchases back above $30B a month, or reverse repo back above $100B. SOFR below IORB for a full month."
@@ -16,9 +16,9 @@
     },
     "rrp": {
       "topic": "Overnight reverse repo",
-      "reading": "$0.26B on Dec 22; peaked at $19.5B on Dec 17 and has held under $1B since Dec 18 ($0.30B on Dec 21)",
+      "reading": "$1.42B on Dec 23; peaked at $19.5B on Dec 17, then fell to $0.26B on Dec 22",
       "tag": "Cushion spent",
-      "note": "The bounce after the Dec 15 tax date is gone: balances have stayed under $0.5B for three straight sessions. Into year-end there is no idle cash cushion, so new bill and repo demand falls on bank reserves and the standing repo facility.",
+      "note": "The bounce after the Dec 15 tax date has faded. A small uptick on Dec 23 still leaves balances far below $10B. Into year-end there is no idle cash cushion, so new bill and repo demand falls on bank reserves and the standing repo facility.",
       "source": "New York Fed reverse repo operations"
     },
     "refund": {
@@ -30,9 +30,9 @@
     },
     "buyback": {
       "topic": "Treasury buybacks",
-      "reading": "Dec 2 buyback in 10–20 year bonds drew $75.8B of offers for a $6B cap, against $40–46B in October and November",
-      "tag": "Record offers",
-      "note": "Nearly all of it went to one low-coupon 2041 bond, so the low price reflects the coupon, not a fire sale. The surge in offers says dealers want illiquid long bonds off their balance sheets into year-end.",
+      "reading": "Dec 22 buyback in 10–20 year bonds drew $74.1B of offers for a $6B cap, 12.4 times; the prior three averaged about $52.1B",
+      "tag": "Heavy offers",
+      "note": "Second straight operation above $70B, about 1.42 times the prior three-operation average. Treasury accepted seven issues, versus two on Dec 2, and filled the full $6B. Dealers are still shedding old long bonds; year-end balance-sheet pressure has not eased.",
       "source": "US Treasury buyback results (Fiscal Data)"
     },
     "mmf": {
