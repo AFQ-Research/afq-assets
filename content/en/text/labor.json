@@ -1,7 +1,7 @@
 {
-  "asof": "2026-12-12",
-  "headline": "Labor stays balanced, edging toward warm as claims hit a 52-week low.",
-  "take": "The index rose to +19 from +16, one point short of warm. Claims lifted to +74 as the 4-week average of initial claims fell to 187K, a 52-week low. Wages (−14) and turnover (−13) still lean cool.",
+  "asof": "2026-12-19",
+  "headline": "Labor tips into warm as jobless claims sink to fresh 52-week lows.",
+  "take": "The index rose to +20 from +19, crossing into warm. Claims lifted to +78: initial claims averaged 184K over four weeks and continuing claims fell to 1.65M, both 52-week lows. Wages (−14) and turnover (−13) still lean cool.",
   "next_nfp": "November payrolls fell 6K and unemployment eased to 4.0%. The consensus for December payrolls, due Jan 8, is not out yet.",
   "turns": {
     "jobs": {
@@ -22,9 +22,21 @@
     }
   },
   "watch": [
-    ["Thursdays", "Weekly jobless claims, 8:30 ET"],
-    ["Jan 5", "November JOLTS job openings"],
-    ["Jan 8", "December jobs report"],
-    ["Jan 13", "December CPI"]
+    [
+      "Dec 31",
+      "Weekly jobless claims, 8:30 ET"
+    ],
+    [
+      "Jan 5",
+      "November JOLTS job openings"
+    ],
+    [
+      "Jan 8",
+      "December jobs report"
+    ],
+    [
+      "Jan 13",
+      "December CPI"
+    ]
   ]
 }
