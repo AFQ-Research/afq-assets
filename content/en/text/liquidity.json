@@ -1,7 +1,7 @@
 {
-  "asof": "2026-12-23",
-  "headline": "Liquidity stays tight into year-end, with no reverse repo cushion left.",
-  "take": "The index holds at −22, down from −15 last week. Reserves plus reverse repo at $3.01T score −31, the weakest part. SOFR sits 2.4bp over IORB on a five-day average. Watch year-end repo usage.",
+  "asof": "2026-12-24",
+  "headline": "Liquidity stays tight into year-end as repo rates edge higher.",
+  "take": "The index slips to −23 from −15 last week. SOFR printed 4bp over IORB on Dec 23, lifting the five-day average to 2.6bp. Reserves plus reverse repo at $3.01T score −31, the weakest part.",
   "turns": {
     "tighter": "The five-day SOFR spread over IORB widening further, SOFR above the standing repo rate for three straight sessions, or standing repo usage above $50B outside a month- or quarter-end. Reserves below $2.85T.",
     "looser": "Fed reserve-management purchases back above $30B a month, or reverse repo back above $100B. SOFR below IORB for a full month."
@@ -16,15 +16,15 @@
     },
     "rrp": {
       "topic": "Overnight reverse repo",
-      "reading": "$1.42B on Dec 23; peaked at $19.5B on Dec 17, then fell to $0.26B on Dec 22",
+      "reading": "$0.85B on Dec 24 and $1.42B on Dec 23, after a jump to $19.5B following the Dec 17 tax date",
       "tag": "Cushion spent",
-      "note": "The bounce after the Dec 15 tax date has faded. A small uptick on Dec 23 still leaves balances far below $10B. Into year-end there is no idle cash cushion, so new bill and repo demand falls on bank reserves and the standing repo facility.",
+      "note": "Balances slipped back below $1B on Christmas Eve. Into year-end there is almost no idle cash cushion, so new bill and repo demand falls on bank reserves and the standing repo facility. Dec 31 is the key test.",
       "source": "New York Fed reverse repo operations"
     },
     "refund": {
       "topic": "Treasury issuance",
       "reading": "November refunding: coupon auction sizes unchanged, guided to stay there for at least the next several quarters",
-      "tag": "Pressure at the short end",
+      "tag": "Short-end pressure",
       "note": "New borrowing needs fall on bills. The next refunding, in early February 2027, is the test: larger coupon auctions would signal the bill market cannot take more.",
       "source": "US Treasury quarterly refunding statement"
     },
@@ -37,10 +37,10 @@
     },
     "mmf": {
       "topic": "Money market funds",
-      "reading": "$8.495T on daily data as of Dec 18, up about $46.9B in December versus $57.8B on Dec 16; weekly data $8.068T on Dec 16, down $23.2B",
-      "tag": "Cash flowing out",
-      "note": "The December gain shrank by about $10.9B in two days, so cash is still leaking out after the tax date. Assets hit a record $8.55T in November; the dip reads as seasonal tax and year-end shifts, not a move into risk assets.",
-      "source": "Crane Data; Investment Company Institute; SEC"
+      "reading": "$8.502T on daily data as of Dec 23, up about $54.2B in December; weekly data about $8.08T in the week to Dec 23, up $13.45B",
+      "tag": "Cash building",
+      "note": "The post-tax-date outflow has stopped. Weekly flows swung from −$23.2B to +$13.45B, and the December gain rebuilt from $46.9B on Dec 18 to $54.2B. Fund cash stays near record levels and available to lend in repo, which limits upward pressure on repo rates.",
+      "source": "Crane Data; Investment Company Institute"
     },
     "dates": {
       "topic": "Dates that matter",
