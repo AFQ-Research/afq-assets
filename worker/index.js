@@ -1,6 +1,6 @@
 // afqresearch.com：一个域名，两个互不隶属的网站。
 //   /       两个入口（site/root/）
-//   /cn/    谷哥看美股：订阅页 + /cn/dashboard/ 全景版看板 → worker/cn.js
+//   /cn/    谷哥财经观察：订阅页 + /cn/dashboard/ 全景版看板 → worker/cn.js
 //   /en/    AFQ Research：公开页 + /en/app/ 登录后的完整看板 → worker/en.js
 // dashboard.afqresearch.com：旧中文看板地址。浏览器访问 301 到 /cn/dashboard/；非浏览器请求（定时任务、日历订阅）照旧直接服务。
 // 两个站的代码、页面文件、cookie（Path=/cn、Path=/en）都分开；共用的只有这个分流文件。

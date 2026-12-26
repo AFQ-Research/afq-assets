@@ -1,4 +1,4 @@
-// 中文站（谷哥看美股）：afqresearch.com/cn/ 订阅页 + /cn/dashboard/ 全景版看板（订阅者口令门禁）。
+// 中文站（谷哥财经观察）：afqresearch.com/cn/ 订阅页 + /cn/dashboard/ 全景版看板（订阅者口令门禁）。
 // 看板文件仍在 site/ 根下（各定时任务照旧写 site/<看板>/），这里把 /cn/dashboard/<x> 映射到 /<x>，
 // 并在返回 HTML 时给站内绝对路径加上前缀。dashboard.afqresearch.com 上的非浏览器请求（定时任务 WebFetch、日历订阅）不加前缀，照旧服务。
 //
@@ -153,7 +153,7 @@ export async function home(req, env) {
 const GATE = `<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>订阅者专属 · 谷哥看美股</title>
+<title>订阅者专属 · 谷哥财经观察</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 /* 墨金 G1 */
@@ -177,10 +177,10 @@ small{display:block;margin-top:26px;padding-top:14px;border-top:1px solid var(--
 @media(max-width:480px){body::before{inset:0 0 auto 0;height:0;border:0;border-top:2px solid var(--gold)}body::after{display:none}h1{font-size:24px}}
 </style></head><body>
 <div class="box">
-<span class="tag">谷哥看美股 · 全景版</span>
+<span class="tag">谷哥财经观察 · 全景版</span>
 <h1>订阅者专属</h1><div class="rule"></div>
-<p>这里是 AFQ 投研看板 · 全景版：宏观看板、美联储观察、劳动力市场观察和本周美股日历，是《谷哥看美股》周报订阅者的专属内容。</p>
+<p>这里是 AFQ 投研看板 · 全景版：宏观看板、美联储观察、劳动力市场观察和本周美股日历，是《谷哥财经观察》周报订阅者的专属内容。</p>
 <p>已经订阅：请从<b>最近一期周报</b>里的看板链接进入，之后 30 天内在这台设备上可以直接打开。</p>
 <div class="btns"><a class="b b1" href="/cn/#join">免费订阅周报 →</a><a class="b b2" href="https://newsletter.afqresearch.com/archive">往期周报 ↗</a></div>
-<small>换了手机或浏览器、清过 cookie，都需要再从周报链接进入一次。<span class="wm">谷哥看美股</span></small>
+<small>换了手机或浏览器、清过 cookie，都需要再从周报链接进入一次。<span class="wm">谷哥财经观察</span></small>
 </div></body></html>`;

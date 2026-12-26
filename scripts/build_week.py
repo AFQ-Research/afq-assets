@@ -1,4 +1,4 @@
-"""谷哥看美股 · 本周市场日历生成器。
+"""谷哥财经观察 · 本周市场日历生成器。
 用法：python3 build_week.py events.json 输出目录
 产出：
   calendar_<周一>.png        X 用竖图 1080x1350（2 倍清晰度）
@@ -15,7 +15,7 @@ EV = W["events"]
 WD = "一二三四五六日"
 HOST = "dashboard.afqresearch.com"
 SITE = f"https://{HOST}/week/"
-BRAND = "谷哥看美股 · afqresearch.com"
+BRAND = "谷哥财经观察 · afqresearch.com"
 monday = W["week_start"]
 SUB_FILE = "afq-sub-64277ad0.ics"  # 订阅文件名固定不变，改了会让已订阅的读者失效；只在周报和欢迎邮件里给出，不放网页
 TH = W.get("themes", {})
@@ -52,8 +52,8 @@ def fold(line):
 
 
 stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//afqresearch.com//谷哥看美股 本周市场日历//ZH", "CALSCALE:GREGORIAN",
-     "METHOD:PUBLISH", f"X-WR-CALNAME:谷哥看美股 · 本周美股日历", "X-WR-TIMEZONE:America/New_York",
+L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//afqresearch.com//谷哥财经观察 本周市场日历//ZH", "CALSCALE:GREGORIAN",
+     "METHOD:PUBLISH", f"X-WR-CALNAME:谷哥财经观察 · 本周美股日历", "X-WR-TIMEZONE:America/New_York",
      f"X-WR-CALDESC:{ics_text('每周一更新：美股本周的宏观数据、财报与重大事件。' + BRAND)}",
      "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H",
      "BEGIN:VTIMEZONE", "TZID:America/New_York",
@@ -71,7 +71,7 @@ for i, e in enumerate(EV):
         st = dt.datetime.combine(d(e["date"]), dt.time(h, m)); en = st + dt.timedelta(minutes=30)
         L += [f"DTSTART;TZID=America/New_York:{st:%Y%m%dT%H%M%S}", f"DTEND;TZID=America/New_York:{en:%Y%m%dT%H%M%S}",
               "BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:{ics_text(e['title'])}", "TRIGGER:-PT15M", "END:VALARM"]
-    L += ["SUMMARY:" + ics_text(("★ " if e.get("star") else "") + "【谷哥看美股】" + e["title"]),
+    L += ["SUMMARY:" + ics_text(("★ " if e.get("star") else "") + "【谷哥财经观察】" + e["title"]),
           "DESCRIPTION:" + ics_text(f"{e['cat']}｜{e['why']}\n\n本周日历：{SITE}\n{BRAND}"),
           f"CATEGORIES:{ics_text(e['cat'])}", f"URL:{SITE}", "END:VEVENT"]
 L.append("END:VCALENDAR")
@@ -136,7 +136,7 @@ h1{{position:absolute;left:36px;right:36px;top:44px;font-size:44px;line-height:1
 <div class="take">{esc(W["takeaway"])}<br><em>{esc(W.get("next", ""))}</em></div>
 <div class="dl">▸ 订阅周报，日历自动存入手机：newsletter.afqresearch.com</div>
 <div class="foot"><span>这是框架观察，不是投资建议</span><span>{BRAND}</span></div>
-<div class="wm">{"".join("<span>谷哥看美股  afqresearch.com</span>" for _ in range(70))}</div>
+<div class="wm">{"".join("<span>谷哥财经观察  afqresearch.com</span>" for _ in range(70))}</div>
 <script>{{const h=document.querySelector('h1');let f=44;while(h.scrollWidth>h.clientWidth&&f>30){{f-=1;h.style.fontSize=f+'px'}}}}{{const l=document.querySelector('.list'),tk=document.querySelector('.take');let s=1;while(l.getBoundingClientRect().bottom>tk.getBoundingClientRect().top-14&&s>0.72){{s-=0.02;l.style.setProperty('--s',s)}}document.body.dataset.s=s.toFixed(2)}}</script>
 </body></html>'''
 
@@ -163,7 +163,7 @@ def gcal(e):
     else:
         h, m_ = map(int, e["time"].split(":")); st = dt.datetime.combine(d(e["date"]), dt.time(h, m_))
         dates = f"{st:%Y%m%dT%H%M%S}/{st + dt.timedelta(minutes=30):%Y%m%dT%H%M%S}"
-    q = {"action": "TEMPLATE", "text": "【谷哥看美股】" + e["title"], "dates": dates, "ctz": "America/New_York",
+    q = {"action": "TEMPLATE", "text": "【谷哥财经观察】" + e["title"], "dates": dates, "ctz": "America/New_York",
          "details": f"{e['why']}\n\n{SITE}\n{BRAND}"}
     return "https://calendar.google.com/calendar/render?" + urllib.parse.urlencode(q)
 
@@ -282,14 +282,14 @@ stars = [e for e in EV if e.get("star")]
 keys_html = "".join(f'<li><b class="num">{wd(e["date"])} {esc(tlabel(e))}</b><span>{esc(e["title"])}</span><i>{esc(e["why"])}</i></li>' for e in stars)
 legend = "".join(f'<span><i style="background:{c}"></i>{k}</span>' for k, c in CAT.items()) + '<span><i style="background:#ff5a4e"></i>重点</span>'
 page = ('<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-        f'<title>本周美股日历 {RANGE} · 谷哥看美股</title>\n<meta name="description" content="{esc(W["headline"])}">\n'
-        f'<meta property="og:title" content="本周美股日历 {RANGE} · 谷哥看美股"><meta property="og:description" content="{esc(W["headline"])}">\n'
+        f'<title>本周美股日历 {RANGE} · 谷哥财经观察</title>\n<meta name="description" content="{esc(W["headline"])}">\n'
+        f'<meta property="og:title" content="本周美股日历 {RANGE} · 谷哥财经观察"><meta property="og:description" content="{esc(W["headline"])}">\n'
         f'<meta property="og:image" content="{SITE}calendar_{monday}.png"><meta name="twitter:card" content="summary_large_image">\n'
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">\n'
         '<style>\n' + BASE_CSS + WEEK_CSS + '</style>\n</head>\n<body>\n'
         '<header class="mast"><div class="wrap">\n'
-        '  <a class="logo" href="/"><b>谷哥看美股</b><span>用大师的眼光看宏观</span></a>\n'
+        '  <a class="logo" href="/"><b>谷哥财经观察</b><span>用大师的眼光看宏观</span></a>\n'
         '  <nav><a href="/macro/">宏观</a><a href="/fed/">美联储</a><a href="/stress/">压力</a><a href="/labor/">劳动力</a><a class="on" href="/week/">本周日历</a></nav>\n'
         '  <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>\n'
         '</div></header>\n<main class="wrap">\n'
@@ -305,8 +305,8 @@ page = ('<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n<
         '  </section>\n'
         f'  <section class="card c1" id="events"><span class="idx">01</span>\n    <div class="sec"><h2>本周事件<small>时间为美东，红色标出的是本周重点</small></h2><div class="legend">{legend}</div></div>\n'
         f'    <div class="days">{days_html}</div>\n  </section>\n'
-        '  <div class="subs" style="margin-top:14px"><div><b>每周六晚（美东），一期周报讲清这一周</b><span>《谷哥看美股》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>\n'
-        '  <footer><span>这是框架观察，不是投资建议</span><span>谷哥看美股 · <a href="https://x.com/GrantJiao">@GrantJiao</a> · <a href="https://newsletter.afqresearch.com/archive">Newsletter</a></span></footer>\n'
+        '  <div class="subs" style="margin-top:14px"><div><b>每周六晚（美东），一期周报讲清这一周</b><span>《谷哥财经观察》周报：只写看板上真正变了的东西。</span></div><a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>\n'
+        '  <footer><span>这是框架观察，不是投资建议</span><span>谷哥财经观察 · <a href="https://x.com/GrantJiao">@GrantJiao</a> · <a href="https://newsletter.afqresearch.com/archive">Newsletter</a></span></footer>\n'
         '</main>\n</body>\n</html>\n')
 open(os.path.join(outdir, "index.html"), "w", encoding="utf-8").write(page)
 print(json.dumps({"png": png, "list_bottom_px": bottom, "limit_px": "take-14", "events": len(EV)}, ensure_ascii=False))

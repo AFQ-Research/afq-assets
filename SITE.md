@@ -3,7 +3,7 @@
 | 地址 | 归属 | 文件 | 代码 |
 |---|---|---|---|
 | `afqresearch.com/` | 两个入口（左英文、右中文） | `site/root/index.html` | `worker/index.js` |
-| `afqresearch.com/cn/` | 谷哥看美股：周报订阅页 | `site/home/`（照旧由 build_home.py / build_tiers.py 生成） | `worker/cn.js` |
+| `afqresearch.com/cn/` | 谷哥财经观察：周报订阅页 | `site/home/`（照旧由 build_home.py / build_tiers.py 生成） | `worker/cn.js` |
 | `afqresearch.com/cn/dashboard/…` | 中文全景版看板（订阅者口令门禁） | `site/` 根下各看板（定时任务照旧写 `site/<看板>/`） | `worker/cn.js`：把 `/cn/dashboard/x` 映射到 `/x`，返回 HTML 时给站内绝对路径加前缀 |
 | `afqresearch.com/en/…` | AFQ Research 英文站公开页 | `site/en-site/`（`scripts/build_en_site.py` 生成） | `worker/en.js` |
 | `afqresearch.com/en/app/…` | 英文 Pro：登录后的完整看板 | `site/en-app/`（同上，英文全景页套纸色皮肤） | `worker/en.js`：用户名 + 密码 |
@@ -28,7 +28,7 @@
 # 以下为 2026-12-16 之前的说明（中文看板部分仍然有效；地址以上表为准）
 
 ## 主域名 afqresearch.com（2026-12-06 起由本 Worker 提供）
-- `site/home/index.html`：周报免费订阅页（单页）。设计稿在 Claude 画布"谷哥看美股 · 订阅页改版"，改版时先改画布再转成这个文件。
+- `site/home/index.html`：周报免费订阅页（单页）。设计稿在 Claude 画布"谷哥看美股 · 订阅页改版"（改名前的画布名），改版时先改画布再转成这个文件。
 - Worker 按域名分流：`afqresearch.com` 读 `site/home/`，不经过门禁；`www` 301 到主域名；主域名上的 /dashboard /macro /stress /labor /week 旧链接 301 到 dashboard 子域名。
 - 订阅表单直接 POST 到 `https://newsletter.afqresearch.com/api/v1/free?nojs=true`（字段 email）。
 - 动态部分由 `scripts/build_home.py` 生成（两个页面里 `<!-- BEGIN:x -->…<!-- END:x -->` 之间的内容，不要手改）：
