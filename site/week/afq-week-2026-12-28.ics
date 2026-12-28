@@ -1,0 +1,220 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//afqresearch.com//谷哥财经观察 本周市场日历//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:谷哥财经观察 · 本周美股日历
+X-WR-TIMEZONE:America/New_York
+X-WR-CALDESC:每周一更新：美股本周的宏观数据、财报与重
+ 大事件。谷哥财经观察 · afqresearch.com
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:STANDARD
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2026-12-28-d2de8e2dbada@afqresearch.com
+DTSTAMP:20261228T110756Z
+DTSTART;TZID=America/New_York:20261228T083000
+DTEND;TZID=America/New_York:20261228T090000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:11月商品贸易逆差（初值）
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥财经观察】11月商品贸易逆差（初值）
+DESCRIPTION:数据｜预期-1460亿，前值-1497亿；看净出口\n\n
+ 本周日历：https://dashboard.afqresearch.com/week/\n谷哥财经观
+ 察 · afqresearch.com
+CATEGORIES:数据
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-28-838ccdfbdf0e@afqresearch.com
+DTSTAMP:20261228T110756Z
+DTSTART;TZID=America/New_York:20261228T113000
+DTEND;TZID=America/New_York:20261228T120000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2年、5年期国债拍卖（共1390亿美元）
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥财经观察】2年、5年期国债拍卖（共1390亿
+ 美元）
+DESCRIPTION:事件｜5年期13:00；需求弱则利率上行压成长股\
+ n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥财经
+ 观察 · afqresearch.com
+CATEGORIES:事件
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-29-7cafbf486903@afqresearch.com
+DTSTAMP:20261228T110756Z
+DTSTART;TZID=America/New_York:20261229T090000
+DTEND;TZID=America/New_York:20261229T093000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:10月 Case-Shiller 20城房价
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥财经观察】10月 Case-Shiller 20城房价
+DESCRIPTION:数据｜同比预期2.4%，前值2.6%；看降温幅度\n\n
+ 本周日历：https://dashboard.afqresearch.com/week/\n谷哥财经观
+ 察 · afqresearch.com
+CATEGORIES:数据
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-30-c09073c3a928@afqresearch.com
+DTSTAMP:20261228T110756Z
+DTSTART;TZID=America/New_York:20261230T094500
+DTEND;TZID=America/New_York:20261230T101500
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:12月芝加哥 PMI
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥财经观察】12月芝加哥 PMI
+DESCRIPTION:数据｜预期56.6，前值57.4；看扩张能否延续\n\n
+ 本周日历：https://dashboard.afqresearch.com/week/\n谷哥财经观
+ 察 · afqresearch.com
+CATEGORIES:数据
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-30-fb58dd875b72@afqresearch.com
+DTSTAMP:20261228T110756Z
+DTSTART;TZID=America/New_York:20261230T140000
+DTEND;TZID=America/New_York:20261230T143000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:美联储12月会议纪要
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:★ 【谷哥财经观察】美联储12月会议纪要
+DESCRIPTION:事件｜12月加息至4.00–4.25%；看明年加几次\n\n
+ 本周日历：https://dashboard.afqresearch.com/week/\n谷哥财经观
+ 察 · afqresearch.com
+CATEGORIES:事件
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-30-b16b62d2ec9e@afqresearch.com
+DTSTAMP:20261228T110756Z
+DTSTART;TZID=America/New_York:20261230T203000
+DTEND;TZID=America/New_York:20261230T210000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:中国12月官方制造业 PMI
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥财经观察】中国12月官方制造业 PMI
+DESCRIPTION:数据｜预期49.4，前值49.4；看能否重回50\n\n本
+ 周日历：https://dashboard.afqresearch.com/week/\n谷哥财经观察 
+ · afqresearch.com
+CATEGORIES:数据
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-e499628b9445@afqresearch.com
+DTSTAMP:20261228T110756Z
+DTSTART;TZID=America/New_York:20261231T083000
+DTEND;TZID=America/New_York:20261231T090000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:初请失业金（截至12/26当周）
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥财经观察】初请失业金（截至12/26当周）
+DESCRIPTION:数据｜预期18.5万，前值18.1万；低位即就业仍
+ 紧\n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥财
+ 经观察 · afqresearch.com
+CATEGORIES:数据
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-d7161bb0d961@afqresearch.com
+DTSTAMP:20261228T110756Z
+DTSTART;TZID=America/New_York:20261231T140000
+DTEND;TZID=America/New_York:20261231T143000
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:债市14:00提前收盘；2026年最后交易日
+TRIGGER:-PT15M
+END:VALARM
+SUMMARY:【谷哥财经观察】债市14:00提前收盘；2026年最后
+ 交易日
+DESCRIPTION:事件｜美股正常16:00收盘；年末调仓放大波动\n
+ \n本周日历：https://dashboard.afqresearch.com/week/\n谷哥财经观
+ 察 · afqresearch.com
+CATEGORIES:事件
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-10f9ecad8d36@afqresearch.com
+DTSTAMP:20261228T110756Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:★ 【谷哥财经观察】芯片出口管制法案不签自动
+ 成法
+DESCRIPTION:事件｜特朗普称不签也不否决；压英伟达与设
+ 备股\n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥
+ 财经观察 · afqresearch.com
+CATEGORIES:事件
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-188832b30970@afqresearch.com
+DTSTAMP:20261228T110756Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:★ 【谷哥财经观察】加拿大汽车、钢铁50%关税期
+ 限
+DESCRIPTION:事件｜正式命令未签，或再延期；牵动车企成
+ 本\n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥财
+ 经观察 · afqresearch.com
+CATEGORIES:事件
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-3a67fa030ca8@afqresearch.com
+DTSTAMP:20261228T110756Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:【谷哥财经观察】Medicare 第二批15种药谈判价生效
+DESCRIPTION:事件｜司美格鲁肽降至274美元/月；压诺和诺德
+ \n\n本周日历：https://dashboard.afqresearch.com/week/\n谷哥财经
+ 观察 · afqresearch.com
+CATEGORIES:事件
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-9778db1b9bf8@afqresearch.com
+DTSTAMP:20261228T110756Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:【谷哥财经观察】元旦：美股、美债休市
+DESCRIPTION:事件｜1/4 周一恢复交易\n\n本周日历：https://das
+ hboard.afqresearch.com/week/\n谷哥财经观察 · afqresearch.com
+CATEGORIES:事件
+URL:https://dashboard.afqresearch.com/week/
+END:VEVENT
+END:VCALENDAR
