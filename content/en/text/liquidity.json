@@ -1,7 +1,7 @@
 {
-  "asof": "2026-12-24",
-  "headline": "Liquidity stays tight into year-end as repo rates edge higher.",
-  "take": "The index slips to −23 from −15 last week. SOFR printed 4bp over IORB on Dec 23, lifting the five-day average to 2.6bp. Reserves plus reverse repo at $3.01T score −31, the weakest part.",
+  "asof": "2026-12-28",
+  "headline": "Liquidity holds at tight as repo spreads widen into year-end.",
+  "take": "The index holds at −23, Tight, versus −15 last week. SOFR printed 7bp over IORB on Dec 24, pushing the five-day average to 3.6bp and its score to −36. Quiet standing repo usage keeps the index from sliding.",
   "turns": {
     "tighter": "The five-day SOFR spread over IORB widening further, SOFR above the standing repo rate for three straight sessions, or standing repo usage above $50B outside a month- or quarter-end. Reserves below $2.85T.",
     "looser": "Fed reserve-management purchases back above $30B a month, or reverse repo back above $100B. SOFR below IORB for a full month."
@@ -16,9 +16,9 @@
     },
     "rrp": {
       "topic": "Overnight reverse repo",
-      "reading": "$0.85B on Dec 24 and $1.42B on Dec 23, after a jump to $19.5B following the Dec 17 tax date",
+      "reading": "$0.85B on Dec 28, flat with Dec 24, after a jump to $19.5B following the Dec 17 tax date",
       "tag": "Cushion spent",
-      "note": "Balances slipped back below $1B on Christmas Eve. Into year-end there is almost no idle cash cushion, so new bill and repo demand falls on bank reserves and the standing repo facility. Dec 31 is the key test.",
+      "note": "Year-end week opens with less than $1B parked at the Fed. There is almost no idle cash left to draw, so year-end bill and repo demand falls on bank reserves and the standing repo facility. Dec 31 is the key test.",
       "source": "New York Fed reverse repo operations"
     },
     "refund": {

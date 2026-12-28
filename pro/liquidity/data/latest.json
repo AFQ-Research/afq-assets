@@ -1,15 +1,15 @@
 {
- "built": "2026-12-24",
- "asof": "2026-12-24",
+ "built": "2026-12-28",
+ "asof": "2026-12-28",
  "asof_week": "2026-12-18",
- "asof_day": "2026-12-24",
+ "asof_day": "2026-12-28",
  "iorb": 4.15,
  "index": {
   "value": -23,
   "level": "偏紧",
   "prev": -15
  },
- "headline": "AFQ 流动性松紧指数 −23 偏紧：准备金 + 逆回购最紧（−31），常备回购用量最松（−1）",
+ "headline": "AFQ 流动性松紧指数 −23 偏紧：SOFR − IORB最紧（−36），常备回购用量最松（+20）",
  "comps": [
   {
    "key": "base",
@@ -21,15 +21,15 @@
   {
    "key": "spr",
    "name": "SOFR − IORB（5 日均）",
-   "raw": 2.6,
-   "score": -26,
+   "raw": 3.6,
+   "score": -36,
    "weight": 0.4
   },
   {
    "key": "srf",
    "name": "常备回购用量（20 日均）",
-   "raw": 5.18,
-   "score": -1,
+   "raw": 4.02,
+   "score": 20,
    "weight": 0.2
   }
  ],
@@ -61,10 +61,10 @@
   {
    "k": "spr",
    "label": "SOFR − IORB",
-   "value": "+4",
+   "value": "+7",
    "unit": "bp",
-   "sub": "5 日均 +2.6 bp",
-   "date": "2026-12-23"
+   "sub": "5 日均 +3.6 bp",
+   "date": "2026-12-24"
   },
   {
    "k": "srf",
@@ -72,7 +72,7 @@
    "value": "0.00",
    "unit": "亿美元",
    "sub": "近 20 日最高 417 亿（11/30）",
-   "date": "2026-12-24"
+   "date": "2026-12-28"
   },
   {
    "k": "fed",
@@ -1208,13 +1208,13 @@
   {
    "id": "rrp",
    "topic": "隔夜逆回购（ON RRP）",
-   "reading": "12/24 为 8.5 亿美元；12/23 为 14.15 亿，12/17 缴税日后曾冲到 195.02 亿",
-   "date": "2026-12-24",
+   "reading": "12/28 为 8.5 亿美元，与 12/24 持平；12/17 缴税日后曾冲到 195.02 亿",
+   "date": "2026-12-28",
    "src": "FRED RRPONTSYD",
-   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2026-12-04&coed=2026-12-24",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2026-12-08&coed=2026-12-28",
    "tag": "缓冲耗尽",
    "cls": "is-warn",
-   "note": "平安夜回落到 10 亿以下，跨年前一周仍几乎没有闲钱缓冲。年末新增的短债和回购需求只能靠准备金和常备回购承接，12/31 是关键检验。"
+   "note": "跨年前最后一周开局仍不足 10 亿，逆回购里几乎没有闲钱可抽。年末短债和回购需求只能靠准备金和常备回购承接，12/31 是关键检验。"
   },
   {
    "id": "refund",
