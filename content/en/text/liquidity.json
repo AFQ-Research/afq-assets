@@ -1,9 +1,9 @@
 {
   "asof": "2026-12-28",
-  "headline": "Liquidity holds at tight as repo spreads widen into year-end.",
-  "take": "The index holds at −23, Tight, versus −15 last week. SOFR printed 7bp over IORB on Dec 24, pushing the five-day average to 3.6bp and its score to −36. Quiet standing repo usage keeps the index from sliding.",
+  "headline": "Liquidity tightens as the reserve base thins into year-end.",
+  "take": "The index falls to −30, Tight, from −22 last week. Reserves plus reverse repo dropped to $2.95T in the Dec 25 week, down $12.2B in four weeks, scoring −49. Watch Dec 31 repo rates.",
   "turns": {
-    "tighter": "The five-day SOFR spread over IORB widening further, SOFR above the standing repo rate for three straight sessions, or standing repo usage above $50B outside a month- or quarter-end. Reserves below $2.85T.",
+    "tighter": "Reserves below $2.85T, SOFR above the standing repo rate for three straight sessions, or standing repo usage above $50B outside a month- or quarter-end. With the reserve base already at $2.95T, the first trigger is the closest.",
     "looser": "Fed reserve-management purchases back above $30B a month, or reverse repo back above $100B. SOFR below IORB for a full month."
   },
   "fund": {
