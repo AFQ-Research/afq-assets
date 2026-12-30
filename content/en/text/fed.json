@@ -1,7 +1,7 @@
 {
   "asof": "2026-12-29",
-  "headline": "The Fed's hawkish lean holds; January hike odds edge back up to 86%.",
-  "take": "The index holds at 69.8, a hawkish lean, with no new Fed remarks since Dec 18. Williams, Hammack and Musalem still back 2027 hikes; futures agree, pricing about 2.5 hikes by September.",
+  "headline": "December minutes point to more Fed hikes; January odds hold near 86%.",
+  "take": "The index holds at 69.8, a hawkish lean. Today's minutes show almost all officials expect further hikes and a couple favored a bigger December move. Futures agree, pricing about 2.5 hikes by September.",
   "pricing": "Moves were small. January hike odds rose to 86% from 84%; March held at 75% and April slipped to 35% from 37%. Futures price 62.5bp, about 2.5 hikes, by September, peaking at 4.765%. No cuts are priced.",
   "people": {
     "Michelle Bowman": "Backed the December hike. Inflation is higher and more persistent than she expected, but policy is not on a preset course and financial conditions have tightened significantly.",
@@ -38,7 +38,7 @@
   },
   "meetings": {
     "2026-12-09": {
-      "gist": "Raised the range 25bp to 4.00%–4.25%, unanimously. The statement described strong growth, resilient spending and still-elevated inflation, with no guidance on the path. The median dot for end-2027 rose to 4.6% from 4.1%, implying two more hikes next year; 8 of 18 projected three. 2027 core PCE was revised up to 2.7%. Interest on reserves is 4.15% and the standing repo rate 4.25%. Minutes are expected Dec 30."
+      "gist": "Raised the range 25bp to 4.00%–4.25%, unanimously, with no guidance on the path. The median dot for end-2027 rose to 4.6% from 4.1%, implying two more hikes next year; 8 of 18 projected three. Minutes (Dec 30): most saw progress on inflation stalled, and almost all expect further increases. A couple favored 50bp in December and said larger moves could be justified if inflation fails to improve. A shift in AI investment expectations was flagged as a downside risk."
     },
     "2026-10-28": {
       "gist": "Held the range at 3.75%–4.00%. The statement said more information was needed. Minutes showed nearly all officials expected a December hike and two raised the idea of 50bp; most worried inflation would persist after oil, tariffs and AI investment effects fade.",
@@ -61,10 +61,6 @@
   },
   "watch": [
     [
-      "Dec 30",
-      "December FOMC minutes"
-    ],
-    [
       "Jan 8",
       "December jobs report"
     ],
@@ -79,6 +75,10 @@
     [
       "Jan 28",
       "December PCE"
+    ],
+    [
+      "Feb 5",
+      "January jobs report"
     ]
   ]
 }
