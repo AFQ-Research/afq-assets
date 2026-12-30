@@ -122,7 +122,7 @@ def w(path, text):
 # 全景版：site/<看板>/（订阅者可看）；专业版：site/pro/<看板>/（门禁只放行专业版用户）。
 # 菜单：全景版的看板平铺；“专业版 ▾”下拉列出专业版栏目。非专业版用户点下拉里的项目，弹出说明窗，不跳转。
 SHOW_PRO = False  # 2026-12-09 Grant：专业版暂不公开——菜单、首页、说明窗都不出现专业版；/pro/ 门禁照旧，只有专业版口令能看
-FREE = [('fed', '美联储'), ('liquidity', '流动性'), ('inflation', '通胀'), ('labor', '劳动力'), ('macro', '跨资产'), ('week', '日历'), ('record', '记录')]  # 菜单顺序（2026-12-09 Grant）
+FREE = [('fed', '美联储'), ('liquidity', '流动性'), ('inflation', '通胀'), ('labor', '劳动力'), ('macro', '跨资产'), ('aifund', 'AI 融资'), ('trust', 'AI 体检'), ('week', '日历'), ('record', '记录')]  # 菜单顺序（2026-12-09 Grant；2026-12-30 加 AI 融资压力、大模型六维体检）
 REDIRECT = {'stress': '/macro/#stress'}  # 2026-12-09：压力并入跨资产看板；/stress/ 只留数据（给跨资产页、记录页、首页用），页面转过去
 PRO_ITEMS = [  # key, 栏目名, 一句话（仓库里已有的才列；新栏目逐项加在这里）
     ('macro', 'AFQ 跨资产看板', '四类资产逐项信号、得分依据与转向条件，周期钟摆 17 项清单与证据'),
@@ -132,7 +132,7 @@ PRO_ITEMS = [  # key, 栏目名, 一句话（仓库里已有的才列；新栏�
     ('inflation', 'AFQ 通胀观察 · 专业版', '下一次 CPI、PCE 的实时预测与历史误差、调查偏离预警，方向指数的分项、走势与转向条件'),
     ('labor', '劳动力市场观察 · 专业版', '全景版全部内容，加上四个分项的换档条件'),
 ]
-TITLE = {'macro': 'AFQ 跨资产看板', 'fed': '美联储观察', 'labor': '劳动力市场观察', 'stress': 'AFQ 跨资产压力热力图', 'week': '本周美股日历', 'liquidity': 'AFQ 流动性观察', 'inflation': 'AFQ 通胀观察'}
+TITLE = {'aifund': 'AFQ AI 融资压力指数', 'trust': 'AFQ 大模型六维体检', 'macro': 'AFQ 跨资产看板', 'fed': '美联储观察', 'labor': '劳动力市场观察', 'stress': 'AFQ 跨资产压力热力图', 'week': '本周美股日历', 'liquidity': 'AFQ 流动性观察', 'inflation': 'AFQ 通胀观察'}
 
 def nav(active, pro):
     a = ['<a%s href="/%s/">%s</a>' % (' class="on"' if (k == active and not pro) else '', k, n) for k, n in FREE]
@@ -322,8 +322,11 @@ def g1(html):
     html = re.sub(r'<footer>.*?</footer>', G1_FOOT, html, count=1, flags=re.S)
     return html.replace('</style>', G1_SKIN + '\n</style>', 1)
 
+YT = 'https://www.youtube.com/@gugecaijing'  # 2026-12-30：各看板页右上角入口改为 YouTube 频道
+
 def dress(html, key, pro):
     html, n = re.subn(r'<nav>.*?</nav>', lambda m: nav(key, pro), html, count=1, flags=re.S)
+    html = re.sub(r'<a class="cta" href="[^"]*"[^>]*>[^<]*</a>', '<a class="cta" href="%s" target="_blank" rel="noopener">YouTube ↗</a>' % YT, html, count=1)
     if not n: sys.exit('STOP: no <nav> in ' + key)
     html = re.sub(r'<script>/\*EDITION\*/.*?</script>\n?', '', html, flags=re.S)
     html = re.sub(r'<script></script>\n?', '', html)

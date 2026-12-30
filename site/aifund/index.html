@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="g1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AFQ AI 融资压力指数 · 谷哥财经观察</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500&family=Bodoni+Moda:ital,wght@1,900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/g1.css">
+<style>
+.khead{display:flex;align-items:baseline;gap:12px;padding:12px 0 10px;border-top:1px solid var(--gold-line);flex-wrap:wrap}
+.khead .idx{font:400 11px/1 var(--f-mono);letter-spacing:2px;color:var(--gold)}
+.khead h2{font:700 16px/1.4 var(--f-title)}
+.khead small{font:400 10.5px/1.6 var(--f-mono);letter-spacing:.5px;color:var(--ink-2)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);padding-bottom:14px}
+.top>*{padding:0 28px;border-left:1px solid var(--gold-faint)}.top>*:first-child{padding-left:0;border-left:0}.top>*:last-child{padding-right:0}
+.big{display:flex;align-items:baseline;gap:12px;margin:2px 0 6px}
+.big b{font:900 italic 72px/1 var(--f-hero);font-variant-numeric:tabular-nums}
+.big span{font:700 20px/1 var(--f-title)}
+.t0{color:#7f9cb5}.t1{color:var(--ink)}.t2{color:var(--gold)}.t3{color:var(--bear)}.t4{color:#e0603f}
+.scale{position:relative;height:8px;margin:14px 0 4px;background:linear-gradient(90deg,rgba(127,156,181,.55),rgba(201,169,106,.3) 50%,rgba(210,122,92,.7));border-radius:1px}
+.scale i{position:absolute;top:-5px;width:3px;height:18px;background:var(--ink);transform:translateX(-50%)}
+.scale span{position:absolute;top:-2px;width:1px;height:12px;background:rgba(236,230,216,.35)}
+.sl{display:flex;justify-content:space-between;font:400 10px/1.6 var(--f-mono);color:var(--ink-3);letter-spacing:1px}
+.bands{font:400 10.5px/1.7 var(--f-mono);color:var(--ink-2);margin-top:8px}
+.chg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;border-top:1px solid var(--grid)}
+.chg div{padding:8px 0 4px}.chg .v{font:400 22px/1.3 var(--f-mono);font-variant-numeric:tabular-nums}
+.chg .k{font-size:11px;color:var(--ink-2)}
+.pil div{display:grid;grid-template-columns:120px minmax(0,1fr) 52px 70px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--grid)}
+.pil div:first-child{border-top:0}
+.pil b{font:700 14px/1.4 var(--f-title)}
+.pil .bar{position:relative;height:10px;background:var(--grid)}
+.pil .bar i{position:absolute;left:0;top:0;height:10px}
+.pil .bar s{position:absolute;top:-3px;width:1px;height:16px;background:rgba(236,230,216,.3)}
+.pil em{font:600 15px/1 var(--f-mono);font-style:normal;text-align:right}
+.pil small{font:400 11px/1.3 var(--f-mono);color:var(--ink-3);text-align:right}
+.hc{height:300px;position:relative}.hc svg{display:block;width:100%;height:100%}
+.lg{font:400 10.5px/1.6 var(--f-mono);color:var(--ink-3);margin-top:4px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{font:400 10.5px/1.5 var(--f-mono);letter-spacing:1px;color:var(--ink-3);text-align:right;padding:6px 8px;border-bottom:1px solid var(--gold-faint);white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left;padding-left:0}
+table.t td{padding:8px 8px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+table.t td.n{font-family:var(--f-mono)}
+table.t .p{display:block;font-size:11px;color:var(--ink-3)}
+table.t .src{font-size:11px;color:var(--ink-3);text-align:left;max-width:260px}
+.row2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding-bottom:14px}
+.row2>*{padding:0 28px;border-left:1px solid var(--gold-faint)}.row2>*:first-child{padding-left:0;border-left:0}.row2>*:last-child{padding-right:0}
+.meth p{font-size:13px;line-height:1.8;color:var(--ink-2);margin-bottom:8px}.meth b{color:var(--ink)}
+@media(max-width:1100px){.top,.row2{grid-template-columns:1fr}.top>*,.row2>*{padding:0!important;border-left:0!important}.top>*+*,.row2>*+*{margin-top:14px;padding-top:12px!important;border-top:1px solid var(--gold-faint)}}
+@media(max-width:680px){.big b{font-size:56px}.pil div{grid-template-columns:96px minmax(0,1fr) 44px}.pil small{display:none}table.t .src{display:none}}
+/*EDITION*/
+html{--pro:#e8b45a}
+.mast .wrap{position:relative}
+.mast nav{align-items:center}
+.prodd{position:relative}
+.pbtn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid rgba(232,180,90,.55);border-radius:999px;color:var(--pro);font:inherit;font-size:13px;padding:1px 10px;cursor:pointer;line-height:20px}
+.pbtn i{width:0;height:0;border:4px solid transparent;border-top-color:currentColor;margin-top:4px}
+.prodd.on .pbtn,.pbtn:hover{background:rgba(232,180,90,.12)}
+.pmenu{display:none;position:absolute;right:0;top:calc(100% + 10px);width:340px;padding:8px;background:#0e1729;border:1px solid rgba(232,180,90,.35);border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:50}
+.prodd.open .pmenu{display:block}
+@media(hover:hover){.prodd:hover .pmenu{display:block}.prodd:hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}}
+.pmenu .ph{padding:6px 10px 8px;border-bottom:1px solid var(--rule);margin-bottom:4px;font-size:13px;color:var(--pro);font-weight:700}
+.pmenu .ph small{display:block;font-size:11.5px;color:var(--dim);font-weight:400}
+.pmenu .pi{display:block;padding:8px 10px;border-radius:4px;text-decoration:none}
+.pmenu .pi:hover{background:rgba(232,180,90,.08)}
+.pmenu .pi b{display:block;font-size:13.5px;color:var(--ink);font-weight:500}
+.pmenu .pi span{display:block;font-size:12px;color:var(--mut);line-height:1.5}
+.pmenu .pf{padding:8px 10px 4px;border-top:1px solid var(--rule);margin-top:4px;font-size:11.5px;color:var(--dim)}
+html.t2 .pmenu .pf{display:none}
+.kicker .ed{color:var(--mut);margin-right:8px}.kicker .ed b{font-weight:500;color:var(--cyan)}
+html.is-pro .kicker .ed b{color:var(--pro)}
+.pmodal{position:fixed;inset:0;background:rgba(5,9,18,.72);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.pmodal.open{display:flex}
+.pmodal .box{max-width:460px;width:100%;background:#0e1729;border:1px solid rgba(232,180,90,.45);border-radius:8px;padding:24px 24px 20px;position:relative}
+.pmodal .tag{font-size:11.5px;color:var(--pro);border:1px solid rgba(232,180,90,.5);border-radius:999px;padding:1px 9px}
+.pmodal h3{font-size:19px;color:var(--ink);margin:12px 0 4px}
+.pmodal .what{font-size:13.5px;color:var(--ink2);line-height:1.7;margin-bottom:10px}
+.pmodal .why{font-size:13px;color:var(--mut);line-height:1.7;border-top:1px solid var(--rule);padding-top:10px}
+.pmodal .row{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.pmodal .soon{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:rgba(232,180,90,.16);color:var(--pro);font-size:13.5px}
+.pmodal .x{position:absolute;right:12px;top:8px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+@media(max-width:680px){.mast .wrap{flex-wrap:wrap;row-gap:4px}.mast .logo span{display:none}
+ .mast nav{display:flex!important;order:3;width:100%;margin-left:0;gap:16px;font-size:13px;padding:2px 0 8px;overflow-x:auto;scrollbar-width:none}
+ .mast nav::-webkit-scrollbar{display:none}.mast nav>a,.pbtn{white-space:nowrap;flex:none}.pmenu .pi{white-space:normal}
+ .pmenu{position:fixed;left:12px;right:12px;top:92px;width:auto}}
+/*END EDITION*/
+/*EDITION*/
+.pbtn{border-radius:2px!important;border-color:var(--gold-line)!important;font:400 12px/20px var(--f-mono)!important;letter-spacing:2px;padding:2px 10px!important}
+.prodd.on .pbtn,.pbtn:hover{background:var(--gold)!important;color:var(--bg)!important}
+.pmenu{background:var(--bg-raise)!important;border:1px solid var(--gold-line)!important;border-radius:0!important;box-shadow:none!important;text-transform:none;letter-spacing:0}
+.pmenu .ph{font:700 15px/1.5 var(--f-title)!important;border-bottom-color:var(--gold-line)!important}
+.pmenu .ph small{font:400 10px/1.8 var(--f-mono)!important;letter-spacing:2px;color:var(--ink-2)!important}
+.pmenu .pi{border-radius:0!important;border-left:2px solid transparent}
+.pmenu .pi:hover{background:var(--bg-hover)!important;border-left-color:var(--gold)}
+.pmenu .pi b{font:700 14px/1.6 var(--f-title)!important}
+.pmenu .pi span{font:400 12px/1.6 var(--f-body)!important;color:var(--ink-2)!important}
+.pmenu .pf{font:400 10px/1.8 var(--f-mono)!important;letter-spacing:2px;border-top-color:var(--gold-faint)!important}
+.pmodal{background:rgba(10,9,7,.8)!important}
+.pmodal .box{background:var(--bg-raise)!important;border:1px solid var(--gold-line)!important;border-radius:0!important;outline:1px solid var(--gold-faint);outline-offset:-6px;padding:28px 28px 24px!important}
+.pmodal .tag{border-radius:0!important;border:0!important;padding:0!important;font:400 11px/1 var(--f-mono)!important;letter-spacing:2px}
+.pmodal h3{font:900 22px/1.4 var(--f-title)!important}
+.pmodal .why{border-top-color:var(--gold-faint)!important}
+.pmodal .soon{border-radius:2px!important;background:transparent!important;border:1px solid var(--gold);font:400 11px/1 var(--f-mono)!important;letter-spacing:2px;height:32px!important}
+/*END EDITION*/
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <a class="logo" href="/"><b>谷哥财经观察</b></a>
+  <nav><a href="/fed/">美联储</a><a href="/liquidity/">流动性</a><a href="/inflation/">通胀</a><a href="/labor/">劳动力</a><a href="/macro/">跨资产</a><a class="on" href="/aifund/">AI 融资</a><a href="/trust/">AI 体检</a><a href="/week/">日历</a><a href="/record/">记录</a></nav>
+  <a class="cta" href="https://www.youtube.com/@gugecaijing" target="_blank" rel="noopener">YouTube ↗</a>
+</div></header>
+<main class="wrap">
+  <section class="lead">
+    <p class="kicker"><span class="ed">AFQ 投研看板 · <b>全景版</b></span>AI Funding Stress</p>
+    <h1>AFQ <em>AI 融资压力指数</em></h1>
+    <p class="thesis" id="headline">—</p>
+    <p class="deck">AI 公司借钱有多难：发行人信用、公开债市场、私募信贷、股权融资窗口、资本开支缺口五个支柱，合成一个 0 到 100 的读数，越高越紧。数据来自公开市场价格和公司财报，每周更新。这是框架信号，不是投资建议。</p>
+    <div class="stamp">数据更新<b id="asof">—</b>周频，最新一点为最近收盘</div>
+  </section>
+
+  <div class="khead"><span class="idx">01</span><h2>AI 融资压力指数</h2><small>0–100，越高越紧；和指数自身的历史比，50 为长期平均</small></div>
+  <div class="top">
+    <section>
+      <div class="big"><b id="iv">—</b><span id="il">—</span></div>
+      <div class="scale"><span style="left:25%"></span><span style="left:50%"></span><span style="left:75%"></span><span style="left:90%"></span><i id="ipt"></i></div>
+      <div class="sl"><span>0 宽松</span><span>50</span><span>100 极度紧张</span></div>
+      <p class="bands">&lt;25 宽松 · 25–50 中性偏松 · 50–75 偏紧 · 75–90 紧张 · ≥90 极度紧张</p>
+      <div class="chg" id="chg"></div>
+    </section>
+    <section>
+      <p class="lbl" style="margin-bottom:6px">五个支柱 · 0–100</p>
+      <div class="pil" id="pil"></div>
+    </section>
+  </div>
+
+  <div class="khead"><span class="idx">02</span><h2>指数走势</h2><small>2020 年起每周读数；浅色线为五个支柱</small></div>
+  <div style="padding-bottom:14px"><div class="hc" id="hc"></div><p class="lg" id="lg"></p></div>
+
+  <div class="khead"><span class="idx">03</span><h2>分项读数</h2><small>原始值都是“越大越紧”的口径；z 为和该分项自身历史相比的偏离</small></div>
+  <div style="padding-bottom:14px;overflow-x:auto"><table class="t" id="comps"><thead><tr><th>支柱 · 分项</th><th>最新值</th><th>z</th><th>13 周变化</th></tr></thead><tbody></tbody></table></div>
+
+  <div class="khead"><span class="idx">04</span><h2>信用违约互换（CDS）实测报价</h2><small>5 年期，基点；新闻转引的最近一次报价，只作对照，不进指数</small></div>
+  <div class="row2">
+    <section style="overflow-x:auto"><table class="t" id="cds"><thead><tr><th>公司</th><th>最近报价</th><th>约一个月前</th><th>来源</th></tr></thead><tbody></tbody></table></section>
+    <section class="meth">
+      <p><b>怎么读：</b>CDS 是给一家公司的债务买保险的年费，基点越高，市场越担心它还不上钱。100 基点即每年 1%。</p>
+      <p>CDS 没有免费的完整历史，所以指数里的“发行人信用”用股价、市值和负债推算的违约距离代替，这里列出的新闻报价用来核对方向。</p>
+    </section>
+  </div>
+
+  <div class="khead"><span class="idx">05</span><h2>方法</h2><small>等权合成，没有为拟合历史做优化</small></div>
+  <div class="meth" style="padding-bottom:24px">
+    <p><b>五个支柱：</b>① AI 发行人信用：甲骨文、四大云厂商（微软、亚马逊、Alphabet、Meta）和 CoreWeave 的违约距离（Merton 模型的简化版，用市值、总债务和股价波动率估算），取负数，越大越危险；② 公开债市场：高收益债、投资级债相对美国国债的回撤；③ 私募信贷：BDC、杠杆贷款，以及另类资管公司相对标普 500 的回撤；④ 股权融资窗口：高估值成长股和新云厂商的回撤；⑤ 资本开支缺口：四大云厂商与甲骨文过去四个季度的资本开支除以经营现金流，财报公布后才计入。</p>
+    <p><b>合成：</b>每个分项和自身历史比较算出 z 分数（截在 ±4），同一支柱内取平均；五个支柱至少三个有数据时取平均，再标准化一次，折成 0–100。50 相当于这个指数的长期平均水平。</p>
+    <p><b>局限：</b>违约距离不含经营租赁和表外的数据中心承诺，甲骨文、CoreWeave 的杠杆会被低估；新云厂商篮子 2024 年才有足够样本。</p>
+  </div>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  const md=d=>d?d.slice(0,4)+'/'+(+d.slice(5,7))+'/'+(+d.slice(8,10)):'';
+  const f1=v=>v==null?'—':(+v).toFixed(1);
+  const sg=v=>v==null?'—':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1);
+  const tc=v=>v>=90?'t4':v>=75?'t3':v>=50?'t2':v>=25?'t1':'t0';
+  const band=v=>v>=90?'极度紧张':v>=75?'紧张':v>=50?'偏紧':v>=25?'中性偏松':'宽松';
+  const NM={ORCL:'甲骨文',CRWV:'CoreWeave',META:'Meta',NVDA:'英伟达',SoftBank:'软银',AMZN:'亚马逊',GOOGL:'Alphabet',MSFT:'微软'};
+  const NS='http://www.w3.org/2000/svg';
+  const render=D=>{
+    const N=D.now;$('asof').textContent=N.date;
+    $('iv').textContent=f1(N.idx);$('iv').className=tc(N.idx);$('il').textContent=N.band;$('il').className=tc(N.idx);$('ipt').style.left=N.idx+'%';
+    const P=[...D.pillars].filter(p=>p.score!=null).sort((a,b)=>b.score-a.score);
+    const Hd=$('headline');Hd.replaceChildren();
+    const sp=t=>/^[A-Za-z]/.test(t)?' '+t:t;Hd.append(h('span',N.idx>=50?'r':'a','AI 融资压力 '+f1(N.idx)+'，'+N.band),document.createTextNode('：'+P[0].name+'（'+f1(P[0].score)+'）和'+sp(P[1].name)+'（'+f1(P[1].score)+'）最紧，'+P[P.length-1].name+'最松（'+f1(P[P.length-1].score)+'）；过去 13 周'+(N.d13w>=0?'上升 ':'下降 ')+Math.abs(N.d13w).toFixed(1)+'。'));
+    const C=$('chg');C.replaceChildren();[['较上周',N.d1w,1],['4 周变化',N.d4w,1],['13 周变化',N.d13w,1],['2020 年来分位',N.pctl,0]].forEach(([k,v,s])=>{const d=h('div');const e=h('p','v',v==null?'—':s?sg(v):Math.round(v)+'%');if(s&&v!=null)e.className='v '+(v>0?'bear':v<0?'bull':'');d.append(e,h('p','k',k));C.append(d);});
+    const Pl=$('pil');Pl.replaceChildren();D.pillars.forEach(p=>{const d=h('div');d.append(h('b','',p.name));const b=h('span','bar');const i=h('i');if(p.score!=null){i.style.width=p.score+'%';i.style.background=p.score>=75?'var(--bear)':p.score>=50?'var(--gold)':'#7f9cb5';}b.append(i);[50,75].forEach(x=>{const s=h('s');s.style.left=x+'%';b.append(s);});d.append(b);
+      d.append(h('em',p.score==null?'':tc(p.score),f1(p.score)));d.append(h('small','',p.chg13==null?'':'13周 '+sg(p.chg13)));Pl.append(d);});
+    const TB=$('comps').tBodies[0];TB.replaceChildren();D.comps.forEach(c=>{const tr=h('tr');const a=h('td');a.append(h('span','p',c.pillar),document.createTextNode(c.name));tr.append(a);
+      tr.append(h('td','n',c.value==null?'—':c.value+(c.unit==='%'?'%':' σ')));const z=h('td','n '+(c.z>=1?'bear':c.z<=-1?'bull':''),c.z==null?'—':(+c.z).toFixed(2));tr.append(z);tr.append(h('td','n',c.dz13==null?'—':(c.dz13>0?'+':'')+(+c.dz13).toFixed(2)));TB.append(tr);});
+    const CB=$('cds').tBodies[0];CB.replaceChildren();(D.cds||[]).forEach(c=>{const tr=h('tr');tr.append(h('td','',NM[c.name]||c.name));const v=h('td','n',Math.round(c.bp)+' bp');v.append(h('span','p',md(c.date)+(c.approx?' · 日期约数':'')));tr.append(v);
+      const p=h('td','n',c.prev_bp==null?'—':Math.round(c.prev_bp)+' bp');if(c.prev_date)p.append(h('span','p',md(c.prev_date)));tr.append(p);tr.append(h('td','src',c.src));CB.append(tr);});
+    const el=$('hc'),HS=D.hist;if(el&&HS.length>1){el.replaceChildren();const W=el.clientWidth||1000,H=el.clientHeight||300,ml=30,mr=60,mt=10,mb=20;
+      const sv=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+      const svg=sv('svg',{viewBox:'0 0 '+W+' '+H},el);const n=HS.length,x=i=>ml+(W-ml-mr)*i/(n-1),y=v=>mt+(H-mt-mb)*(100-v)/100;
+      sv('rect',{x:ml,y:y(100),width:W-ml-mr,height:y(75)-y(100),fill:'rgba(210,122,92,.08)'},svg);sv('rect',{x:ml,y:y(25),width:W-ml-mr,height:y(0)-y(25),fill:'rgba(127,156,181,.06)'},svg);
+      [0,25,50,75,90,100].forEach(v=>{sv('line',{x1:ml,x2:W-mr,y1:y(v),y2:y(v),stroke:v===50?'rgba(236,230,216,.22)':'rgba(236,230,216,.07)','stroke-dasharray':v===90?'2 3':''},svg);const t=sv('text',{x:ml-6,y:y(v)+3,'text-anchor':'end','font-size':9,fill:'#6f685b','font-family':'IBM Plex Mono'},svg);t.textContent=v;});
+      [['紧张',87],['宽松',12]].forEach(([s,v])=>{const t=sv('text',{x:W-mr+6,y:y(v)+3,'font-size':9,fill:'#6f685b'},svg);t.textContent=s;});
+      const path=k=>{let d='',pen=false;HS.forEach((p,i)=>{if(p[k]==null){pen=false;return;}d+=(pen?'L':'M')+x(i).toFixed(1)+','+y(p[k]).toFixed(1);pen=true;});return d;};
+      [2,3,4,5,6].forEach(k=>sv('path',{d:path(k),fill:'none',stroke:'rgba(236,230,216,.16)','stroke-width':1},svg));
+      sv('path',{d:path(1),fill:'none',stroke:'#c9a96a','stroke-width':1.9},svg);
+      (D.peaks||[]).forEach(pk=>{const i=HS.findIndex(p=>p[0]===pk.date);if(i<0)return;sv('circle',{cx:x(i),cy:y(pk.idx),r:2.5,fill:'#d27a5c'},svg);const t=sv('text',{x:x(i)+8,y:y(pk.idx)+26,'font-size':10.5,fill:'#ece6d8'},svg);t.textContent=pk.label+' '+f1(pk.idx);});
+      const L=HS[n-1];sv('circle',{cx:x(n-1),cy:y(L[1]),r:3.5,fill:'#ece6d8'},svg);const lt=sv('text',{x:x(n-1)+7,y:y(L[1])+4,'font-size':11,fill:'#ece6d8','font-family':'IBM Plex Mono'},svg);lt.textContent=f1(L[1]);
+      let py='';HS.forEach((p,i)=>{const yr=p[0].slice(0,4);if(yr!==py){py=yr;if(i>2){sv('line',{x1:x(i),x2:x(i),y1:H-mb,y2:H-mb+4,stroke:'#6f685b'},svg);const t=sv('text',{x:x(i)+3,y:H-5,'font-size':9,fill:'#6f685b','font-family':'IBM Plex Mono'},svg);t.textContent=yr;}}});
+      $('lg').textContent='金线：AI 融资压力指数　浅线：五个支柱　红点：2020 年、2022 年两段压力的峰值';}
+  };
+  if(window.AFQ_DATA)render(window.AFQ_DATA);
+  else fetch('data/latest.json',{cache:'no-cache'}).then(r=>r.json()).then(render).catch(()=>{$('headline').textContent='数据暂时无法读取，请稍后刷新。';});
+})();
+</script>
+</body>
+</html>

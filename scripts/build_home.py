@@ -7,9 +7,7 @@
 - site/home/index.html（afqresearch.com 订阅页）：
     issue-latest  首屏下方"最新一期 · 第 N 期《标题》"一行
     columns       页脚的专栏链接（各链到该专栏最新一篇）
-- site/index.html（dashboard 首页）：
-    dash-long      "长文专栏"一节（group = long）
-    dash-strategy  "策略研究"一节（group = strategy）
+- site/index.html（看板首页）：2026-12-30 起不再改动（长文专栏、策略研究两节已换成 YouTube 节目）
 """
 import html, json, os, re, sys
 
@@ -68,8 +66,7 @@ def main():
         sys.exit('STOP: issues.json 第一条缺 title 或 url')
     jobs = {
         'site/home/index.html': {'issue-latest': home_latest(iss), 'columns': home_columns(series)},
-        'site/index.html': {'dash-long': dash_cards(series, 'long'), 'dash-strategy': dash_cards(series, 'strategy')},
-    }
+    }  # 2026-12-30：看板首页的“长文专栏”“策略研究”两节换成 YouTube 节目（长文系列暂停），不再由本脚本生成
     for rel, blocks in jobs.items():
         p = os.path.join(ROOT, rel)
         t = open(p, encoding='utf-8').read()

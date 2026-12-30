@@ -67,6 +67,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 .mast nav{margin-left:28px}.mast nav a.on{color:var(--ink)}
 .mast .xlink{margin-left:auto;font-size:12.5px;color:var(--mut);text-decoration:none;border:1px solid var(--rule2);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .mast .xlink+.cta{margin-left:10px}
+.mast .xlink.x2{margin-left:8px}
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:28px 0 22px;border-bottom:1px solid var(--rule);align-items:center}
 .brand{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .brand img{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--rule2)}
@@ -112,6 +113,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 .sub iframe{width:100%;height:150px;border:0;border-radius:6px;background:#fff}
 .sub p{font-size:12.5px;color:var(--mut);margin-top:8px}
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.shows{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.shows .yt{position:relative;aspect-ratio:16/9;border:1px solid var(--gold-faint,rgba(201,169,106,.18))}
+.shows .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.slist{display:grid;gap:14px}
 .col h3{font-size:16px;color:var(--ink);margin-bottom:4px}
 .col p{font-size:13px;color:var(--ink2);line-height:1.7}
 .col .tag{align-self:flex-start;display:inline-block;font-size:11.5px;color:var(--amber);border:1px solid rgba(201,169,106,.45);border-radius:4px;padding:0 6px;margin-bottom:8px}
@@ -125,7 +130,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 .disc{font-size:11.5px;color:var(--dim);line-height:1.7;padding:14px 0 0;max-width:1000px}
 @media(max-width:1280px){.grid4{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.nl{grid-template-columns:1fr}}
-@media(max-width:780px){.hero,.about,.cols2{grid-template-columns:1fr}.wyg{grid-template-columns:1fr}}
+@media(max-width:780px){.hero,.about,.cols2,.shows{grid-template-columns:1fr}.wyg{grid-template-columns:1fr}}
 @media(max-width:680px){.wrap{padding:0 16px}.mast nav,.mast .xlink{display:none}.logo span{display:none}.grid4{grid-template-columns:1fr}.card{padding:14px}}
 .pcard{--c:#c9a96a;text-decoration:none;border:1px solid rgba(201,169,106,.25)}
 .pcard .idx{font-family:inherit;letter-spacing:.05em}
@@ -253,8 +258,9 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
 <body>
 <header class="mast"><div class="wrap">
   <a class="logo" href="/"><b>谷哥财经观察</b></a>
-  <nav><a href="#boards">看板</a><a href="/record/">读数记录</a><a href="#columns">专栏</a><a href="#strategy">策略研究</a><a href="#about">关于</a></nav>
-  <a class="xlink" href="https://x.com/GrantJiao" target="_blank" rel="noopener">X / @GrantJiao ↗</a>
+  <nav><a href="#boards">看板</a><a href="#shows">节目</a><a href="/record/">读数记录</a><a href="#about">关于</a></nav>
+  <a class="xlink" href="https://www.youtube.com/@gugecaijing" target="_blank" rel="noopener">YouTube ↗</a>
+  <a class="xlink x2" href="https://x.com/GrantJiao" target="_blank" rel="noopener">X / @GrantJiao ↗</a>
   <a class="cta" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a>
 </div></header>
 
@@ -276,6 +282,8 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
       <a class="lrow" href="/macro/#panel"><span class="lk">AFQ 跨资产看板</span><span class="lv" id="l-panel">—</span><span class="lgo">跨资产 ›</span></a>
       <a class="lrow" href="/macro/#cycle"><span class="lk">周期钟摆</span><span class="lv" id="l-cycle">—</span><span class="lgo">跨资产 ›</span></a>
       <a class="lrow" href="/macro/#stress"><span class="lk">跨资产压力</span><span class="lv" id="l-stress">—</span><span class="lgo">跨资产 ›</span></a>
+      <a class="lrow" href="/aifund/"><span class="lk">AI 融资压力</span><span class="lv" id="l-aif">—</span><span class="lgo">AI 融资 ›</span></a>
+      <a class="lrow" href="/trust/"><span class="lk">大模型六维体检</span><span class="lv" id="l-trust">—</span><span class="lgo">AI 体检 ›</span></a>
     </section>
   </section>
 
@@ -297,51 +305,50 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
       <a class="card bcard" href="/macro/"><span class="idx">05</span><div class="sec"><h2>AFQ 跨资产看板</h2></div>
         <p class="t">四类资产的周度得分、跨资产压力、周期钟摆和宏观象限放在一起看，判断它们是否互相印证。</p>
         <div class="v" id="b-macro">—</div><div class="go"><span class="u">/macro/ · 每周 · 每日</span><b>进入 <i>→</i></b></div></a>
-      <a class="card bcard" href="/week/"><span class="idx">06</span><div class="sec"><h2>本周美股日历</h2></div>
+      <a class="card bcard" href="/aifund/"><span class="idx">06</span><div class="sec"><h2>AFQ AI 融资压力指数</h2></div>
+        <p class="t">AI 公司借钱有多难：发行人信用、债市、私募信贷、股权融资窗口和资本开支缺口合成一个 0–100 的读数，附 CDS 实测报价。</p>
+        <div class="v" id="b-aif">—</div><div class="go"><span class="u">/aifund/ · 每周</span><b>进入 <i>→</i></b></div></a>
+      <a class="card bcard" href="/trust/"><span class="idx">07</span><div class="sec"><h2>AFQ 大模型六维体检</h2></div>
+        <p class="t">AI 公司谁是真正的“六边形战士”：安全记录、安全评级、公众信任度、回答可靠度、企业采用率、消费者使用率，每家一张六边形。</p>
+        <div class="v" id="b-trust">—</div><div class="go"><span class="u">/trust/ · 每周日</span><b>进入 <i>→</i></b></div></a>
+      <a class="card bcard" href="/week/"><span class="idx">08</span><div class="sec"><h2>本周美股日历</h2></div>
         <p class="t">本周的宏观数据、财报和重大事件，美东时间，可一键存入手机日历。</p>
         <div class="v" id="b-week">—</div><div class="go"><span class="u">/week/ · 每周一</span><b>进入 <i>→</i></b></div></a>
-      <a class="card bcard" href="/record/"><span class="idx">07</span><div class="sec"><h2>读数公开记录</h2></div>
+      <a class="card bcard" href="/record/"><span class="idx">09</span><div class="sec"><h2>读数公开记录</h2></div>
         <p class="t">每周记录一行各框架当时的读数，写入后不再改动，留给读者检验。</p>
         <div class="v" id="b-record">—</div><div class="go"><span class="u">/record/ · 每周五</span><b>进入 <i>→</i></b></div></a>
     </div>
   </section>
 
-  <section class="sect" id="columns">
-    <div class="sh"><i>02</i><h2>长文专栏</h2><small>在 X 上连载，周报里也会推荐</small></div>
-    <div class="cols2">
-<!-- BEGIN:dash-long -->
-      <section class="card c4 col"><span class="idx">SERIES</span>
-        <span class="tag">连载中</span>
-        <h3>博弈：市场的叙事与真相</h3>
-        <p>为什么市场的叙事和市场的真实常常背离？是解读不准、有人在引导，还是先有行情、再有人拼出解释？从三十年的美国金融市场里找答案，每篇都用数据和史实检验。</p>
-        <a href="https://x.com/GrantJiao/status/2130295175633092885" target="_blank" rel="noopener">最新（共 2 篇）：番外篇｜“丑闻”叙事的阶段：英伟达走到了哪一步？ ↗</a>
-      </section>
-      <section class="card c3 col"><span class="idx">PROFILES</span>
-        <span class="tag">投资人物</span>
-        <h3>中文世界很少讲的投资大师</h3>
-        <p>把英文媒体里讲得很多、中文读者却很少接触到的投资人，系统地介绍给中文读者：他们怎么看周期、怎么下注、哪里看错过。</p>
-        <a href="https://x.com/GrantJiao/status/2127124550085156951" target="_blank" rel="noopener">第一篇：Felix Zulauf ↗</a>
-      </section>
-<!-- END:dash-long -->
-    </div>
-  </section>
-
-  <section class="sect" id="strategy">
-    <div class="sh"><i>03</i><h2>策略研究</h2><small>规则、回测与失效条件，在 X 上发布</small></div>
-    <div class="strat">
-<!-- BEGIN:dash-strategy -->
-      <section class="card c1 col"><span class="idx">RESEARCH</span>
-        <span class="tag" style="color:var(--cyan);border-color:rgba(201,169,106,.45)">策略研究</span>
-        <h3>把策略放到历史数据里检验</h3>
-        <p>一条交易规则写出来容易，难的是证明它在扣掉成本、换个样本期之后还站得住。每篇讲清规则、回测结果和它在什么情况下会失效。</p>
-        <a href="https://x.com/GrantJiao/status/2127968607510351947" target="_blank" rel="noopener">第一篇：别人恐惧时：一个择时策略给巴菲特那句话的注脚 ↗</a>
-      </section>
-<!-- END:dash-strategy -->
+  <section class="sect" id="shows">
+    <div class="sh"><i>02</i><h2>YouTube 节目</h2><small>谷哥财经观察 · 每个交易日讲清美股为什么涨跌，每周讲财经故事</small></div>
+    <div class="shows">
+      <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UU8yXQt9pruLJ2dgpeBCShzw" title="谷哥财经观察 · 最新节目" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="slist">
+        <section class="card c4 col"><span class="idx">DAILY</span>
+          <span class="tag">每日复盘</span>
+          <h3>美股收盘后更新</h3>
+          <p>当天发生了什么，钱往哪里走，明天看什么。节目里的读数和图，很多就来自这里的看板。</p>
+          <a href="https://www.youtube.com/@gugecaijing/videos" target="_blank" rel="noopener">看最新一期 ↗</a>
+        </section>
+        <section class="card c3 col"><span class="idx">DEEP DIVE</span>
+          <span class="tag">热点追踪</span>
+          <h3>把一个热门话题从头讲清楚</h3>
+          <p>谁在说，依据是什么，历史上有没有先例；之后的进展接着追。</p>
+          <a href="https://www.youtube.com/@gugecaijing" target="_blank" rel="noopener">进入频道 ↗</a>
+        </section>
+        <section class="card c1 col"><span class="idx">HISTORY</span>
+          <span class="tag" style="color:var(--cyan);border-color:rgba(201,169,106,.45)">金融往事 · 筹备中</span>
+          <h3>泡沫、骗局、危机</h3>
+          <p>当年的人为什么会相信。</p>
+          <a href="https://www.youtube.com/@gugecaijing?sub_confirmation=1" target="_blank" rel="noopener">订阅频道，上线时通知你 ↗</a>
+        </section>
+      </div>
     </div>
   </section>
 
   <section class="sect" id="about">
-    <div class="sh"><i>04</i><h2>关于谷哥</h2></div>
+    <div class="sh"><i>03</i><h2>关于谷哥</h2></div>
     <div class="about">
       <section class="card c5 dos"><span class="idx">PROFILE</span>
         <div><span>NAME</span><b>Grant · 谷哥</b></div>
@@ -351,9 +358,9 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
       </section>
       <div class="atext">
         <p>我是谷哥，CFA。1997 年从北京大学硕士毕业后来到美国，也从那时开始接触和投资美股，一晃快三十年。从美国的商学院毕业后，我先后在波士顿、纽约、香港、北京、上海工作，十年前又回到纽约，如今在波士顿，一直从事专业投资，用数据研究市场，为决策者也为自己写判断。</p>
-        <p>这三十年里，我在硅谷经历了 2000 年互联网泡沫的狂热与破裂，在曼哈顿目睹了雷曼的倒下，在国内亲历了 A 股的暴跌，回到美国后又赶上 2020 年的熔断、2025 年的关税战和今年 AI 行情的大起大落。每一轮潮起潮落，都有一个讲得通的叙事，可事后回头看，真相往往在叙事之外。</p>
-        <p>所以我看市场的方式是：每读到一则新闻、一份报告、一组数据，先问一句“真的是这样吗”，再看它出现在价格之前还是之后，有多少钱押在上面，其中多少是借来的；每个判断都写清楚，什么情况下它是错的。这里的看板、周报和长文，就是把这套方法公开出来，和大家一起拆解市场叙事，挖掘背后真相。</p>
-        <div class="btns"><a class="btn b2" href="https://x.com/GrantJiao" target="_blank" rel="noopener">在 X 上关注 @GrantJiao ↗</a><a class="btn b3" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>
+        <p>这三十年里，我在硅谷经历了 2000 年互联网泡沫的狂热与破裂，在曼哈顿目睹了雷曼的倒下，在国内亲历了 A 股的暴跌，回到美国后又赶上 2020 年的熔断、2025 年的关税战和 2026 年 AI 行情的大起大落。每一轮潮起潮落，都有一个讲得通的叙事，可事后回头看，真相往往在叙事之外。</p>
+        <p>所以我看市场的方式是：每读到一则新闻、一份报告、一组数据，先问一句“真的是这样吗”，再看它出现在价格之前还是之后，有多少钱押在上面，其中多少是借来的；每个判断都写清楚，什么情况下它是错的。这里的看板、周报和 YouTube 节目，就是把这套方法公开出来，和大家一起拆解市场叙事，挖掘背后真相。</p>
+        <div class="btns"><a class="btn b2" href="https://www.youtube.com/@gugecaijing" target="_blank" rel="noopener">YouTube · 谷哥财经观察 ↗</a><a class="btn b3" href="https://x.com/GrantJiao" target="_blank" rel="noopener">在 X 上关注 @GrantJiao ↗</a><a class="btn b3" href="https://newsletter.afqresearch.com/archive" target="_blank" rel="noopener">往期周报 ↗</a></div>
       </div>
     </div>
   </section>
@@ -386,6 +393,10 @@ footer.g1f .fr{font-size:11px;color:var(--ink-3)}
     put('l-labor',[[sg(v),c],[D.index.band]]);put('b-labor',[[sg(v),c],['冷热指数 · '+D.index.band]]);}).catch(()=>{});
   J('/stress/data/latest.json').then(D=>{const v=D.summary.avg,c=v>=7?'#d27a5c':v>=4.5?'#c9a96a':'#8fb38a';
     put('l-stress',[[v.toFixed(1)+'/10',c],[D.summary.level+'压力 · 四组读数']]);}).catch(()=>{});
+  J('/aifund/data/latest.json').then(D=>{const N=D.now,v=N.idx,c=v>=75?'#d27a5c':v>=50?'#c9a96a':'#7f9cb5';
+    put('l-aif',[[v.toFixed(1),c],[' '+N.band+' · 13 周 '+(N.d13w>0?'+':N.d13w<0?'−':'')+Math.abs(N.d13w).toFixed(1)]]);put('b-aif',[[v.toFixed(1),c],[' '+N.band+' · 截至 '+N.date]]);}).catch(()=>{});
+  J('/trust/data/latest.json').then(D=>{const w=D.lede.weakest,b=D.lede.balanced;
+    put('l-trust',[['最均衡 ',null],[b?b.name:'—','#c9a96a'],[' · 最深短板 '+w.name+' '+w.dim,null]]);put('b-trust',[['8 家',  '#c9a96a'],[' 最均衡 '+(b?b.name:'—')+' · 截至 '+D.asof]]);}).catch(()=>{});
   J('/record/data/latest.json').then(D=>{const n=D.rows.length,l=D.rows[D.rows.length-1];put('b-record',[[n+' 周','#c9a96a'],[' 最近一行 '+l.week]]);}).catch(()=>{});
 }
 </script>

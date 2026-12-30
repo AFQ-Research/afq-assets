@@ -27,6 +27,14 @@
 
 # 以下为 2026-12-16 之前的说明（中文看板部分仍然有效；地址以上表为准）
 
+
+## 中文看板新增两页（2026-12-30）
+
+- **AFQ AI 融资压力指数** `/cn/dashboard/aifund/`：`site/aifund/index.html` 手写页面，数据 `site/aifund/data/latest.json` 由 `node scripts/aifund/run.js <输入目录> site/aifund/data/latest.json [截止日]` 生成。计算引擎 `scripts/aifund/engine.js` 是私有看板（claude-artifacts 2da30e30…）`files/engine.js` 的原样拷贝，两边结果一致；改引擎时两处同步。输入目录放 36 个 FMP 文件（px_/mc_/bs_/cf_ 前缀，见 run.js 开头）和 cds_obs.json（私有看板同名数据集全文）。每周日由“AI融资压力看板”定时任务生成并提交。
+- **AFQ 大模型六维体检** `/cn/dashboard/trust/`：`site/trust/index.html` 手写页面，数据由 `python3 scripts/build_trust.py` 从 `content/trust/calc.py` 生成（与私有看板 fc280e66… 的 calc.py 同一份，每周日的“六维体检”任务更新后拷进来）。不合成总分、不排名；页面必须保留“利益冲突”一段。
+- 两页都在 `build_tiers.py` 的 FREE 菜单里（AI 融资、AI 体检），由 `dress()` 套菜单；`worker/cn.js` 的 DIRS 已加入 aifund、trust、track。
+- 各看板页右上角入口从“往期周报”改为 YouTube 频道（`dress()` 统一替换）；看板首页“长文专栏”“策略研究”两节换成“YouTube 节目”（嵌入频道上传列表，自动显示最新一期），`build_home.py` 不再改看板首页。
+
 ## 主域名 afqresearch.com（2026-12-06 起由本 Worker 提供）
 - `site/home/index.html`：周报免费订阅页（单页）。设计稿在 Claude 画布"谷哥看美股 · 订阅页改版"（改名前的画布名），改版时先改画布再转成这个文件。
 - Worker 按域名分流：`afqresearch.com` 读 `site/home/`，不经过门禁；`www` 301 到主域名；主域名上的 /dashboard /macro /stress /labor /week 旧链接 301 到 dashboard 子域名。

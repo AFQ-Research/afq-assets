@@ -13,7 +13,7 @@ export const CN_DASH = '/cn/dashboard';
 const OPEN = [/^\/week\/[^/]+\.ics$/, /^\/favicon\.ico$/, /^\/robots\.txt$/];
 
 // 看板站内的一级目录：HTML 里以这些开头的绝对路径要加 /cn/dashboard 前缀
-const DIRS = 'macro|fed|labor|liquidity|inflation|record|week|stress|pro|assets|dashboard|sectors|reflex';
+const DIRS = 'macro|fed|labor|liquidity|inflation|record|week|stress|aifund|trust|track|pro|assets|dashboard|sectors|reflex';
 const RE_ABS = new RegExp('(["\'`(])/(' + DIRS + ')(?=[/"\'`#?)])', 'g');
 
 export function prefixHtml(s, pre) {

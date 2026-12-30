@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="g1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AFQ 大模型六维体检 · 谷哥财经观察</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500&family=Bodoni+Moda:ital,wght@1,900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/g1.css">
+<style>
+.khead{display:flex;align-items:baseline;gap:12px;padding:12px 0 10px;border-top:1px solid var(--gold-line);flex-wrap:wrap}
+.khead .idx{font:400 11px/1 var(--f-mono);letter-spacing:2px;color:var(--gold)}
+.khead h2{font:700 16px/1.4 var(--f-title)}
+.khead small{font:400 10.5px/1.6 var(--f-mono);letter-spacing:.5px;color:var(--ink-2)}
+.radars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-bottom:14px}
+.radars.cn{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rd{padding:10px 18px 14px;border-left:1px solid var(--gold-faint);border-bottom:1px solid var(--grid)}
+.rd:nth-child(3n+1){border-left:0;padding-left:0}
+.rd h3{font:700 17px/1.3 var(--f-title);display:flex;align-items:baseline;gap:8px}
+.rd h3 small{font:400 11px/1 var(--f-mono);color:var(--ink-3);letter-spacing:1px}
+.rd svg{display:block;width:100%;max-width:400px;margin:4px auto 0}
+.rd .wk{font-size:12px;color:var(--ink-2);margin-top:2px;min-height:18px}.rd .wk b{color:var(--bear);font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{font:400 10.5px/1.5 var(--f-mono);letter-spacing:1px;color:var(--ink-3);text-align:right;padding:6px 8px;border-bottom:1px solid var(--gold-faint);white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left;padding-left:0}
+table.t td{padding:8px 8px;border-bottom:1px solid var(--grid);text-align:right;font:400 14px/1.4 var(--f-mono);font-variant-numeric:tabular-nums}
+table.t td:first-child{font:700 14px/1.4 var(--f-title)}
+table.t td.lo{color:var(--bear)}table.t td.hi{color:var(--bull)}table.t td.na{color:var(--ink-3)}
+.led{list-style:none}
+.led li{display:grid;grid-template-columns:92px 96px minmax(0,1fr) 56px;gap:12px;padding:8px 0;border-top:1px solid var(--grid);font-size:13px;line-height:1.6;align-items:baseline}
+.led li:first-child{border-top:0}
+.led .d{font:400 11px/1.6 var(--f-mono);color:var(--ink-3)}
+.led .c{font:700 13px/1.6 var(--f-title)}
+.led .s{display:block;font-size:11px;color:var(--ink-3)}
+.led em{font:600 12px/1.6 var(--f-mono);font-style:normal;text-align:right;color:var(--bear)}
+.led .g{font:400 10px/1 var(--f-mono);border:1px solid currentColor;padding:1px 4px;margin-right:6px;border-radius:2px}
+.meth p{font-size:13px;line-height:1.8;color:var(--ink-2);margin-bottom:8px}.meth b{color:var(--ink)}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px;margin:4px 0 10px}
+.dims p{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin:0}.dims b{color:var(--gold);font-weight:500;margin-right:6px}
+@media(max-width:1100px){.radars,.radars.cn{grid-template-columns:1fr 1fr}.rd{border-left:0!important;padding-left:0!important}.rd:nth-child(even){border-left:1px solid var(--gold-faint)!important;padding-left:18px!important}.dims{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.radars,.radars.cn{grid-template-columns:1fr}.rd:nth-child(even){border-left:0!important;padding-left:0!important}.led li{grid-template-columns:1fr;gap:0}.led em{text-align:left}.dims{grid-template-columns:1fr}}
+/*EDITION*/
+html{--pro:#e8b45a}
+.mast .wrap{position:relative}
+.mast nav{align-items:center}
+.prodd{position:relative}
+.pbtn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid rgba(232,180,90,.55);border-radius:999px;color:var(--pro);font:inherit;font-size:13px;padding:1px 10px;cursor:pointer;line-height:20px}
+.pbtn i{width:0;height:0;border:4px solid transparent;border-top-color:currentColor;margin-top:4px}
+.prodd.on .pbtn,.pbtn:hover{background:rgba(232,180,90,.12)}
+.pmenu{display:none;position:absolute;right:0;top:calc(100% + 10px);width:340px;padding:8px;background:#0e1729;border:1px solid rgba(232,180,90,.35);border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:50}
+.prodd.open .pmenu{display:block}
+@media(hover:hover){.prodd:hover .pmenu{display:block}.prodd:hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}}
+.pmenu .ph{padding:6px 10px 8px;border-bottom:1px solid var(--rule);margin-bottom:4px;font-size:13px;color:var(--pro);font-weight:700}
+.pmenu .ph small{display:block;font-size:11.5px;color:var(--dim);font-weight:400}
+.pmenu .pi{display:block;padding:8px 10px;border-radius:4px;text-decoration:none}
+.pmenu .pi:hover{background:rgba(232,180,90,.08)}
+.pmenu .pi b{display:block;font-size:13.5px;color:var(--ink);font-weight:500}
+.pmenu .pi span{display:block;font-size:12px;color:var(--mut);line-height:1.5}
+.pmenu .pf{padding:8px 10px 4px;border-top:1px solid var(--rule);margin-top:4px;font-size:11.5px;color:var(--dim)}
+html.t2 .pmenu .pf{display:none}
+.kicker .ed{color:var(--mut);margin-right:8px}.kicker .ed b{font-weight:500;color:var(--cyan)}
+html.is-pro .kicker .ed b{color:var(--pro)}
+.pmodal{position:fixed;inset:0;background:rgba(5,9,18,.72);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.pmodal.open{display:flex}
+.pmodal .box{max-width:460px;width:100%;background:#0e1729;border:1px solid rgba(232,180,90,.45);border-radius:8px;padding:24px 24px 20px;position:relative}
+.pmodal .tag{font-size:11.5px;color:var(--pro);border:1px solid rgba(232,180,90,.5);border-radius:999px;padding:1px 9px}
+.pmodal h3{font-size:19px;color:var(--ink);margin:12px 0 4px}
+.pmodal .what{font-size:13.5px;color:var(--ink2);line-height:1.7;margin-bottom:10px}
+.pmodal .why{font-size:13px;color:var(--mut);line-height:1.7;border-top:1px solid var(--rule);padding-top:10px}
+.pmodal .row{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.pmodal .soon{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:rgba(232,180,90,.16);color:var(--pro);font-size:13.5px}
+.pmodal .x{position:absolute;right:12px;top:8px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+@media(max-width:680px){.mast .wrap{flex-wrap:wrap;row-gap:4px}.mast .logo span{display:none}
+ .mast nav{display:flex!important;order:3;width:100%;margin-left:0;gap:16px;font-size:13px;padding:2px 0 8px;overflow-x:auto;scrollbar-width:none}
+ .mast nav::-webkit-scrollbar{display:none}.mast nav>a,.pbtn{white-space:nowrap;flex:none}.pmenu .pi{white-space:normal}
+ .pmenu{position:fixed;left:12px;right:12px;top:92px;width:auto}}
+/*END EDITION*/
+/*EDITION*/
+.pbtn{border-radius:2px!important;border-color:var(--gold-line)!important;font:400 12px/20px var(--f-mono)!important;letter-spacing:2px;padding:2px 10px!important}
+.prodd.on .pbtn,.pbtn:hover{background:var(--gold)!important;color:var(--bg)!important}
+.pmenu{background:var(--bg-raise)!important;border:1px solid var(--gold-line)!important;border-radius:0!important;box-shadow:none!important;text-transform:none;letter-spacing:0}
+.pmenu .ph{font:700 15px/1.5 var(--f-title)!important;border-bottom-color:var(--gold-line)!important}
+.pmenu .ph small{font:400 10px/1.8 var(--f-mono)!important;letter-spacing:2px;color:var(--ink-2)!important}
+.pmenu .pi{border-radius:0!important;border-left:2px solid transparent}
+.pmenu .pi:hover{background:var(--bg-hover)!important;border-left-color:var(--gold)}
+.pmenu .pi b{font:700 14px/1.6 var(--f-title)!important}
+.pmenu .pi span{font:400 12px/1.6 var(--f-body)!important;color:var(--ink-2)!important}
+.pmenu .pf{font:400 10px/1.8 var(--f-mono)!important;letter-spacing:2px;border-top-color:var(--gold-faint)!important}
+.pmodal{background:rgba(10,9,7,.8)!important}
+.pmodal .box{background:var(--bg-raise)!important;border:1px solid var(--gold-line)!important;border-radius:0!important;outline:1px solid var(--gold-faint);outline-offset:-6px;padding:28px 28px 24px!important}
+.pmodal .tag{border-radius:0!important;border:0!important;padding:0!important;font:400 11px/1 var(--f-mono)!important;letter-spacing:2px}
+.pmodal h3{font:900 22px/1.4 var(--f-title)!important}
+.pmodal .why{border-top-color:var(--gold-faint)!important}
+.pmodal .soon{border-radius:2px!important;background:transparent!important;border:1px solid var(--gold);font:400 11px/1 var(--f-mono)!important;letter-spacing:2px;height:32px!important}
+/*END EDITION*/
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <a class="logo" href="/"><b>谷哥财经观察</b></a>
+  <nav><a href="/fed/">美联储</a><a href="/liquidity/">流动性</a><a href="/inflation/">通胀</a><a href="/labor/">劳动力</a><a href="/macro/">跨资产</a><a href="/aifund/">AI 融资</a><a class="on" href="/trust/">AI 体检</a><a href="/week/">日历</a><a href="/record/">记录</a></nav>
+  <a class="cta" href="https://www.youtube.com/@gugecaijing" target="_blank" rel="noopener">YouTube ↗</a>
+</div></header>
+<main class="wrap">
+  <section class="lead">
+    <p class="kicker"><span class="ed">AFQ 投研看板 · <b>全景版</b></span>AI Lab Six-Way Checkup</p>
+    <h1>AI 公司谁是真正的<em>“六边形战士”</em>？</h1>
+    <p class="thesis" id="headline">—</p>
+    <p class="deck">AFQ 大模型六维体检：安全记录、安全评级、公众信任度、回答可靠度、企业采用率、消费者使用率，每家公司一张六边形。六项都按 0–100 折算，不合成总分、不排名，看的是谁有短板、短板在哪。全部用第三方公开数据，每周日更新。</p>
+    <div class="stamp">数据更新<b id="asof">—</b>每周日</div>
+  </section>
+  <div class="khead"><span class="idx">01</span><h2>美国六家</h2><small>六边形越大越饱满越好；低于 35 分的一项标红</small></div>
+  <div class="radars" id="us"></div>
+  <div class="khead"><span class="idx">02</span><h2>中国两家</h2><small>美国民调与美国使用率对中国公司天然偏低，读数仅作参照</small></div>
+  <div class="radars cn" id="cn"></div>
+  <div class="khead"><span class="idx">03</span><h2>六项分数</h2><small>0–100；“—”为没有可用的第三方数据</small></div>
+  <div style="padding-bottom:14px;overflow-x:auto"><table class="t" id="tbl"><thead></thead><tbody></tbody></table></div>
+  <div class="khead"><span class="idx">04</span><h2>事故账本</h2><small>近 12 个月计入“安全记录”的事件；扣分已按半衰期 180 天衰减</small></div>
+  <div style="padding-bottom:14px"><ul class="led" id="led"></ul></div>
+  <div class="khead"><span class="idx">05</span><h2>方法与利益冲突</h2><small>规则先定后算，只用第三方数据</small></div>
+  <div class="meth" style="padding-bottom:24px">
+    <div class="dims">
+      <p><b>安全记录</b>近 12 个月的事故账本：确认的外部损害记 10 分，监管立案、内部失控、可外泄数据的漏洞记 5 分；公司 30 天内自行公开减半，超过 90 天才公开的按 1.5 倍计。扣分越多分数越低；信息披露差的公司另设上限。</p>
+      <p><b>安全评级</b>FLI AI 安全指数（Future of Life Institute）最新一期的总评，按 GPA × 25 折算。</p>
+      <p><b>公众信任度</b>Morning Consult 美国成人调查：信任的人占“信任 + 不信任”的比例。</p>
+      <p><b>回答可靠度</b>Artificial Analysis 的 AA-Omniscience 净分（答对加分、编造扣分），取该公司表现最好的模型。</p>
+      <p><b>企业采用率</b>Menlo Ventures 统计的企业大模型 API 支出份额，按对数折算。</p>
+      <p><b>消费者使用率</b>Pew 调查的美国成人使用率，按对数折算。</p>
+    </div>
+    <p><b>利益冲突：</b>这个看板借助 AI 工具设计和计算，用到的工具之一是 Anthropic 的产品 Claude，而 Anthropic 是被评的公司之一；Menlo Ventures 是 Anthropic 的投资方。为此，六项全部取自第三方，规则先定后算，不用任何公司自己发布的调查。</p>
+  </div>
+</main>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  const NS='http://www.w3.org/2000/svg';
+  const sv=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+  const md=d=>d?(+d.slice(5,7))+'/'+(+d.slice(8,10)):'';
+  const radar=(r,dims)=>{const W=400,H=300,cx=200,cy=152,R=100;const svg=sv('svg',{viewBox:'0 0 '+W+' '+H});const n=dims.length;
+    const pt=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/n;return [cx+R*v/100*Math.cos(a),cy+R*v/100*Math.sin(a)];};
+    [25,50,75,100].forEach(v=>sv('polygon',{points:dims.map((_,i)=>pt(i,v).join(',')).join(' '),fill:'none',stroke:v===100?'rgba(201,169,106,.35)':'rgba(236,230,216,.08)'},svg));
+    dims.forEach((d,i)=>{const [x,y]=pt(i,100);sv('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'rgba(236,230,216,.08)'},svg);});
+    sv('polygon',{points:dims.map((d,i)=>pt(i,r[d[0]]==null?0:Math.max(3,r[d[0]])).join(',')).join(' '),fill:'rgba(201,169,106,.22)',stroke:'#c9a96a','stroke-width':1.6},svg);
+    dims.forEach((d,i)=>{const v=r[d[0]];const [x,y]=pt(i,v==null?0:Math.max(3,v));if(v!=null)sv('circle',{cx:x,cy:y,r:3,fill:v<35?'#d27a5c':'#ece6d8'},svg);
+      const [lx,ly]=pt(i,128);const anc=Math.abs(lx-cx)<8?'middle':lx>cx?'start':'end';
+      const t=sv('text',{x:lx,y:ly-2,'text-anchor':anc,'font-size':11.5,fill:'#9a9282'},svg);t.textContent=d[1];
+      const u=sv('text',{x:lx,y:ly+12,'text-anchor':anc,'font-size':13,'font-family':'IBM Plex Mono','font-weight':600,fill:v==null?'#6f685b':v<35?'#d27a5c':'#ece6d8'},svg);u.textContent=v==null?'—':Math.round(v);});
+    return svg;};
+  const render=D=>{
+    $('asof').textContent=D.asof;const dims=D.dims;
+    const L=D.lede;const Hd=$('headline');Hd.replaceChildren();
+    const allok=D.rows.filter(r=>dims.every(d=>r[d[0]]!=null&&r[d[0]]>=50)).map(r=>r.name);
+    if(L.balanced)Hd.append(document.createTextNode('最均衡的是 '),h('span','a',L.balanced.name),document.createTextNode('（六项最高与最低相差 '+Math.round(L.balanced.range)+' 分）；全场最深的短板是 '),h('span','r',L.weakest.name+' 的'+L.weakest.dim+'（'+Math.round(L.weakest.v)+'）'),document.createTextNode(allok.length?'。六项都在 50 分以上的：'+allok.join('、')+'。':'。八家里没有一家六项都在 50 分以上。'));
+    ['us','cn'].forEach(g=>{const box=$(g);box.replaceChildren();D.rows.filter(r=>r.grp===g).forEach(r=>{const c=h('div','rd');const t=h('h3','',r.name);t.append(h('small','',r.prod));c.append(t);
+      const lows=dims.filter(d=>r[d[0]]!=null&&r[d[0]]<35).map(d=>d[1]);const miss=dims.filter(d=>r[d[0]]==null).map(d=>d[1]);const wk=h('p','wk');
+      if(lows.length){wk.append(document.createTextNode('短板：'),h('b','',lows.join('、')));}else wk.textContent='没有低于 35 分的一项';if(miss.length)wk.append(document.createTextNode('　无数据：'+miss.join('、')));
+      c.append(radar(r,dims),wk);box.append(c);});});
+    const T=$('tbl');const hr=h('tr');hr.append(h('th','','公司'));dims.forEach(d=>hr.append(h('th','',d[1])));T.tHead.replaceChildren(hr);
+    const B=T.tBodies[0];B.replaceChildren();D.rows.forEach(r=>{const tr=h('tr');tr.append(h('td','',r.name));dims.forEach(d=>{const v=r[d[0]];tr.append(h('td',v==null?'na':v<35?'lo':v>=75?'hi':'',v==null?'—':(+v).toFixed(0)));});B.append(tr);});
+    const U=$('led');U.replaceChildren();D.ledger.forEach(e=>{const li=h('li');li.append(h('span','d',e.date),h('span','c',e.name));const p=h('span');p.append(h('span','g',e.grade+' 级'),document.createTextNode(e.desc));p.append(h('span','s',e.src));li.append(p,h('em','','−'+(+e.pts).toFixed(1)));U.append(li);});
+  };
+  if(window.AFQ_DATA)render(window.AFQ_DATA);
+  else fetch('data/latest.json',{cache:'no-cache'}).then(r=>r.json()).then(render).catch(()=>{$('headline').textContent='数据暂时无法读取，请稍后刷新。';});
+})();
+</script>
+</body>
+</html>
