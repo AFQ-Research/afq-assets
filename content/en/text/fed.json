@@ -1,7 +1,7 @@
 {
   "asof": "2026-12-29",
   "headline": "December minutes point to more Fed hikes; January odds hold near 86%.",
-  "take": "The index holds at 69.8, a hawkish lean. Today's minutes show almost all officials expect further hikes and a couple favored a bigger December move. Futures agree, pricing about 2.5 hikes by September.",
+  "take": "The index holds at 69.8, a hawkish lean. Today's minutes show almost all officials expect further hikes and none see financial conditions as restrictive. Futures agree, pricing about 2.5 hikes by September.",
   "pricing": "Moves were small. January hike odds rose to 86% from 84%; March held at 75% and April slipped to 35% from 37%. Futures price 62.5bp, about 2.5 hikes, by September, peaking at 4.765%. No cuts are priced.",
   "people": {
     "Michelle Bowman": "Backed the December hike. Inflation is higher and more persistent than she expected, but policy is not on a preset course and financial conditions have tightened significantly.",
@@ -38,7 +38,7 @@
   },
   "meetings": {
     "2026-12-09": {
-      "gist": "Raised the range 25bp to 4.00%–4.25%, unanimously, with no guidance on the path. The median dot for end-2027 rose to 4.6% from 4.1%, implying two more hikes next year; 8 of 18 projected three. Minutes (Dec 30): most saw progress on inflation stalled, and almost all expect further increases. A couple favored 50bp in December and said larger moves could be justified if inflation fails to improve. A shift in AI investment expectations was flagged as a downside risk."
+      "gist": "Raised the range 25bp to 4.00%–4.25%, unanimously. The end-2027 median dot rose to 4.6% from 4.1%; 8 of 18 projected three hikes. Minutes (Dec 30): most saw progress on inflation stalled, and almost all judged further increases likely appropriate. A couple saw merit in 50bp; a couple said moves above 25bp could become appropriate without convincing progress. None saw financial conditions as restrictive; several raised neutral-rate estimates."
     },
     "2026-10-28": {
       "gist": "Held the range at 3.75%–4.00%. The statement said more information was needed. Minutes showed nearly all officials expected a December hike and two raised the idea of 50bp; most worried inflation would persist after oil, tariffs and AI investment effects fade.",
