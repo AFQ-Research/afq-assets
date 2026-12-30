@@ -74,7 +74,7 @@
 
 ## 美联储观察 /fed/
 - `fed/index.html` 读取 `fed/data/latest.json`。模块：#index（AFQ 鸽鹰指数）#rates（市场定价的利率路径）#officials（官员光谱）#speeches #meetings #beige。
-- `scripts/build_fed.py <输入目录>`：输入为私有看板美联储页的九个数据集（fed_speech / fed_fomc / fed_market / fed_fut / fed_view / fed_officials / fed_meetings / fed_beige / fed_cal，各一份 read_asset 原文）和本次公开文案 text.json（read，可选 headline、watch）。鸽鹰指数逐行移植自私有看板 fdh.js 的 fed_dh，两边规则改动时要同步；唯一差别是离开 FOMC 的人离任后的言论不计入（脚本里的 DEPARTED）。输出不含数据供应商名称和原始行情。
+- `scripts/build_fed.py <输入目录>`：输入为私有看板美联储页的九个数据集（fed_speech / fed_fomc / fed_market / fed_fut / fed_view / fed_officials / fed_meetings / fed_beige / fed_cal，各一份 read_asset 原文）和本次公开文案 text.json（read，可选 headline、watch、asof）。text.json 的 asof 是加更文字的日期（议息或纪要日 14:07 加更时写当天），计入页面的“数据更新”日期。鸽鹰指数逐行移植自私有看板 fdh.js 的 fed_dh，两边规则改动时要同步；唯一差别是离开 FOMC 的人离任后的言论不计入（脚本里的 DEPARTED）。输出不含数据供应商名称和原始行情。
 - 由定时任务每个工作日美东 16:53 运行（私有看板的美联储任务 16:23 更新之后），数据有变化就提交。
 
 ## 精简版与完整版（2026-12-08 起）

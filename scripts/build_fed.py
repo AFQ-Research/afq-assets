@@ -11,7 +11,7 @@ Input dir holds one file per dataset, as read_asset returns it ({"rows": [...], 
   fed_meetings.json last two decisions: vote, dissent, statement/minutes gist
   fed_beige.json    latest Beige Book summary by topic (meta: asof, url)
   fed_cal.json      upcoming FOMC events
-plus text.json written for this run: {"read": "...", "headline": "..." (optional), "watch": [["M/D","..."],...] (optional)}
+plus text.json written for this run: {"read": "...", "headline": "..." (optional), "watch": [["M/D","..."],...] (optional), "asof": "YYYY-MM-DD" (optional; text-update day, counts toward updated)}
 
 The dove-hawk index is a line-for-line port of dash.calc('fed_dh') in the private dashboard's fdh.js:
 each day, take every participant's most recent scored remark within 120 days, weight 2026 voters 1 and
@@ -19,7 +19,7 @@ non-voters 0.6, and average; lo/hi are the 20th/80th percentiles of those scores
 One difference: remarks made after a participant left the FOMC are dropped (DEPARTED below).
 Public output carries no vendor names and no raw price series.
 """
-import json, os, sys, datetime as dt
+import json, re, os, sys, datetime as dt
 
 DEPARTED = {"Stephen Miran": "2026-05-21"}  # resigned from the Board (federalreserve.gov, effective 2026-05-21)
 WIN, VW, NW, MINN = 120, 1.0, 0.6, 3
@@ -137,7 +137,11 @@ beige = dict(date=BG['meta'].get('asof', ''), url=BG['meta'].get('url', ''),
 cal = [[str(c['date'])[:10], c['event']] for c in sorted(CA['rows'], key=lambda c: c['date']) if str(c['date'])[:10] >= today.isoformat()][:6]
 
 asof_mkt = mm.get('asof') or v.get('asof')
-upd = max(x for x in [asof_mkt, speech[-1]['date'], beige['date'], meet[0]['date'] if meet else ''] if x)
+# text.json may carry "asof" (YYYY-MM-DD): the day the public text was updated for a new statement or minutes;
+# it counts toward `updated` so the page date moves on text-only update days (Grant 2026-12-30).
+t_asof = str(T.get('asof') or '')[:10]
+if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', t_asof) or t_asof > today.isoformat(): t_asof = ''
+upd = max(x for x in [asof_mkt, speech[-1]['date'], beige['date'], meet[0]['date'] if meet else '', t_asof] if x)
 res = dict(updated=upd, built=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), asof_market=asof_mkt,
            asof_speech=speech[-1]['date'], policy=policy, index=index, hist=hist, cycles=cycles,
            fomc=[[m['date'], m['decision'], m['upper']] for m in fomc],
