@@ -1,9 +1,9 @@
 {
-  "asof": "2026-12-28",
-  "headline": "Liquidity tightens as the reserve base thins into year-end.",
-  "take": "The index falls to −30, Tight, from −22 last week. Reserves plus reverse repo dropped to $2.95T in the Dec 25 week, down $12.2B in four weeks, scoring −49. Watch Dec 31 repo rates.",
+  "asof": "2026-12-29",
+  "headline": "Liquidity stays tight, and repo rates are drifting up into year-end.",
+  "take": "The index is −25, Tight, versus −22 last week. Reserves plus reverse repo sit at $2.95T, scoring −49. SOFR now runs 4.4bp above IORB on a 5-day average. That spread is the one to watch Dec 31.",
   "turns": {
-    "tighter": "Reserves below $2.85T, SOFR above the standing repo rate for three straight sessions, or standing repo usage above $50B outside a month- or quarter-end. With the reserve base already at $2.95T, the first trigger is the closest.",
+    "tighter": "SOFR above the standing repo rate for three straight sessions, reserves below $2.85T, or standing repo usage above $50B outside a month- or quarter-end. SOFR sits only 3bp below that rate, so it is the closest trigger.",
     "looser": "Fed reserve-management purchases back above $30B a month, or reverse repo back above $100B. SOFR below IORB for a full month."
   },
   "fund": {
@@ -16,9 +16,9 @@
     },
     "rrp": {
       "topic": "Overnight reverse repo",
-      "reading": "$0.85B on Dec 28, flat with Dec 24, after a jump to $19.5B following the Dec 17 tax date",
+      "reading": "$0.725B on Dec 29, after $0.85B on both Dec 24 and Dec 28; it jumped to $19.5B after the Dec 17 tax date",
       "tag": "Cushion spent",
-      "note": "Year-end week opens with less than $1B parked at the Fed. There is almost no idle cash left to draw, so year-end bill and repo demand falls on bank reserves and the standing repo facility. Dec 31 is the key test.",
+      "note": "Two days before year-end, less than $1B sits at the Fed. With no idle cash left to draw, year-end bill and repo demand falls on bank reserves and the standing repo facility. Usage there was zero on Dec 28, with SOFR 3bp below its rate. Dec 31 is the test.",
       "source": "New York Fed reverse repo operations"
     },
     "refund": {
@@ -37,9 +37,9 @@
     },
     "mmf": {
       "topic": "Money market funds",
-      "reading": "$8.502T on daily data as of Dec 23, up about $54.2B in December; weekly data about $8.08T in the week to Dec 23, up $13.45B",
+      "reading": "Daily data: $8.502T on Dec 23, up about $54.7B in December through Dec 24; weekly data: about $8.08T in the week to Dec 23, up $13.45B",
       "tag": "Cash building",
-      "note": "The post-tax-date outflow has stopped. Weekly flows swung from −$23.2B to +$13.45B, and the December gain rebuilt from $46.9B on Dec 18 to $54.2B. Fund cash stays near record levels and available to lend in repo, which limits upward pressure on repo rates.",
+      "note": "The post-tax-date outflow has stopped. Weekly flows swung from −$23.2B to +$13.45B, and the December gain kept edging up to $54.7B. Fund cash stays near record levels and available to lend in repo, which limits upward pressure on repo rates.",
       "source": "Crane Data; Investment Company Institute"
     },
     "dates": {
