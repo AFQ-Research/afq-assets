@@ -124,7 +124,7 @@ if len(path) < 2 or len(fut) < 4: sys.exit('STOP: market pricing too short (path
 
 v = VW_['rows'][-1]
 nxt = next((c for c in sorted(CA['rows'], key=lambda c: c['date']) if str(c['date'])[:10] >= today.isoformat()), None)
-policy = dict(range=v.get('range'), effr=v.get('effr') or (('%.2f%%' % effr) if effr else None), chair=v.get('chair'),
+policy = dict(range=v.get('range'), effr=(('%.2f%%' % effr) if effr else v.get('effr')), chair=v.get('chair'),
               last_meeting=past[-1]['date'] if past else v.get('last_meeting'), last_action=v.get('last_action'),
               last_hike=next((m['date'] for m in reversed(past) if '加息' in str(m['decision'])), None),
               next_meeting=path[0]['meeting'], next_event=nxt['event'] if nxt and str(nxt['date'])[:10] == path[0]['meeting'] else 'FOMC 决议')
