@@ -1,9 +1,9 @@
 {
-  "asof": "2026-12-29",
-  "headline": "Liquidity stays tight, and repo rates are drifting up into year-end.",
-  "take": "The index is −25, Tight, versus −22 last week. Reserves plus reverse repo sit at $2.95T, scoring −49. SOFR now runs 4.4bp above IORB on a 5-day average. That spread is the one to watch Dec 31.",
+  "asof": "2026-12-30",
+  "headline": "Liquidity stays tight; the repo spread is now the weakest link.",
+  "take": "The index is −21, Tight, little changed from −22 last week. SOFR runs 5.2bp above IORB on a 5-day average, now the weakest reading. Standing repo usage stays near zero. Watch the spread on Dec 31.",
   "turns": {
-    "tighter": "SOFR above the standing repo rate for three straight sessions, reserves below $2.85T, or standing repo usage above $50B outside a month- or quarter-end. SOFR sits only 3bp below that rate, so it is the closest trigger.",
+    "tighter": "SOFR above the standing repo rate for three straight sessions, reserves below $2.85T, or standing repo usage above $50B outside a month- or quarter-end. SOFR sits 4bp below that rate, the closest trigger.",
     "looser": "Fed reserve-management purchases back above $30B a month, or reverse repo back above $100B. SOFR below IORB for a full month."
   },
   "fund": {
@@ -16,9 +16,9 @@
     },
     "rrp": {
       "topic": "Overnight reverse repo",
-      "reading": "$0.725B on Dec 29, after $0.85B on both Dec 24 and Dec 28; it jumped to $19.5B after the Dec 17 tax date",
+      "reading": "$0.6B on Dec 30, after $0.725B on Dec 29 and $0.85B on Dec 28; it jumped to $19.5B after the Dec 17 tax date",
       "tag": "Cushion spent",
-      "note": "Two days before year-end, less than $1B sits at the Fed. With no idle cash left to draw, year-end bill and repo demand falls on bank reserves and the standing repo facility. Usage there was zero on Dec 28, with SOFR 3bp below its rate. Dec 31 is the test.",
+      "note": "One day before year-end, less than $1B sits at the Fed. With no idle cash left to draw, year-end demand falls on bank reserves and the standing repo facility. Usage there was zero on Dec 30; SOFR was 4bp below its rate on Dec 29. Dec 31 is the test.",
       "source": "New York Fed reverse repo operations"
     },
     "refund": {
