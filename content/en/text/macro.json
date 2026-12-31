@@ -1,31 +1,31 @@
 {
-  "asof": "2026-12-30",
-  "headline": "Hawkish minutes leave the 10-year above 5% and equities stuck at −56.",
-  "take": "Equities −56, Treasuries −50 and commodities −50 still lean defensive; the dollar at +29 sits one step from bullish. The pendulum holds at 7 and the quadrant reads growth up, inflation down. Rates remain the conflict: watch the 10-year against 5.00%.",
+  "asof": "2026-12-31",
+  "headline": "An oil spike pushed the 10-year to 5.20%, and stocks and bonds fell together.",
+  "take": "Equities −56 and Treasuries −50 point the same way, while commodities' jump to −25 rests on a copper tariff, not demand. The dollar sits at +29, one step from bullish. The pendulum holds at 7; the quadrant still reads growth up. Watch oil-driven yields.",
   "panel": {
     "equity": {
-      "why": "The S&P 500 fell 0.84% to 7,331.52, a third straight loss, and now sits 0.75% below its 50-day and 0.95% below its 200-day average. The 10-year stayed above 5% for a seventh day. The score holds at −56.",
-      "turn": "Neutral needs three steps: a close back above about 7,402 counts for two, plus high-yield spreads under 3.50% or the 10-year under 5.00%. A VIX above 20 pushes it to −67."
+      "why": "The S&P 500 fell 0.88% to 7,266.93, a fourth straight loss, 1.86% below its 200-day average. The 10-year jumped 14bp to 5.20%, an eighth day above 5%. The score holds at −56.",
+      "turn": "Neutral needs three steps: a close above about 7,405 counts for two, plus the 10-year under 5.00% or high-yield spreads under 3.50%. A VIX above 20 pushes it to −67."
     },
     "bond": {
-      "why": "The 10-year closed at 5.056%, a seventh straight day above 5%, after easing from 5.09% on the minutes. Nearly all officials see more hikes ahead, and two were open to moves larger than 25bp. The score stays −50.",
-      "turn": "The 2-year below about 4.38% (now 4.84%), December core CPI under 0.2% m/m, or January 10- and 30-year auctions without a tail. Yields rising on a 1%+ stock drop makes it worse."
+      "why": "The 10-year closed at 5.20%, up 14bp and the first year-end above 5% since 2001. The 2-year rose to about 4.95% as oil lifted hike odds. Stocks and bonds fell together. The score stays −50.",
+      "turn": "The 2-year below about 4.45% (now about 4.95%), December core CPI under 0.2% m/m, or strong January 10- and 30-year auctions. A 1%+ stock drop with rising yields makes it −67."
     },
     "commodity": {
-      "why": "Oil fell for a fifth day, with WTI settling at $76.36 after a surprise 5 million barrel stock build. Copper and gold sit 7.5% below their 50-day averages as the dollar firms. The score stays −50.",
-      "turn": "Back to neutral needs two of: the dollar ETF under about 29.88 (now 29.97), the weekly 10-year real yield turning lower, or LME copper stocks below 331,075 tonnes."
+      "why": "Up to −25, neutral, from −50. A new 15% tariff on refined copper imports sent Comex copper up about 10%, just clearing its trend threshold. WTI settled at $80.87, up 5.9%, but oil and gold remain below their 50-day averages.",
+      "turn": "Back to bearish if the copper ETF closes under about 35.81. Further gains need the dollar ETF under about 29.91 or the oil ETF above about 140.6."
     },
     "fx": {
-      "why": "Steady at +29, neutral and one step from bullish. The dollar index reached about 106.92, its highest since March 2025, while the euro fell to 1.0598, a 22-month low. Hawkish minutes gave it support.",
-      "turn": "Bullish if the dollar closes higher on a 1%+ down day for stocks. Weaker if the dollar ETF falls back under about 29.88 or the euro closes above about 1.084."
+      "why": "Steady at +29, one step from bullish. The dollar index reached about 107.46 and gained 9.3% this year, the most since 2015. The euro fell to 1.0545, a 22-month low.",
+      "turn": "Bullish if the dollar closes higher on a 1%+ down day for stocks. Weaker if the dollar ETF falls under about 29.91 or the euro closes above about 1.082."
     }
   },
   "cycle": {
     "feature": "Sentiment and prices have healed faster than financing. Stocks rose 7.8% from the Dec 15 low and the VIX fell below 15. High-yield spreads at 3.55% remain 90bp above early September, and December saw no IPO above $50 million. Psychology is warming before capital.",
     "turn": "A move to 8 needs the S&P 500 within 3% of its record (about 7,584), high-yield spreads under 3.00%, or January issuance reopening. Below 4 needs spreads above 4.61%."
   },
-  "quad_note": "Growth up, inflation down still favors stocks on paper. With the 10-year at 5.056% and the equity score at −56, risk stays elevated.",
-  "fed_read": "Hawkish minutes barely moved pricing. Futures put an 84% chance on a January hike and 75% on March, with 60.5bp of hikes by September and no cuts before then. That is still more than the dot plot's two.",
+  "quad_note": "Growth up, inflation down still favors stocks on paper. With the 10-year at 5.20% and the equity score at −56, risk stays elevated.",
+  "fed_read": "Oil repriced the hike path. Futures put an 88% chance on a January hike and 84% on March, with 74bp of hikes by September, up from 60.5bp a day earlier. That is close to three hikes, more than the dot plot's two.",
   "watch": [
     [
       "Jan 5",
