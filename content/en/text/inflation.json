@@ -1,11 +1,11 @@
 {
-  "asof": "2026-12-23",
-  "headline": "Inflation is still warming, though less than a month ago.",
-  "take": "The index is +36, down from +50 last month. Momentum (+58) and upstream costs (+67) push; expectations (−25) pull. Nov core PCE rose to 3.41% y/y. Dec CPI on Jan 13: core nowcast 0.24%.",
+  "asof": "2026-12-30",
+  "headline": "Inflation is still warming, with costs leading and expectations lagging.",
+  "take": "The index holds at +36, down from +50 last month. Momentum (+58) and upstream costs (+66) push; expectations (−24) pull. Dec CPI on Jan 13: core nowcast 0.24%, 2.93% y/y.",
   "turns": [
     {
       "name": "What would bring it back to stable",
-      "text": "PPI final demand, 3-month annualized, is already below 7.1% (now 5.65%). The rest: 3-month annualized core PCE and core CPI must fall back to their year-over-year rates (core PCE 3.71% vs 3.41%; core CPI 3.56% vs 2.93%)."
+      "text": "PPI final demand, 3-month annualized, is already below 7.0% (now 5.65%). The rest: 3-month annualized core PCE and core CPI must fall back to their year-over-year rates (core PCE 3.71% vs 3.41%; core CPI 3.56% vs 2.93%)."
     },
     {
       "name": "What would push it to heating up",
@@ -13,7 +13,7 @@
     },
     {
       "name": "What is holding it down",
-      "text": "Long-run expectations keep falling: the 10-year breakeven is down 0.16 pp over six months, about 8 points off the index. While that holds, the oil and PPI shock looks one-off."
+      "text": "Long-run expectations keep drifting lower: the 10-year breakeven is down 0.16 pp over six months, about 7 points off the index. While that holds, the oil and PPI shock looks one-off."
     }
   ]
 }
