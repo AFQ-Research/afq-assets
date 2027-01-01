@@ -1,11 +1,11 @@
 {
   "asof": "2026-12-31",
-  "headline": "An oil spike pushed the 10-year to 5.20%, and stocks and bonds fell together.",
-  "take": "Equities −56 and Treasuries −50 point the same way, while commodities' jump to −25 rests on a copper tariff, not demand. The dollar sits at +29, one step from bullish. The pendulum holds at 7; the quadrant still reads growth up. Watch oil-driven yields.",
+  "headline": "Liquidity lifted the equity score to −44, but risk stays elevated.",
+  "take": "Equities improved to −44 only on liquidity; price, yields and credit still point the same way as Treasuries at −50. Commodities sit at −25, the dollar at +29. The pendulum holds at 7. Watch whether the liquidity gain survives year-end funding.",
   "panel": {
     "equity": {
-      "why": "The S&P 500 fell 0.88% to 7,266.93, a fourth straight loss, 1.86% below its 200-day average. The 10-year jumped 14bp to 5.20%, an eighth day above 5%. The score holds at −56.",
-      "turn": "Neutral needs three steps: a close above about 7,405 counts for two, plus the 10-year under 5.00% or high-yield spreads under 3.50%. A VIX above 20 pushes it to −67."
+      "why": "Fed balance-sheet data turned liquidity positive: net liquidity and reserves each rose over $50 billion in four weeks. The score rose to −44 from −56. The S&P 500 remains below its 200-day average, with the 10-year at 5.20%.",
+      "turn": "Neutral needs two more steps: a close above about 7,405 counts for both. Liquidity slipping back, or a VIX above 20, returns it to −56."
     },
     "bond": {
       "why": "The 10-year closed at 5.20%, up 14bp and the first year-end above 5% since 2001. The 2-year rose to about 4.95% as oil lifted hike odds. Stocks and bonds fell together. The score stays −50.",
@@ -24,8 +24,8 @@
     "feature": "Sentiment and prices have healed faster than financing. Stocks rose 7.8% from the Dec 15 low and the VIX fell below 15. High-yield spreads at 3.55% remain 90bp above early September, and December saw no IPO above $50 million. Psychology is warming before capital.",
     "turn": "A move to 8 needs the S&P 500 within 3% of its record (about 7,584), high-yield spreads under 3.00%, or January issuance reopening. Below 4 needs spreads above 4.61%."
   },
-  "quad_note": "Growth up, inflation down still favors stocks on paper. With the 10-year at 5.20% and the equity score at −56, risk stays elevated.",
-  "fed_read": "Oil repriced the hike path. Futures put an 88% chance on a January hike and 84% on March, with 74bp of hikes by September, up from 60.5bp a day earlier. That is close to three hikes, more than the dot plot's two.",
+  "quad_note": "Growth up, inflation down still favors stocks on paper. With the 10-year at 5.20% and the equity score at −44, risk stays elevated.",
+  "fed_read": "Oil repriced the hike path into year-end. Futures put an 88% chance on a January hike and 84% on March, with 74bp of hikes by September. That is close to three hikes, more than the dot plot's two.",
   "watch": [
     [
       "Jan 5",
